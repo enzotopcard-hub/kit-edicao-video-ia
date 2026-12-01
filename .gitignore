@@ -23,3 +23,6 @@ secrets*
 
 # projetos de edição por produto (mídia pesada)
 produtos/*/videos/
+
+# pacote EDIT-IA-PRO: inclui exemplos e vídeo de teste
+!EDIT-IA-PRO/**

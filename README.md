@@ -54,6 +54,15 @@ final (1080×1920, áudio em −14 LUFS, pronto para Reels/TikTok/Shorts).
 
 ---
 
+## EDIT IA PRO (editor completo)
+
+A pasta [`EDIT-IA-PRO/`](EDIT-IA-PRO/LEIA.md) tem o editor completo (skill `editor-video`), com instalador,
+exemplos e um vídeo de teste. Siga o [`EDIT-IA-PRO/LEIA.md`](EDIT-IA-PRO/LEIA.md): abra o Claude Code, cole a
+mensagem de instalação de [`EDIT-IA-PRO/INSTALAR.md`](EDIT-IA-PRO/INSTALAR.md) e depois peça
+*"edita o vídeo de teste que está na pasta EDIT-IA-PRO/teste"*.
+
+> Licença comercial da SHK Soluções Digitais, adquirida pela empresa. Uso **interno** — não repasse para fora.
+
 ## O que ele sabe fazer
 
 | Recurso | Como fica |
@@ -96,6 +105,7 @@ docs/
   receitas-de-cena.md     ← como cada efeito é construído
   formatos.md             ← vários ângulos, B-roll, antes × depois, instruções faladas
   problemas-e-solucoes.md ← erros que já aconteceram e como evitar
+EDIT-IA-PRO/              ← editor completo (licença da empresa, uso interno)
 skills/                   ← skills do Claude Code (copie para ~/.claude/skills)
 produtos/_modelo/         ← modelo para cadastrar um produto/marca
 estilos/                  ← catálogo de estilos de vídeo
