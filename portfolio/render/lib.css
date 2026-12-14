@@ -1,0 +1,33 @@
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Medium.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Black.woff2") format("woff2"); font-weight: 900; font-display: block; }
+@font-face { font-family: "Fraunces"; src: url("fonts/Fraunces.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Fraunces"; src: url("fonts/Fraunces-Italic.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: block; }
+@font-face { font-family: "Anton"; src: url("fonts/Anton.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "Caveat"; src: url("fonts/Caveat.ttf") format("truetype"); font-weight: 400 700; font-display: block; }
+@font-face { font-family: "Bangers"; src: url("fonts/Bangers.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "Mont"; src: url("fonts/Montserrat.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Elite"; src: url("fonts/SpecialElite.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "InterV"; src: url("fonts/Inter.ttf") format("truetype"); font-weight: 100 900; font-display: block; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 540px; height: 960px; overflow: hidden; background: #000; }
+#root { position: relative; width: 540px; height: 960px; overflow: hidden; background: #000; }
+/* Tudo é desenhado em 1080x1920 e reduzido pela metade. */
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(.5); transform-origin: 0 0; overflow: hidden;
+  font-family: "Geist", sans-serif; color: #fff; background: #111; }
+#stage.claro { background: #f5f5f7; color: #1d1d1f; }
+#stage.escuro { background: #0b0b0c; }
+.cam { position: absolute; inset: 0; transform-origin: 540px 760px; }
+.zoom { position: absolute; inset: 0; transform-origin: 540px 700px; }
+.zoom video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.cheio { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+.abs { position: absolute; }
+.centro { position: absolute; left: 0; right: 0; text-align: center; }
+.serif { font-family: "Fraunces", serif; font-style: italic; font-weight: 600; letter-spacing: -0.02em; }
+.sombra { text-shadow: 0 4px 24px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35); }
+.vidro { background: rgba(255,255,255,.86); color: #1d1d1f; border-radius: 44px; box-shadow: 0 30px 80px rgba(0,0,0,.25), 0 4px 14px rgba(0,0,0,.1); }
+.escurece { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.55)); }
+.ls { position: absolute; left: 80px; right: 80px; text-align: center; font-family: "Mont"; font-weight: 800; font-size: 56px; line-height: 1.15; color: #fff; -webkit-text-stroke: 9px #000; paint-order: stroke fill; opacity: 0; }
+.card { position: absolute; background: #fff; color: #111; border-radius: 36px; box-shadow: 0 30px 80px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.12); opacity: 0; }

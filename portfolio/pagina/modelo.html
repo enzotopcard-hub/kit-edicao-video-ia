@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio de vídeo com IA</title>
+<meta name="claude:search" content="portfólio de modelos de vídeo com IA, gerados do zero (2D, 3D, narrados, anúncios, telas) e edição de vídeo gravado: legendas, ganchos, animações, 3D, recorte da pessoa, narrados, anúncios e conversas, com prompt copiável de cada efeito por segundo">
+<style>
+@font-face { font-family: "Geist"; src: url("f/Geist-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("f/Geist-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("f/Geist-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("f/Geist-Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+:root {
+  --fundo: #0c0c0d; --sup: #161618; --sup2: #1f1f22; --linha: #2a2a2e; --texto: #f4f4f5; --suave: #a1a1aa; --fraco: #71717a;
+  --destaque: #ffc400; --destaque-texto: #111; --ok: #4ade80;
+  --raio: 18px;
+}
+[data-theme="light"] {
+  --fundo: #f6f5f2; --sup: #ffffff; --sup2: #efeee9; --linha: #dedcd5; --texto: #16161a; --suave: #55555e; --fraco: #85858f;
+  --destaque: #f5b400; --destaque-texto: #111; --ok: #15803d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--fundo); color: var(--texto); font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+button:focus-visible, input:focus-visible, .card:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.topo { max-width: 1320px; margin: 0 auto; padding: 48px 24px 8px; display: grid; gap: 18px; }
+.topo h1 { font-weight: 900; font-size: clamp(34px, 6vw, 64px); letter-spacing: -0.045em; line-height: 0.98; max-width: 14ch; }
+.topo h1 em { font-style: normal; color: var(--destaque); }
+.topo p { color: var(--suave); font-size: 17px; line-height: 1.5; max-width: 62ch; }
+.barra { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--fundo) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--linha); }
+.barra-in { max-width: 1320px; margin: 0 auto; padding: 12px 24px; display: flex; gap: 12px; align-items: center; }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex: 1; scroll-snap-type: x proximity; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--linha); color: var(--suave); font-weight: 600; font-size: 15px; white-space: nowrap; scroll-snap-align: start; }
+.chip span { color: var(--fraco); font-weight: 500; margin-left: 6px; }
+.chip[aria-pressed="true"] { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+.chip[aria-pressed="true"] span { color: var(--fundo); opacity: .6; }
+.busca { width: 220px; min-height: 44px; border-radius: 999px; border: 1px solid var(--linha); background: var(--sup); color: var(--texto); padding: 0 18px; font: inherit; font-size: 15px; }
+.tema { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linha); display: grid; place-items: center; }
+.tema svg { width: 20px; height: 20px; }
+main { max-width: 1320px; margin: 0 auto; padding: 24px 24px 80px; }
+.grupo-tit { display: flex; align-items: baseline; gap: 12px; margin: 36px 0 16px; }
+.grupo-tit h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
+.familia { margin: 56px 0 6px; padding-top: 28px; border-top: 1px solid var(--linha); display: grid; gap: 8px; }
+.familia:first-child { margin-top: 8px; border-top: 0; padding-top: 0; }
+.familia h2 { font-size: clamp(30px, 4.5vw, 44px); font-weight: 900; letter-spacing: -0.045em; }
+.familia p { color: var(--suave); font-size: 16px; line-height: 1.5; max-width: 70ch; }
+.chip.fam { border-color: var(--destaque); color: var(--texto); }
+.grupo-tit span { color: var(--fraco); font-size: 15px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+.card { display: flex; flex-direction: column; gap: 10px; text-align: left; border-radius: var(--raio); cursor: pointer; }
+.tela { position: relative; aspect-ratio: 9 / 16; border-radius: var(--raio); overflow: hidden; background: var(--sup2); }
+.tela video, .tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tela .dur { position: absolute; right: 10px; bottom: 10px; font-size: 12px; font-weight: 600; background: rgba(0,0,0,.6); color: #fff; padding: 4px 8px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+.tela .nef { position: absolute; left: 10px; bottom: 10px; font-size: 12px; font-weight: 600; background: var(--destaque); color: var(--destaque-texto); padding: 4px 8px; border-radius: 8px; }
+.card:hover .tela { box-shadow: 0 0 0 2px var(--destaque); }
+.card h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.card p { font-size: 14px; color: var(--suave); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vazio { color: var(--suave); padding: 60px 0; text-align: center; }
+/* Player */
+dialog { margin: auto; border: 0; padding: 0; background: var(--sup); color: var(--texto); border-radius: 24px; width: min(1100px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: hidden; }
+dialog::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(6px); }
+.pl { display: grid; grid-template-columns: minmax(0, 380px) 1fr; max-height: calc(100dvh - 24px); }
+.pl-v { background: #000; display: flex; flex-direction: column; }
+.pl-v video { width: 100%; aspect-ratio: 9 / 16; max-height: calc(100dvh - 120px); background: #000; display: block; }
+.linha-t { position: relative; padding: 10px 14px 14px; background: var(--sup2); }
+.trilhos { position: relative; display: grid; gap: 4px; cursor: pointer; }
+.trilho { position: relative; height: 8px; border-radius: 4px; background: var(--linha); }
+.trilho i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--fraco); }
+.trilho.on i { background: var(--destaque); }
+.cabeca { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--texto); pointer-events: none; }
+.tempo { display: flex; justify-content: space-between; font-size: 13px; color: var(--suave); margin-top: 8px; font-variant-numeric: tabular-nums; }
+.pl-i { display: flex; flex-direction: column; min-height: 0; }
+.pl-cab { padding: 22px 24px 14px; border-bottom: 1px solid var(--linha); display: grid; gap: 6px; position: relative; }
+.pl-cab small { color: var(--destaque); font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.pl-cab h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.035em; padding-right: 48px; }
+.pl-cab p { color: var(--suave); font-size: 15px; line-height: 1.5; }
+.fechar { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--sup2); }
+.fechar svg { width: 20px; height: 20px; }
+.pl-corpo { overflow-y: auto; padding: 18px 24px 24px; display: grid; gap: 18px; align-content: start; }
+.agora { font-size: 14px; color: var(--suave); display: flex; align-items: center; gap: 10px; }
+.agora b { color: var(--texto); font-variant-numeric: tabular-nums; }
+.efs { display: grid; gap: 10px; }
+.ef { border: 1px solid var(--linha); border-radius: 16px; padding: 14px 16px; display: grid; gap: 8px; transition: opacity .2s, border-color .2s, background .2s; }
+.ef.on { border-color: var(--destaque); background: color-mix(in srgb, var(--destaque) 8%, transparent); }
+.ef.off { opacity: .55; }
+.ef-top { display: flex; align-items: center; gap: 10px; }
+.ef-top b { font-size: 16px; flex: 1; }
+.ef-top button.ir { font-size: 13px; color: var(--suave); font-variant-numeric: tabular-nums; min-height: 32px; padding: 0 8px; border-radius: 8px; }
+.ef-top button.ir:hover { background: var(--sup2); color: var(--texto); }
+.ef p { font-size: 14px; color: var(--suave); line-height: 1.5; }
+.copiar { justify-self: start; min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--sup2); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
+.copiar svg { width: 16px; height: 16px; }
+.copiar.ok { color: var(--ok); }
+.copiar.forte { background: var(--destaque); color: var(--destaque-texto); }
+.modelo-box { border-top: 1px solid var(--linha); padding-top: 18px; display: grid; gap: 10px; }
+.modelo-box h3 { font-size: 15px; font-weight: 700; }
+.modelo-box p { font-size: 14px; color: var(--suave); line-height: 1.5; }
+textarea.manual { width: 100%; min-height: 140px; border-radius: 12px; border: 1px solid var(--linha); background: var(--sup2); color: var(--texto); padding: 12px; font: inherit; font-size: 13px; }
+footer { max-width: 1320px; margin: 0 auto; padding: 32px 24px 60px; color: var(--fraco); font-size: 13px; line-height: 1.6; border-top: 1px solid var(--linha); }
+footer h4 { color: var(--suave); font-size: 14px; margin-bottom: 6px; }
+@media (max-width: 760px) {
+  .topo { padding-top: 32px; }
+  .barra-in { flex-wrap: wrap; padding: 10px 16px; }
+  .chips { order: 3; flex-basis: 100%; }
+  .busca { flex: 1; width: auto; }
+  main { padding: 16px 16px 60px; }
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  dialog { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  .pl { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: 100dvh; max-height: none; }
+  .pl-v { flex-direction: column; }
+  .pl-v video { max-height: 52dvh; width: auto; margin: 0 auto; }
+  .pl-cab h2 { font-size: 22px; }
+  .pl-i { overflow-y: auto; }
+  .pl-corpo { overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <h1>Vídeos gerados e editados com <em>IA</em></h1>
+  <p id="intro"></p>
+</header>
+<div class="barra"><div class="barra-in">
+  <div class="chips" id="chips" role="toolbar" aria-label="Filtrar por grupo"></div>
+  <input class="busca" id="busca" type="search" placeholder="Buscar efeito…" aria-label="Buscar efeito">
+  <button class="tema" id="tema" aria-label="Trocar tema claro ou escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></div>
+<main id="lista"></main>
+<footer>
+  <h4>Fontes das amostras</h4>
+  <p>As falas usadas por baixo das edições são vídeos de domínio público ou CC0 do Wikimedia Commons: entrevista com o professor Glen Caruso (CC0) e entrevista da NASA com a cientista Lesley Ott (domínio público). Imagens: Terra vista da Apollo 17, América do Sul (Blue Marble), busto de Heródoto (MET, CC0), Mona Lisa, fotos de café (CC0) e timelapse da Terra (NASA, domínio público). O texto das edições é só ilustração do estilo e não é fala nem opinião dessas pessoas. A trilha dos anúncios foi gerada aqui.</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="pl-tit">
+  <div class="pl">
+    <div class="pl-v">
+      <video id="pv" playsinline controls preload="auto"></video>
+      <div class="linha-t">
+        <div class="trilhos" id="trilhos" title="Clique para ir até o ponto"></div>
+        <div class="tempo"><span id="t-agora">0,0 s</span><span id="t-total"></span></div>
+      </div>
+    </div>
+    <div class="pl-i">
+      <div class="pl-cab">
+        <small id="pl-grupo"></small>
+        <h2 id="pl-tit"></h2>
+        <p id="pl-desc"></p>
+        <button class="fechar" id="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="pl-corpo">
+        <div class="agora"><span>Na tela em <b id="agora-t">0,0 s</b>:</span><span id="agora-n"></span></div>
+        <div class="efs" id="efs"></div>
+        <div class="modelo-box">
+          <h3>Usar o modelo inteiro</h3>
+          <p>Junta a descrição e todos os efeitos num prompt só, para pedir esse tipo de edição no seu vídeo.</p>
+          <button class="copiar forte" id="copiar-modelo"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const CAT = /*CATALOGO*/[];
+const $ = (s, el = document) => el.querySelector(s);
+const ICONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+const seg = (n) => n.toFixed(1).replace(".", ",") + " s";
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const grupos = [...new Set(CAT.map((d) => d.grupo))];
+const familia = (g) => g.split(" · ")[0];
+const curto = (g) => { const s = g.split(" · ")[1] || g; return s[0].toUpperCase() + s.slice(1); };
+const familias = [...new Set(grupos.map(familia))];
+const nEfeitos = CAT.reduce((a, d) => a + d.efeitos.length, 0);
+const nGer = CAT.filter((d) => familia(d.grupo) === "Gerado do zero").length;
+$("#intro").textContent = `${CAT.length} modelos de 5 a 10 segundos: ${nGer} vídeos gerados do zero (2D, 3D, narrados, anúncios e telas) e ${CAT.length - nGer} edições em cima de vídeo gravado. Abra um modelo, pause em qualquer segundo e copie o prompt de cada efeito que está na tela, ou o prompt do modelo inteiro.`;
+
+function promptModelo(d) {
+  if (d.prompt) return d.prompt;
+  const linhas = d.efeitos.map((e) => `- ${e.nome}: ${e.prompt}`);
+  return `Edita meu vídeo no modelo "${d.titulo}" (${d.desc})\n\nEfeitos:\n${linhas.join("\n")}\n\nMostra a prévia antes de renderizar.`;
+}
+
+async function copiar(btn, texto, rotulo) {
+  const volta = () => { btn.innerHTML = ICONE + esc(rotulo); btn.classList.remove("ok"); };
+  try {
+    await navigator.clipboard.writeText(texto);
+    btn.textContent = "Copiado"; btn.classList.add("ok");
+    setTimeout(volta, 1600);
+  } catch (e) {
+    let ta = btn.nextElementSibling;
+    if (!ta || !ta.classList.contains("manual")) { ta = document.createElement("textarea"); ta.className = "manual"; ta.readOnly = true; btn.after(ta); }
+    ta.value = texto; ta.focus(); ta.select();
+    btn.textContent = "Selecionei o texto abaixo: copie com Ctrl+C";
+    setTimeout(volta, 3000);
+  }
+}
+
+// Filtros
+let grupoAtivo = "Todos", termo = "";
+function chips() {
+  const c = $("#chips");
+  c.innerHTML = ["Todos", ...familias, ...grupos].map((g) => {
+    const n = g === "Todos" ? CAT.length : CAT.filter((d) => d.grupo === g || familia(d.grupo) === g).length;
+    const rot = familias.includes(g) || g === "Todos" ? g : curto(g);
+    return `<button class="chip${familias.includes(g) ? " fam" : ""}" aria-pressed="${g === grupoAtivo}" data-g="${esc(g)}">${esc(rot)}<span>${n}</span></button>`;
+  }).join("");
+  c.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { grupoAtivo = b.dataset.g; chips(); lista(); }));
+}
+$("#busca").addEventListener("input", (e) => { termo = e.target.value.trim().toLowerCase(); lista(); });
+
+const obs = new IntersectionObserver((ents) => ents.forEach((en) => {
+  const v = en.target;
+  if (en.isIntersecting && en.intersectionRatio > 0.6) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+}), { threshold: [0, 0.6, 1] });
+
+function lista() {
+  const m = $("#lista");
+  obs.disconnect();
+  const casa = (d) => !termo || (d.titulo + " " + d.desc + " " + d.efeitos.map((e) => e.nome).join(" ")).toLowerCase().includes(termo);
+  const gs = grupos.filter((g) => grupoAtivo === "Todos" || g === grupoAtivo || familia(g) === grupoAtivo);
+  let html = "", famAtual = "";
+  for (const g of gs) {
+    const ds = CAT.filter((d) => d.grupo === g && casa(d));
+    if (!ds.length) continue;
+    if (familia(g) !== famAtual) { famAtual = familia(g); html += `<div class="familia"><h2>${esc(famAtual)}</h2><p>${famAtual === "Gerado do zero" ? "Vídeo criado inteiro a partir de texto, narração, fotos ou nada: animação 2D, cena 3D, tipografia, interface." : "Vídeo gravado (pessoa falando) com edição por cima: legenda, gancho, animação na palavra certa, corte, enquadramento e recorte."}</p></div>`; }
+    html += `<section><div class="grupo-tit"><h3>${esc(curto(g))}</h3><span>${ds.length} ${ds.length > 1 ? "modelos" : "modelo"}</span></div><div class="grade">` +
+      ds.map((d) => `<div class="card" role="button" tabindex="0" data-id="${d.id}" aria-label="Abrir ${esc(d.titulo)}">
+        <div class="tela"><img src="p/${d.id}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="v/${d.id}.mp4" poster="p/${d.id}.jpg"></video>
+        <span class="nef">${d.efeitos.length} ${d.efeitos.length > 1 ? "efeitos" : "efeito"}</span><span class="dur">${seg(d.dur)}</span></div>
+        <h3>${esc(d.titulo)}</h3><p>${esc(d.desc)}</p></div>`).join("") + `</div></section>`;
+  }
+  m.innerHTML = html || `<p class="vazio">Nenhum modelo com “${esc(termo)}”.</p>`;
+  m.querySelectorAll(".tela video").forEach((v) => obs.observe(v));
+  m.querySelectorAll(".card").forEach((c) => {
+    c.addEventListener("click", () => abrir(c.dataset.id));
+    c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(c.dataset.id); } });
+  });
+}
+
+// Player com efeitos por segundo
+const dlg = $("#dlg"), pv = $("#pv");
+let atual = null, raf = 0;
+function abrir(id) {
+  const d = CAT.find((x) => x.id === id); if (!d) return;
+  atual = d;
+  document.querySelectorAll(".tela video").forEach((v) => v.pause());
+  $("#pl-grupo").textContent = d.grupo.replace(" · ", " — "); $("#pl-tit").textContent = d.titulo; $("#pl-desc").textContent = d.desc;
+  $("#t-total").textContent = seg(d.dur);
+  pv.src = `v/${d.id}.mp4`; pv.poster = `p/${d.id}.jpg`; pv.muted = false; pv.currentTime = 0;
+  $("#trilhos").innerHTML = d.efeitos.map((e, i) => `<div class="trilho" data-i="${i}" title="${esc(e.nome)}"><i style="left:${(e.de / d.dur) * 100}%;width:${Math.max(2, ((Math.min(e.ate, d.dur) - e.de) / d.dur) * 100)}%"></i></div>`).join("") + `<div class="cabeca" id="cabeca"></div>`;
+  $("#efs").innerHTML = d.efeitos.map((e, i) => `<div class="ef" data-i="${i}">
+      <div class="ef-top"><b>${esc(e.nome)}</b><button class="ir" data-t="${e.de}" aria-label="Ir para ${seg(e.de)}">${seg(e.de)} – ${seg(Math.min(e.ate, d.dur))}</button></div>
+      <p>${esc(e.prompt)}</p>
+      <button class="copiar" data-i="${i}">${ICONE}Copiar prompt deste efeito</button></div>`).join("");
+  $("#efs").querySelectorAll(".copiar").forEach((b) => b.addEventListener("click", () => copiar(b, d.efeitos[+b.dataset.i].prompt, "Copiar prompt deste efeito")));
+  $("#efs").querySelectorAll(".ir").forEach((b) => b.addEventListener("click", () => { pv.currentTime = +b.dataset.t + 0.05; pv.pause(); marca(); }));
+  const bm = $("#copiar-modelo"); bm.innerHTML = ICONE + "Copiar prompt do modelo";
+  bm.onclick = () => copiar(bm, promptModelo(d), "Copiar prompt do modelo");
+  marca();
+  dlg.showModal();
+  pv.play().catch(() => {});
+  loop();
+}
+function marca() {
+  if (!atual) return;
+  const t = pv.currentTime || 0;
+  $("#t-agora").textContent = seg(t); $("#agora-t").textContent = seg(t);
+  const cab = $("#cabeca"); if (cab) cab.style.left = `${(t / atual.dur) * 100}%`;
+  let n = 0;
+  atual.efeitos.forEach((e, i) => {
+    const on = t >= e.de - 0.02 && t <= e.ate + 0.02; if (on) n++;
+    const el = $(`.ef[data-i="${i}"]`); el.classList.toggle("on", on); el.classList.toggle("off", !on);
+    $(`.trilho[data-i="${i}"]`).classList.toggle("on", on);
+  });
+  $("#agora-n").textContent = n === 0 ? "nenhum efeito" : n === 1 ? "1 efeito" : `${n} efeitos`;
+}
+function loop() { cancelAnimationFrame(raf); const f = () => { marca(); if (dlg.open) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
+$("#trilhos").addEventListener("click", (e) => { const r = e.currentTarget.getBoundingClientRect(); pv.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * atual.dur; marca(); });
+$("#fechar").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => { pv.pause(); cancelAnimationFrame(raf); atual = null; });
+
+// Tema
+const raiz = document.documentElement;
+if (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches) raiz.dataset.theme = "light";
+$("#tema").addEventListener("click", () => { raiz.dataset.theme = raiz.dataset.theme === "light" ? "dark" : "light"; });
+
+chips(); lista();
+</script>
+</body>
+</html>

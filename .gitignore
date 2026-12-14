@@ -38,3 +38,11 @@ snaps*/
 
 # vídeos baixados pelo modo nuvem
 entrada/
+
+# portfólio: mídia e saídas ficam fora do git
+portfolio/fontes/
+portfolio/render/assets/
+portfolio/render/renders/
+portfolio/render/index.html
+portfolio/saida/
+portfolio/render/log-*.txt
