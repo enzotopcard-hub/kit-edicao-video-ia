@@ -19,13 +19,12 @@ cd kit-edicao-video-ia
 Ou clique em **Code → Download ZIP** e descompacte. (O repositório é privado: aceite o convite de
 colaborador que chegou no seu e-mail/GitHub antes.)
 
-### 1b. Instale as skills de vídeo (uma vez só)
-Copie as pastas de `skills/` para a pasta de skills do Claude Code:
+### 1b. Skills de vídeo
+As skills ficam em `.claude/skills/` e o Claude Code carrega sozinho quando você abre a pasta, no computador ou
+na nuvem. Para usar as skills em **outras** pastas também, copie para a sua pasta de skills:
 
-- **Windows (PowerShell):** `Copy-Item -Recurse skills\* $HOME\.claude\skills\`
-- **Mac/Linux:** `mkdir -p ~/.claude/skills && cp -R skills/* ~/.claude/skills/`
-
-Ou simplesmente peça ao Claude: *"instala as skills da pasta skills/ deste repositório"*.
+- **Windows (PowerShell):** `Copy-Item -Recurse .claude\skills\* $HOME\.claude\skills\`
+- **Mac/Linux:** `mkdir -p ~/.claude/skills && cp -R .claude/skills/* ~/.claude/skills/`
 
 | Skill | Para que serve |
 |---|---|
@@ -47,6 +46,9 @@ Estilo minimalista, fundo claro, legendas bonitas. Meu @ é @seuperfil.
 ```
 
 Usando o Claude em outro lugar (web, outro projeto)? Copie o [`PROMPT.md`](PROMPT.md) e cole no começo da conversa.
+
+**Pelo celular:** dá para editar pelo Claude no celular (aba Code), com o vídeo rodando na nuvem. Veja
+[`nuvem/LEIA.md`](nuvem/LEIA.md): uma configuração única e depois é só mandar o link do vídeo.
 
 ### 3. Peça a edição e aprove
 O Claude mostra o plano de cortes e prints das cenas antes de renderizar. Você ajusta o que quiser e recebe o MP4
@@ -106,8 +108,11 @@ docs/
   formatos.md             ← vários ângulos, B-roll, antes × depois, instruções faladas
   problemas-e-solucoes.md ← erros que já aconteceram e como evitar
 EDIT-IA-PRO/              ← editor completo (licença da empresa, uso interno)
-skills/                   ← skills do Claude Code (copie para ~/.claude/skills)
-produtos/_modelo/         ← modelo para cadastrar um produto/marca
+.claude/skills/           ← skills do Claude Code (carregadas sozinhas nesta pasta)
+.claude/settings.json     ← prepara as ferramentas quando a sessão roda na nuvem
+nuvem/                    ← modo celular: instalação, baixar o vídeo e entregar o resultado
+produtos/                 ← roteiros, estilos e assets por produto
+projetos/                 ← edições já feitas, para referência
 estilos/                  ← catálogo de estilos de vídeo
 kit/
   README.md               ← instalação e uso dos scripts
@@ -119,5 +124,5 @@ kit/
 ```
 
 ## Licença
-Treinamento e kit: MIT. As skills em `skills/` vêm do projeto open source HyperFrames (HeyGen) e seguem a
+Treinamento e kit: MIT. As skills em `.claude/skills/` vêm do projeto open source HyperFrames (HeyGen) e seguem a
 licença original dele.
