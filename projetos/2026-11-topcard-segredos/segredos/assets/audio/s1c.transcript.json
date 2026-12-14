@@ -1,0 +1,90 @@
+{
+  "audio": "assets/audio/s1c.wav",
+  "language": "pt",
+  "words": [
+    {
+      "text": "Crediário",
+      "start": 0.02,
+      "end": 0.58,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "é",
+      "start": 0.62,
+      "end": 0.68,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "ter",
+      "start": 0.72,
+      "end": 0.86,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "tudo",
+      "start": 0.96,
+      "end": 1.2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "isso",
+      "start": 1.3,
+      "end": 1.48,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "na",
+      "start": 1.5,
+      "end": 1.62,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "palma",
+      "start": 1.66,
+      "end": 1.92,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "da",
+      "start": 1.96,
+      "end": 2.02,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "mão,",
+      "start": 2.1,
+      "end": 2.26,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "em",
+      "start": 2.58,
+      "end": 2.72,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "dois",
+      "start": 2.76,
+      "end": 3,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "ou",
+      "start": 3.04,
+      "end": 3.14,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "três",
+      "start": 3.18,
+      "end": 3.4,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "cliques",
+      "start": 3.46,
+      "end": 3.84,
+      "speaker": "speaker_0"
+    }
+  ]
+}

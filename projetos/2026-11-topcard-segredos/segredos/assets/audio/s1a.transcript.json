@@ -1,0 +1,36 @@
+{
+  "audio": "assets/audio/s1a.wav",
+  "language": "pt",
+  "words": [
+    {
+      "text": "Um:",
+      "start": 0,
+      "end": 0.18,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "crediário",
+      "start": 1.14,
+      "end": 1.7,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "não",
+      "start": 1.74,
+      "end": 1.88,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "é",
+      "start": 1.92,
+      "end": 2.02,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "fiado",
+      "start": 2.06,
+      "end": 2.42,
+      "speaker": "speaker_0"
+    }
+  ]
+}

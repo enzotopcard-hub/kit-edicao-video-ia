@@ -1,0 +1,78 @@
+{
+  "audio": "assets/audio/s2c.wav",
+  "language": "es",
+  "words": [
+    {
+      "text": "Limite",
+      "start": 0.06,
+      "end": 0.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "certo",
+      "start": 0.56,
+      "end": 0.88,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "para",
+      "start": 0.9,
+      "end": 1.02,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "o",
+      "start": 1.04,
+      "end": 1.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "cliente",
+      "start": 1.12,
+      "end": 1.5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "certo",
+      "start": 1.62,
+      "end": 1.94,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "evita",
+      "start": 2.28,
+      "end": 2.58,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 2.62,
+      "end": 2.64,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "dívida",
+      "start": 2.72,
+      "end": 3.06,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "antes",
+      "start": 3.12,
+      "end": 3.4,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "dela",
+      "start": 3.44,
+      "end": 3.6,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "nascer",
+      "start": 3.66,
+      "end": 3.98,
+      "speaker": "speaker_0"
+    }
+  ]
+}

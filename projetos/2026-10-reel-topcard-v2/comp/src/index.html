@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<!--
+  Reel Topcard v2 · "Uma história que você já sabe" (sem marca WantCash)
+  Tempos = vídeo JÁ CORTADO (tight.mp4, 96,71 s). Encerramento com logo Topcard: 96,71 → 98,81.
+-->
+<style>
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Medium.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: block; }
+
+/* cores Topcard: verde da estrela, verde-limão, azul-marinho */
+:root { --bg: #f5f5f7; --ink: #1d1d1f; --ink2: #6e6e73; --tc: #00a651; --tcl: #a6ce39; --navy: #3e3f94; --red: #ff3b30; --gray: #8e8e93; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f5f5f7; font-family: "Geist", sans-serif; color: #1d1d1f; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+.layer { position: absolute; inset: 0; }
+.ico svg { width: 100%; height: 100%; display: block; }
+
+.cam { position: absolute; inset: 0; transform-origin: 540px 960px; clip-path: inset(0px round 0px); }
+.zoom { position: absolute; inset: 0; transform-origin: 600px 860px; }
+.zoom video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+#camShadow { position: absolute; left: 270px; top: 900px; width: 540px; height: 960px; border-radius: 36px;
+  box-shadow: 0 40px 90px rgba(0,0,0,.16), 0 8px 24px rgba(0,0,0,.08); opacity: 0; }
+#dim { position: absolute; inset: 0; background: #000; opacity: 0; }
+#desat { position: absolute; inset: 0; background: #808080; mix-blend-mode: saturation; opacity: 0; }
+
+.bw { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; text-transform: uppercase;
+  letter-spacing: -0.045em; line-height: .9; opacity: 0;
+  background: linear-gradient(180deg, var(--navy) 20%, var(--tc) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+#plate { position: absolute; inset: 0; background: var(--bg); opacity: 0; }
+#plate::after { content: ""; position: absolute; left: 50%; top: 45%; width: 1400px; height: 1400px; transform: translate(-50%,-50%);
+  background: radial-gradient(closest-side, rgba(255,255,255,1), rgba(255,255,255,0)); }
+#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+
+.scene { position: absolute; inset: 0; opacity: 0; }
+.serif { font-family: "Fraunces", serif; font-style: italic; font-weight: 600; letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #1d1d1f 30%, rgba(29,29,31,.58)); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .08em; }
+.serif.w { background: linear-gradient(180deg, #fff 35%, rgba(255,255,255,.7)); -webkit-background-clip: text; background-clip: text; }
+.glass { background: rgba(255,255,255,.88); border: 1px solid rgba(0,0,0,.06); border-radius: 44px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.18), 0 4px 14px rgba(0,0,0,.06); }
+.block { position: absolute; left: 0; right: 0; text-align: center; transform-origin: 540px 200px; }
+.s { font-weight: 500; font-size: 60px; color: var(--ink2); }
+.big { font-weight: 600; font-size: 132px; letter-spacing: -0.045em; line-height: 1.05; white-space: nowrap; }
+
+/* gancho: palavra por palavra, acumulando (tinta escura na parede clara) */
+#hook { position: absolute; left: 70px; right: 70px; top: 165px; text-align: center; font-weight: 700; font-size: 88px; letter-spacing: -0.045em;
+  line-height: 1.02; color: var(--ink); }
+#hook span { display: inline-block; opacity: 0; margin: 0 .1em; }
+#hook span.g { color: var(--tc); }
+
+.tile { position: absolute; background: #fff; border-radius: 48px; box-shadow: 0 30px 70px rgba(0,0,0,.22), 0 4px 12px rgba(0,0,0,.08);
+  display: grid; place-items: center; opacity: 0; }
+.tile img { width: 86%; height: 86%; object-fit: contain; }
+#tcCorner { left: 56px; top: 168px; width: 230px; height: 230px; border-radius: 52px; }
+#n23 { position: absolute; left: 790px; top: 560px; width: 270px; text-align: center; opacity: 0; }
+#n23 .n { font-weight: 700; font-size: 230px; letter-spacing: -0.06em; line-height: .9; color: #1d1d1f;
+  text-shadow: 1px 1px 0 #3a3a3c, 2px 2px 0 #3a3a3c, 3px 3px 0 #48484a, 4px 4px 0 #48484a, 5px 5px 0 #545456, 6px 6px 0 #545456,
+  7px 7px 0 #636366, 10px 14px 30px rgba(0,0,0,.28), 0 0 50px rgba(0,166,81,.28); }
+#n23 .a { font-size: 70px; margin-top: 2px; }
+
+#nen { position: absolute; left: 0; right: 0; top: 1240px; text-align: center; opacity: 0; }
+#nen .a { font-weight: 600; font-size: 76px; color: #fff; letter-spacing: -0.02em; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+#nen .b { font-size: 132px; line-height: 1.05; filter: drop-shadow(0 2px 16px rgba(0,0,0,.45)); }
+
+.chip { position: absolute; top: 300px; width: 160px; height: 160px; border-radius: 40px; display: grid; place-items: center; opacity: 0; }
+.chip .ico { width: 78px; height: 78px; color: var(--navy); }
+
+.bubble { position: absolute; left: 90px; width: 900px; top: 220px; padding: 34px 44px 30px; border-radius: 40px 40px 40px 12px;
+  background: #e3f9da; box-shadow: 0 30px 80px rgba(0,0,0,.24), 0 4px 14px rgba(0,0,0,.08); opacity: 0; transform-origin: 80px 300px; }
+.bubble .t { position: relative; display: block; font-weight: 500; font-size: 54px; line-height: 1.22; color: #111b21; letter-spacing: -0.01em; }
+.bubble .meta { display: flex; justify-content: flex-end; color: #53bdeb; margin-top: 6px; }
+.bubble .meta .ico { width: 44px; height: 44px; }
+.strikeLine { position: absolute; height: 10px; margin-top: -5px; border-radius: 6px; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+#chk { position: absolute; right: -34px; top: -40px; width: 120px; height: 120px; border-radius: 60px; background: var(--tc); color: #fff;
+  display: grid; place-items: center; box-shadow: 0 16px 40px rgba(0,166,81,.45); opacity: 0; }
+#chk .ico { width: 70px; height: 70px; }
+
+.xt { position: absolute; top: 240px; width: 250px; height: 270px; border-radius: 48px; opacity: 0; }
+.xt .ico { position: absolute; left: 65px; top: 40px; width: 120px; height: 120px; color: var(--gray); }
+.xt .lb { position: absolute; left: 0; right: 0; top: 182px; text-align: center; font-weight: 600; font-size: 40px; color: var(--ink2); }
+.xt .sl { position: absolute; left: 30px; top: 116px; width: 190px; height: 14px; border-radius: 8px; background: var(--red);
+  transform-origin: 0 50%; transform: rotate(-32deg) scaleX(0); box-shadow: 0 4px 14px rgba(255,59,48,.4); }
+
+#cal { position: absolute; left: 380px; top: 170px; width: 320px; height: 350px; opacity: 0; perspective: 1400px; }
+#cal .base { position: absolute; inset: 0; border-radius: 40px; background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.2); }
+#cal .head { position: absolute; left: 0; right: 0; top: 0; height: 92px; border-radius: 40px 40px 0 0; background: #c7c7cc; }
+#cal .ring { position: absolute; top: -18px; width: 22px; height: 52px; border-radius: 11px; background: #8e8e93; }
+#cal .pg { position: absolute; left: 0; right: 0; top: 92px; bottom: 0; background: #fff; border-radius: 0 0 40px 40px; display: grid; place-items: center;
+  font-weight: 700; font-size: 104px; letter-spacing: -0.04em; color: #8e8e93; transform-origin: 50% 0; backface-visibility: hidden; border-top: 2px solid #e5e5ea; }
+
+#seal { position: absolute; left: 330px; top: 470px; height: 112px; padding: 0 38px 0 18px; border-radius: 56px; display: flex; align-items: center; gap: 14px;
+  background: var(--navy); color: #fff; font-weight: 700; font-size: 48px; letter-spacing: .02em; opacity: 0; box-shadow: 0 20px 50px rgba(62,63,148,.4); }
+#seal .c { width: 80px; height: 80px; border-radius: 40px; background: var(--tc); display: grid; place-items: center; }
+#seal .c .ico { width: 50px; height: 50px; color: #fff; }
+#lim { position: absolute; left: 120px; top: 180px; width: 840px; height: 270px; padding: 40px 50px; opacity: 0; }
+#lim small { display: block; font-size: 32px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+#lim b { display: block; font-size: 58px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; color: var(--navy); }
+#lim b span { color: var(--tc); }
+#lim .tr { position: absolute; left: 50px; right: 50px; bottom: 44px; height: 38px; border-radius: 19px; background: #e8e8ed; overflow: hidden; }
+#lim .fill { position: absolute; inset: 0; border-radius: 19px; background: linear-gradient(90deg, var(--tc), var(--tcl)); transform-origin: 0 50%; transform: scaleX(0); }
+.dc { position: absolute; width: 470px; height: 150px; padding: 0 30px; display: flex; align-items: center; gap: 24px; border-radius: 40px; opacity: 0; }
+.dc .i { width: 92px; height: 92px; border-radius: 28px; display: grid; place-items: center; color: #fff; flex: none; }
+.dc .i .ico { width: 56px; height: 56px; }
+.dc b { font-size: 54px; font-weight: 700; letter-spacing: -0.02em; }
+
+/* celular na palma da mão (rastreado) */
+#palmGlow { position: absolute; left: 0; top: 0; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,255,240,.85), rgba(166,206,57,.35) 45%, rgba(166,206,57,0)); opacity: 0; mix-blend-mode: screen; }
+#palmPh { position: absolute; left: 0; top: 0; width: 250px; height: 530px; border-radius: 44px; background: #1d1d1f; padding: 9px;
+  box-shadow: 0 40px 70px rgba(0,0,0,.35), 0 0 60px rgba(166,206,57,.45), inset 0 0 0 2px #3a3a3c; opacity: 0; transform-origin: 125px 530px; }
+#palmPh .scr, #ph .scr { position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #fff; }
+#palmPh img, #ph img { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 50% 0; }
+.isl { position: absolute; left: 50%; top: 12px; width: 76px; height: 22px; margin-left: -38px; border-radius: 11px; background: #000; z-index: 3; }
+
+/* celular na tela dividida */
+#phWrap { position: absolute; left: 0; right: 0; top: 0; height: 900px; perspective: 1800px; }
+#ph { position: absolute; left: 370px; top: 150px; width: 340px; height: 712px; border-radius: 58px; background: #1d1d1f; padding: 12px;
+  box-shadow: 0 50px 90px rgba(0,0,0,.28), inset 0 0 0 2px #3a3a3c; opacity: 0; }
+#ph .scr { border-radius: 46px; }
+#miniCard { position: absolute; left: 730px; top: 560px; width: 300px; height: 189px; border-radius: 22px; opacity: 0; overflow: hidden;
+  background: linear-gradient(135deg, #4b4ca8, #2b2c6e); box-shadow: 0 24px 50px rgba(62,63,148,.45); color: #fff; padding: 24px; }
+#miniCard::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%; background: rgba(0,166,81,.55); }
+#miniCard b { position: relative; z-index: 1; display: block; font-size: 26px; font-weight: 700; letter-spacing: .06em; }
+#miniCard .chipc { position: relative; z-index: 1; width: 50px; height: 38px; border-radius: 8px; background: linear-gradient(135deg, #eee, #b8b8c0); margin-top: 22px; }
+#miniCard .ok { position: absolute; z-index: 2; right: 16px; top: 16px; width: 56px; height: 56px; border-radius: 28px; background: var(--tc); display: grid; place-items: center; }
+#miniCard .ok .ico { width: 34px; height: 34px; }
+
+#notif { position: absolute; left: 10px; right: 10px; top: 44px; height: 92px; padding: 0 14px; display: flex; align-items: center; gap: 12px; z-index: 4;
+  border-radius: 24px; background: rgba(255,255,255,.94); box-shadow: 0 12px 30px rgba(0,0,0,.25); opacity: 0; }
+#notif .ic { width: 56px; height: 56px; border-radius: 14px; background: var(--tc); color: #fff; display: grid; place-items: center; flex: none; }
+#notif .ic .ico { width: 32px; height: 32px; }
+#notif small { display: block; font-size: 15px; font-weight: 600; color: var(--ink2); letter-spacing: .04em; text-transform: uppercase; }
+#notif b { display: block; font-size: 27px; font-weight: 700; letter-spacing: -0.02em; }
+
+#clk { position: absolute; left: 730px; top: 250px; height: 110px; padding: 0 34px; border-radius: 55px; background: var(--navy); color: #fff;
+  font-weight: 700; font-size: 66px; letter-spacing: .02em; display: grid; place-items: center; opacity: 0; box-shadow: 0 20px 50px rgba(0,0,0,.3);
+  font-variant-numeric: tabular-nums; }
+
+#cta { position: absolute; left: 190px; top: 250px; width: 700px; height: 150px; border-radius: 75px; background: var(--tc); color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 22px; font-size: 64px; font-weight: 700; letter-spacing: -0.02em; opacity: 0;
+  box-shadow: 0 30px 70px rgba(0,166,81,.4); }
+#cta .ico { width: 72px; height: 72px; }
+
+#endWrap { position: absolute; inset: 0; perspective: 1800px; }
+#tcEnd { left: 290px; top: 670px; width: 500px; height: 500px; border-radius: 100px; }
+
+/* legendas: bloco inteiro com fade; fonte grossa branca com contorno, palavra-chave em verde Topcard */
+#caps { position: absolute; left: 50px; right: 50px; top: 1440px; height: 150px; }
+.chunk { position: absolute; inset: 0; display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 18px; opacity: 0; }
+.cw { display: inline-block; font-weight: 600; font-size: 66px; color: #fff; letter-spacing: -0.015em; text-shadow: 0 2px 22px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.4); }
+.cw.k { font-family: "Fraunces", serif; font-style: italic; font-size: 80px; text-shadow: none;
+  background: linear-gradient(180deg, #fff 35%, rgba(255,255,255,.66)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(0,0,0,.5)); padding: 0 .06em; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/" } }</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{{DUR2}}" data-fps="30">
+
+  <div id="camShadow"></div>
+  <div class="cam"><div class="zoom"><video id="vid" class="clip" src="tight.mp4" muted playsinline data-start="0" data-duration="{{VDUR}}" data-track-index="1"></video></div>
+    <div id="dim"></div><div id="desat"></div></div>
+
+  <div class="layer" id="behind">
+    <div class="bw" id="bwOF" style="top:290px;font-size:250px;">outro<br>final</div>
+  </div>
+  <!-- recorte da pessoa só no "OUTRO FINAL" (43,90 → 45,05) -->
+  <div class="cam" id="pcam"><div class="zoom"><video id="pvid" class="clip" src="person.webm" muted playsinline data-start="{{PSTART}}" data-duration="{{PDUR}}" data-track-index="2"></video></div></div>
+
+  <div id="plate"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+
+  <div class="layer" id="ui">
+    <div id="hook"><span>UMA</span><span>HISTÓRIA</span><span>QUE</span><span>VOCÊ</span><span class="g">JÁ</span><span class="g">SABE</span></div>
+
+    <div class="tile" id="tcCorner"><img src="img/logo-topcard.png" alt=""></div>
+    <div id="n23"><div class="n">23</div><div class="a serif">anos</div></div>
+
+    <div class="ico" id="mGlint" style="position:absolute;left:640px;top:170px;width:90px;height:90px;color:var(--tc);opacity:0">{{i:sparkles}}</div>
+    <div id="nen"><div class="a">nenhuma experiência</div><div><span class="b serif w">é individual.</span></div></div>
+
+    <div class="chip glass" id="ch1" style="left:60px"><div class="ico">{{i:store}}</div></div>
+    <div class="chip glass" id="ch2" style="left:250px"><div class="ico">{{i:store}}</div></div>
+    <div class="chip glass" id="ch3" style="left:460px"><div class="ico">{{i:store}}</div></div>
+    <div class="chip glass" id="ch4" style="left:670px"><div class="ico">{{i:store}}</div></div>
+    <div class="chip glass" id="ch5" style="left:860px"><div class="ico">{{i:store}}</div></div>
+
+    <div class="bubble" id="bub"><div class="t">Separa pra mim, que semana que vem eu passo aqui 😅<div class="strikeLine bx" style="left:-6px;width:735px;top:33px"></div><div class="strikeLine bx" style="left:-6px;width:580px;top:99px"></div></div>
+      <div class="meta"><div class="ico">{{i:check-check}}</div></div><div id="chk"><div class="ico">{{i:check}}</div></div></div>
+
+    <div class="xt glass" id="x1" style="left:60px"><div class="ico">{{i:credit-card}}</div><div class="lb">limite</div><div class="sl"></div></div>
+    <div class="xt glass" id="x2" style="left:415px"><div class="ico">{{i:dollar-sign}}</div><div class="lb">dinheiro</div><div class="sl"></div></div>
+    <div class="xt glass" id="x3" style="left:770px"><div class="ico">{{i:calendar-days}}</div><div class="lb">prazo</div><div class="sl"></div></div>
+
+    <div class="scene" id="scP"><div class="block" style="top:700px">
+      <div class="s" id="pS">porque ela sabe,</div>
+      <div class="big" id="pB">você não vende</div>
+      <div id="pC"><span class="serif" style="font-size:170px">a prazo.</span></div>
+    </div></div>
+
+    <div id="cal"><div class="base"></div><div class="head"></div>
+      <div class="ring" style="left:80px"></div><div class="ring" style="left:218px"></div>
+      <div class="pg" id="pg5">SEX</div><div class="pg" id="pg4">QUI</div><div class="pg" id="pg3">QUA</div><div class="pg" id="pg2">TER</div><div class="pg" id="pg1">SEG</div></div>
+
+    <div id="seal"><div class="c"><div class="ico">{{i:check}}</div></div>A PRAZO</div>
+
+    <div class="glass" id="lim"><small>limite da cliente</small><b>liberado por <span>você</span></b><div class="tr"><div class="fill" id="limF"></div></div></div>
+
+    <div class="scene" id="scH"><div class="block" style="top:700px">
+      <div class="s" id="hS">ela leva a peça na hora</div>
+      <div class="big" id="hB">e tem prazo</div>
+      <div id="hC"><span class="serif" style="font-size:160px">pra pagar.</span></div>
+    </div></div>
+
+    <div class="dc glass" id="d1" style="left:50px;top:170px"><div class="i" style="background:var(--tc)"><div class="ico">{{i:check}}</div></div><b>Em dia</b></div>
+    <div class="dc glass" id="d2" style="left:560px;top:170px"><div class="i" style="background:var(--red)"><div class="ico">{{i:triangle-alert}}</div></div><b>Devendo</b></div>
+    <div class="dc glass" id="d3" style="left:50px;top:345px"><div class="i" style="background:var(--tc)"><div class="ico">{{i:check}}</div></div><b>Compra</b></div>
+    <div class="dc glass" id="d4" style="left:560px;top:345px"><div class="i" style="background:var(--gray)"><div class="ico">{{i:triangle-alert}}</div></div><b>Sumiu</b></div>
+
+    <div id="clk">22:00</div>
+
+    <div id="palmGlow"></div>
+    <div id="palmPh"><div class="scr"><div class="isl"></div><img id="pphImg" src="img/vitrine.png" alt=""></div></div>
+
+    <div id="phWrap"><div id="ph"><div class="scr"><div class="isl"></div><img id="phImg" src="img/vitrine.png" alt=""><div id="notif"><div class="ic ico">{{i:shopping-bag}}</div><div><small>sua loja · agora</small><b>Nova venda! 🛍️</b></div></div></div></div></div>
+    <div id="miniCard"><b>SUA MARCA</b><div class="chipc"></div><div class="ok ico">{{i:check}}</div></div>
+
+    
+    <div id="cta"><div class="ico">{{i:message-circle}}</div>Pode me chamar</div>
+
+    <div class="scene" id="scEnd"><div id="endWrap"><div class="tile" id="tcEnd"><img src="img/logo-topcard.png" alt=""></div></div></div>
+  </div>
+
+  <div id="caps"></div>
+  <audio id="voice" src="tight.mp4" data-start="0" data-duration="{{VDUR}}" data-track-index="10" data-volume="1"></audio>
+
+<script src="vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const WORDS = {{WORDS}};
+  const VD = {{VDUR}};
+  const tl = gsap.timeline({ paused: true });
+  const P = (s) => document.querySelector(s);
+  const norm = (w) => w.toLowerCase().replace(/[.,!?…]+$/g, "");
+  // âncora: início da 1ª ocorrência de `w` a partir de `after` (s) — os tempos seguem a fala, não números fixos
+  const find = (w, after) => { const x = WORDS.find((k) => k.s >= after - 0.001 && norm(k.w).split(" ").includes(w)); if (!x) throw new Error("âncora " + w); return x; };
+  const W = (w, after = 0) => find(w, after).s;
+  const E = (w, after = 0) => find(w, after).e;
+  const A = {};
+  A.meu = W("meu"); A.top = W("topcard"); A.n23 = W("23"); A.nen = W("nenhuma"); A.ind = W("individual"); A.todas = W("todas");
+  A.sabe1 = W("sabe", A.todas); A.prova = W("prova"); A.gostou = W("gostou"); A.mirror = W("você", A.prova + 0.5);
+  A.fala = W("fala", A.gostou); A.ela2 = W("ela", W("vem"));
+  A.lim = W("limite"); A.din = W("dinheiro"); A.prz = W("prazo"); A.porque = W("porque", A.prz);
+  A.eai = W("e", W("vende")); A.seu = W("seu"); A.vaipassar = W("vai", W("ou")); A.mas = W("mas", W("vendeu"));
+  A.outro = W("outro"); A.esse = W("esse"); A.marca = W("marca"); A.aprazo = W("prazo", W("vendeu", A.marca));
+  A.quem = W("quem"); A.limite2 = W("limite", A.quem); A.ela3 = W("ela", W("mesmo", A.quem)); A.evoce = W("e", W("pagar", A.ela3));
+  A.dia = W("dia"); A.dev = W("devendo"); A.comp = W("compra", A.dev); A.sumiu = W("sumiu"); A.esabe = W("e", A.sumiu + 0.3);
+  A.dez = W("10"); A.essaH = W("essa", A.dez); A.agora = W("agora", A.essaH); A.mao = E("mão"); A.ela4 = W("ela", A.mao);
+  A.pedido = W("pedido"); A.cartao = W("cartão", A.pedido); A.essaF = W("essa", W("pegar")); A.outro2 = W("outro", A.essaF);
+  A.final2 = W("final", A.essaF); A.se = W("se", A.final2); A.pode = W("pode", W("custo"));
+  // trava se alguma âncora pegou a palavra errada (fora da ordem da fala)
+  const ORDER = ["meu", "top", "n23", "nen", "ind", "todas", "sabe1", "prova", "mirror", "gostou", "fala", "ela2", "lim", "din", "prz", "porque",
+                 "eai", "seu", "vaipassar", "mas", "outro", "esse", "marca", "aprazo", "quem", "limite2", "ela3", "evoce", "dia", "dev", "comp",
+                 "sumiu", "esabe", "dez", "essaH", "agora", "mao", "ela4", "pedido", "cartao", "essaF", "outro2", "final2", "se", "pode"];
+  ORDER.forEach((k, i) => { if (i && !(A[k] > A[ORDER[i - 1]])) throw new Error(`âncora fora de ordem: ${ORDER[i - 1]}=${A[ORDER[i - 1]]} ${k}=${A[k]}`); });
+  window.__A = A;
+
+  // ---------- LEGENDAS ----------
+  const HIDE = [[0, A.meu - 0.05], [A.nen - 0.4, A.ind + 0.6], [A.porque, A.eai - 0.05], [A.outro - 0.3, A.marca - 1.5],
+                [A.ela3 - 0.05, A.evoce - 0.05], [A.agora - 0.15, A.mao + 0.2], [A.ela4 - 0.05, A.essaF - 0.05], [VD, 999]];
+  const KEY = new Set(["história", "topcard", "individual", "todas", "gostou", "separar", "prazo", "sacola", "final", "marca", "segurança",
+                       "dia", "devendo", "sumiu", "noite", "tamanho", "acabou", "novidade", "custo", "chamar"]);
+  const hidden = (t) => HIDE.some(([a, b]) => t >= a - 0.01 && t < b);
+  const clean = (w) => w.replace(/[.,!?…]+$/g, "");
+  const chunks = []; let cur = null;
+  WORDS.forEach((w, i) => {
+    if (hidden(w.s)) { cur = null; return; }
+    const prev = WORDS[i - 1];
+    const brk = !cur || cur.words.length >= 3 || /[,.?!]$/.test(prev ? prev.w : "") || (prev && w.s - prev.e > 0.35);
+    if (brk) { cur = { words: [] }; chunks.push(cur); }
+    cur.words.push(w);
+  });
+  for (let i = 0; i < chunks.length - 1; i++) {
+    const c = chunks[i], n = chunks[i + 1];
+    const endsSentence = /[.?!…]$/.test(c.words[c.words.length - 1].w);
+    if (!endsSentence && n.words[0].s - c.words[0].s < 0.5 && c.words.length + n.words.length <= 4 && !HIDE.some(([h]) => h > c.words[0].s && h <= n.words[0].s)) {
+      c.words = c.words.concat(n.words); chunks.splice(i + 1, 1); i--;
+    }
+  }
+  for (let i = 1; i < chunks.length; i++) {
+    const p = chunks[i - 1], c = chunks[i], n = chunks[i + 1];
+    const short = n && n.words[0].s - c.words[0].s < 0.5;
+    if (short && /[.?!…]$/.test(c.words[c.words.length - 1].w) && !/[.?!…]$/.test(p.words[p.words.length - 1].w) &&
+        p.words.length + c.words.length <= 4 && c.words[0].s - p.words[p.words.length - 1].e < 0.35) {
+      p.words = p.words.concat(c.words); chunks.splice(i, 1); i--;
+    }
+  }
+  const capsEl = P("#caps");
+  chunks.forEach((c, ci) => {
+    const el = document.createElement("div"); el.className = "chunk";
+    c.words.forEach((w) => { const s = document.createElement("span"); const t = clean(w.w);
+      s.className = "cw" + (KEY.has(t.toLowerCase()) ? " k" : ""); s.textContent = t; el.appendChild(s); });
+    capsEl.appendChild(el);
+    const start = c.words[0].s, nxt = chunks[ci + 1];
+    let end = c.words[c.words.length - 1].e + 0.5;
+    if (nxt && nxt.words[0].s < end + 0.6) end = nxt.words[0].s;
+    const hz = HIDE.find(([a]) => a > start); if (hz && end > hz[0]) end = hz[0];
+    const tIn = Math.max(0, start - 0.04);
+    const dIn = Math.max(0.06, Math.min(0.2, (end - tIn) * 0.4));
+    const tOut = Math.max(tIn + dIn, end - 0.12);
+    const dOut = Math.max(0.04, Math.min(0.1, end - tOut));
+    tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dIn, ease: "power2.out", immediateRender: false }, tIn);
+    tl.fromTo(el, { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: dOut, ease: "power1.in", immediateRender: false }, tOut);
+  });
+
+  // ---------- helpers ----------
+  const scene = (sel, t0, t1) => { tl.set(sel, { opacity: 1 }, t0); if (t1) tl.set(sel, { opacity: 0 }, t1); };
+  const rise = (sel, t, d = 0.3) => tl.fromTo(sel, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: d, ease: "power3.out", immediateRender: false }, t);
+  const pop = (sel, t0, t1, s = 1.6) => { tl.fromTo(sel, { opacity: 0, y: -24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: `back.out(${s})`, immediateRender: false }, t0);
+    if (t1) tl.to(sel, { opacity: 0, y: -16, duration: 0.16, ease: "power2.in" }, t1 - 0.16); };
+  const out = (sel, t) => tl.set(sel, { opacity: 0 }, t);
+  const plate = (id, t0, t1, a, b, c) => {
+    scene("#plate", t0, t1); scene(id, t0, t1);
+    tl.fromTo(id + " .block", { scale: 1.07 }, { scale: 1, duration: 0.32, ease: "power2.out", immediateRender: false }, t0);
+    tl.fromTo(id + " .block", { scale: 1 }, { scale: 1.035, duration: t1 - t0 - 0.32, ease: "none", immediateRender: false }, t0 + 0.32);
+    rise(a, t0, 0.24); rise(b, t0 + 0.3); tl.fromTo(c, { opacity: 0, x: -1080 }, { opacity: 1, x: 0, duration: 0.24, ease: "power3.out", immediateRender: false }, t0 + 0.75);
+  };
+
+  // ---------- CÂMERA: punch-in nas pausas reais da fala (onde há corte), alternando aberto/fechado ----------
+  const NOZOOM = [[A.outro - 0.6, A.marca], [A.agora - 0.4, A.mao + 0.3], [A.ela4 - 0.1, A.essaF], [A.porque, A.eai], [A.ela3, A.evoce]];
+  tl.fromTo(".zoom", { scale: 1 }, { scale: 1.06, duration: A.meu - 0.1, ease: "none", immediateRender: false }, 0);
+  let alt = 0, last = -9;
+  WORDS.forEach((w, i) => {
+    if (!i || w.s - WORDS[i - 1].e < 0.18 || w.s - last < 1.2) return;
+    if (NOZOOM.some(([a, b]) => w.s > a && w.s < b)) return;
+    const S = alt++ % 2 ? 1.12 : 1.0;
+    tl.fromTo(".zoom", { scale: S * 1.07 }, { scale: S, duration: 0.32, ease: "power2.out", immediateRender: false }, w.s - 0.05);
+    last = w.s;
+  });
+  tl.set(".zoom", { scale: 1 }, A.outro - 0.6);
+  tl.set(".zoom", { scale: 1 }, A.agora - 0.4);
+  tl.set(".zoom", { transformOrigin: "820px 1260px" }, A.esse - 0.25);
+  tl.fromTo(".zoom", { scale: 1, y: 0 }, { scale: 1.35, y: -120, duration: 0.4, ease: "power3.out", immediateRender: false }, A.esse - 0.25);
+  tl.to(".zoom", { scale: 1, y: 0, duration: 0.4, ease: "power3.inOut" }, A.esse + 1.05);
+  tl.set(".zoom", { transformOrigin: "600px 860px" }, A.marca - 0.1);
+
+  function split(t0, t1) {
+    tl.set(".zoom", { scale: 1 }, t0);
+    tl.fromTo(".cam", { scale: 1, y: 0, clipPath: "inset(0px round 0px)" },
+      { scale: 0.5, y: 420, clipPath: "inset(0px round 72px)", duration: 0.55, ease: "power3.inOut", immediateRender: false }, t0);
+    tl.fromTo("#camShadow", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, t0 + 0.3);
+    tl.set(".cam", { scale: 1, y: 0, clipPath: "inset(0px round 0px)" }, t1);
+    tl.set("#camShadow", { opacity: 0 }, t1);
+  }
+
+  // ---------- COR ----------
+  tl.fromTo("#dim", { opacity: 0 }, { opacity: 0.38, duration: 0.25, immediateRender: false }, A.nen - 0.35); tl.set("#dim", { opacity: 0 }, A.ind + 0.6);
+  tl.set("#desat", { opacity: 0.38 }, A.eai - 0.08); tl.set("#dim", { opacity: 0.06 }, A.eai - 0.08);
+  tl.set("#desat", { opacity: 0 }, A.mas - 0.08); tl.set("#dim", { opacity: 0 }, A.mas - 0.08);
+
+  // ---------- CENAS ----------
+  const hk = ["uma", "história", "que", "você", "já", "sabe"].map((w) => W(w));
+  hk.forEach((t, i) => tl.fromTo(`#hook span:nth-child(${i + 1})`, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, i ? t - 0.04 : 0));
+  tl.set("#hook span:nth-child(1)", { opacity: 1 }, 0);
+  tl.to("#hook", { opacity: 0, duration: 0.14 }, A.meu - 0.16);
+  tl.fromTo("#tcCorner", { opacity: 0, rotationY: -540, scale: 0.6, transformPerspective: 1200 },
+    { opacity: 1, rotationY: 0, scale: 1, duration: 0.9, ease: "power3.out", immediateRender: false }, A.top - 0.06);
+  tl.to("#tcCorner", { rotationY: 14, duration: 1.0, ease: "sine.inOut" }, A.top + 0.84);
+  tl.to("#tcCorner", { opacity: 0, scale: 0.85, duration: 0.18 }, A.n23 - 0.2);
+  tl.fromTo("#n23", { opacity: 0, rotationY: -75, x: 80, transformPerspective: 1000 }, { opacity: 1, rotationY: -12, x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, A.n23 - 0.04);
+  tl.to("#n23", { rotationY: 8, duration: 1.0, ease: "sine.inOut" }, A.n23 + 0.46);
+  out("#n23", W("e", A.n23) - 0.05);
+  tl.fromTo("#nen", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, A.nen - 0.04);
+  tl.fromTo("#nen .b", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.6)", immediateRender: false }, A.ind - 0.15);
+  out("#nen", A.ind + 0.6);
+  ["#ch1", "#ch2", "#ch3", "#ch4", "#ch5"].forEach((s, i) => pop(s, A.todas - 0.5 + i * 0.09, A.sabe1 - 0.05, 1.8));
+  tl.fromTo("#mGlint", { opacity: 0, scale: 0.3, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)", immediateRender: false }, A.gostou - 0.04);
+  out("#mGlint", A.gostou + 0.6);
+  tl.set("#bub .bx", { scaleX: 0 }, A.fala - 0.2);
+  tl.fromTo("#bub", { opacity: 0, scale: 0.7, rotationX: 18, transformPerspective: 1400 }, { opacity: 1, scale: 1, rotationX: 0, duration: 0.42, ease: "back.out(1.5)", immediateRender: false }, A.fala);
+  out("#bub", A.ela2 - 0.05);
+  [["#x1", A.lim], ["#x2", A.din], ["#x3", A.prz]].forEach(([s, t]) => {
+    pop(s, t - 0.3, A.porque, 1.6);
+    tl.fromTo(s + " .sl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, t + 0.12);
+  });
+  plate("#scP", A.porque, A.eai - 0.05, "#pS", "#pB", "#pC");
+  pop("#cal", A.seu - 0.04, A.vaipassar - 0.3, 1.5);
+  ["#pg1", "#pg2", "#pg3", "#pg4"].forEach((s, i) => tl.fromTo(s, { rotationX: 0 }, { rotationX: 110, duration: 0.22, ease: "power2.in", immediateRender: false }, A.seu + 0.3 + i * 0.22));
+  tl.fromTo("#bwOF", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, A.outro - 0.12);
+  out("#bwOF", A.esse - 0.25); out("#pcam", A.esse - 0.25);
+  tl.fromTo("#seal", { opacity: 0, scale: 0.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.42, ease: "back.out(2)", immediateRender: false }, A.aprazo - 0.04);
+  out("#seal", A.quem - 0.05);
+  pop("#lim", A.quem + 0.2, A.ela3 - 0.05, 1.4);
+  tl.fromTo("#limF", { scaleX: 0 }, { scaleX: 0.82, duration: 0.9, ease: "power3.out", immediateRender: false }, A.limite2);
+  plate("#scH", A.ela3 - 0.05, A.evoce - 0.05, "#hS", "#hB", "#hC");
+  pop("#d1", A.dia - 0.04, A.esabe - 0.05); pop("#d2", A.dev - 0.04, A.esabe - 0.05); pop("#d3", A.comp - 0.04, A.esabe - 0.05); pop("#d4", A.sumiu - 0.04, A.esabe - 0.05);
+  pop("#clk", A.dez - 0.04, A.essaH - 0.05, 1.8);
+  // celular sobre a palma: rastreio medido no bruto (tempos relativos ao "Agora" da tomada)
+  const R = 1.07 / 1.05, a0 = A.agora;
+  const PALM = [[-0.14, 280, 1500], [0.06, 260, 1500], [0.26, 220, 1435], [0.66, 220, 1440], [1.06, 230, 1450], [1.46, 230, 1440],
+                [1.66, 210, 1480], [2.26, 225, 1480], [2.46, 225, 1480]].map(([d, x, y]) => [a0 + d * R, x, y]);
+  tl.set("#palmPh", { x: PALM[0][1] - 125, y: PALM[0][2] - 590 }, a0 - 0.4); tl.set("#palmGlow", { x: PALM[0][1], y: PALM[0][2] - 40 }, a0 - 0.4);
+  for (let i = 1; i < PALM.length; i++) {
+    const [t, x, y] = PALM[i], d = t - PALM[i - 1][0];
+    tl.to("#palmPh", { x: x - 125, y: y - 590, duration: d, ease: "sine.inOut" }, PALM[i - 1][0]);
+    tl.to("#palmGlow", { x: x, y: y - 40, duration: d, ease: "sine.inOut" }, PALM[i - 1][0]);
+  }
+  tl.fromTo("#palmPh", { opacity: 0, scale: 0.2, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.5, ease: "back.out(1.5)", immediateRender: false }, a0);
+  tl.fromTo("#palmGlow", { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: false }, a0 - 0.04);
+  tl.to("#palmPh", { rotation: 3, duration: 2.0, ease: "sine.inOut" }, a0 + 0.5);
+  tl.fromTo("#pphImg", { y: 0 }, { y: -110, duration: 2.2, ease: "sine.inOut", immediateRender: false }, a0 + 0.26);
+  tl.to(["#palmPh", "#palmGlow"], { opacity: 0, scale: 0.6, duration: 0.15, ease: "power2.in" }, PALM[PALM.length - 1][0]);
+  split(A.ela4 - 0.05, A.essaF - 0.05);
+  tl.fromTo("#ph", { opacity: 0, y: 160, rotationY: 28, rotationX: 10 }, { opacity: 1, y: 0, rotationY: 12, rotationX: 4, duration: 0.6, ease: "power3.out", immediateRender: false }, A.ela4 + 0.07);
+  tl.to("#ph", { rotationY: -10, duration: 4.4, ease: "sine.inOut" }, A.ela4 + 0.7);
+  tl.fromTo("#phImg", { y: 0 }, { y: -160, duration: 4.4, ease: "sine.inOut", immediateRender: false }, A.ela4 + 0.7);
+  tl.fromTo("#notif", { opacity: 0, y: -120 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.4)", immediateRender: false }, A.pedido - 0.04);
+  tl.to("#notif", { opacity: 0, y: -40, duration: 0.2 }, A.cartao + 0.6);
+  tl.fromTo("#miniCard", { opacity: 0, x: 120, rotation: 14 }, { opacity: 1, x: 0, rotation: -6, duration: 0.45, ease: "back.out(1.5)", immediateRender: false }, A.cartao - 0.04);
+  out("#ph", A.essaF - 0.05); out("#miniCard", A.essaF - 0.05);
+  tl.set("#bub .bx", { scaleX: 0 }, A.essaF - 0.06); tl.set("#chk", { opacity: 0 }, A.essaF - 0.06);
+  tl.fromTo("#bub", { opacity: 0, scale: 0.7, rotationX: 18, transformPerspective: 1400 }, { opacity: 1, scale: 1, rotationX: 0, duration: 0.42, ease: "back.out(1.5)", immediateRender: false }, A.essaF);
+  tl.fromTo("#bub .bx", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", stagger: 0.16, immediateRender: false }, A.outro2 - 0.3);
+  tl.fromTo("#chk", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.2)", immediateRender: false }, A.final2);
+  out("#bub", A.se - 0.05);
+  pop("#cta", A.pode - 0.04, VD, 1.6);
+  scene("#plate", VD); scene("#scEnd", VD);
+  tl.fromTo("#tcEnd", { opacity: 0, rotationY: -540, scale: 0.6 }, { opacity: 1, rotationY: 0, scale: 1, duration: 1.0, ease: "power3.out", immediateRender: false }, VD + 0.02);
+  tl.to("#tcEnd", { rotationY: 10, duration: 1.0, ease: "sine.inOut" }, VD + 1.02);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/RoundedBoxGeometry.js";
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), alpha: true, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(30, 1080 / 1920, 0.1, 100); camera.position.set(0, 0, 16);
+const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3, 5, 8); scene.add(key);
+const U = 2 * 16 * Math.tan(THREE.MathUtils.degToRad(15)) / 1920;
+const px = (x, y) => new THREE.Vector3((x - 540) * U, (960 - y) * U, 0);
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const outBack = (p, s = 1.6) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+const outExpo = (p) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
+const inOut = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const alu = new THREE.MeshPhysicalMaterial({ color: 0xd4d6dc, metalness: 1, roughness: 0.25 });
+const ceramic = (c) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+
+const hanger = new THREE.Group();
+{
+  const hook = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.045, 16, 48, Math.PI * 1.35), alu);
+  hook.position.set(0.12, 1.42, 0); hook.rotation.z = -0.35; hanger.add(hook);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.32, 16), alu); neck.position.set(0, 1.0, 0); hanger.add(neck);
+  const path = new THREE.CatmullRomCurve3([new THREE.Vector3(-1.35, 0.2, 0), new THREE.Vector3(0, 0.86, 0), new THREE.Vector3(1.35, 0.2, 0),
+    new THREE.Vector3(0, 0.2, 0)], true, "catmullrom", 0.05);
+  hanger.add(new THREE.Mesh(new THREE.TubeGeometry(path, 96, 0.05, 12, true), alu));
+  const prof = [[0.0, 0.62], [0.42, 0.6], [0.5, 0.45], [0.38, 0.05], [0.42, -0.2], [0.95, -1.75], [1.0, -1.82], [0.0, -1.82]].map(([x, y]) => new THREE.Vector2(x, y));
+  const dress = new THREE.Mesh(new THREE.LatheGeometry(prof, 72), ceramic(0xe9cfc4)); dress.scale.set(1, 1, 0.42); dress.position.y = 0.05; hanger.add(dress);
+}
+hanger.visible = false; scene.add(hanger);
+
+const mirror = new THREE.Group();
+{
+  const frame = new THREE.Mesh(new THREE.TorusGeometry(1, 0.1, 24, 96), new THREE.MeshPhysicalMaterial({ color: 0xe8e3da, metalness: 0.9, roughness: 0.2 }));
+  frame.scale.set(1, 1.38, 1); mirror.add(frame);
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(0.97, 96), new THREE.MeshPhysicalMaterial({ color: 0xeef4fb, metalness: 0.92, roughness: 0.08 }));
+  glass.scale.set(1, 1.38, 1); glass.position.z = -0.01; mirror.add(glass);
+}
+mirror.visible = false; scene.add(mirror);
+
+const bag = new THREE.Group();
+{
+  bag.add(new THREE.Mesh(new RoundedBoxGeometry(1.5, 1.75, 0.62, 4, 0.06), ceramic(0x9a9aa0)));
+  const hm = new THREE.MeshPhysicalMaterial({ color: 0x5a5a60, roughness: 0.6 });
+  [-0.33, 0.33].forEach((z) => { const h = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.04, 12, 40, Math.PI), hm); h.position.set(0, 0.87, z * 0.55); bag.add(h); });
+}
+bag.visible = false; scene.add(bag);
+
+// cartão da loja (cores Topcard) "SUA MARCA AQUI"
+const card = new THREE.Group();
+{
+  const W = 3.37, H = 2.125, r = 0.16, s = new THREE.Shape();
+  s.moveTo(-W / 2 + r, -H / 2); s.lineTo(W / 2 - r, -H / 2); s.quadraticCurveTo(W / 2, -H / 2, W / 2, -H / 2 + r); s.lineTo(W / 2, H / 2 - r);
+  s.quadraticCurveTo(W / 2, H / 2, W / 2 - r, H / 2); s.lineTo(-W / 2 + r, H / 2); s.quadraticCurveTo(-W / 2, H / 2, -W / 2, H / 2 - r);
+  s.lineTo(-W / 2, -H / 2 + r); s.quadraticCurveTo(-W / 2, -H / 2, -W / 2 + r, -H / 2);
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3, curveSegments: 16 });
+  geo.translate(0, 0, -0.025);
+  const tex = canvasTex(1024, 646, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#5253b5"); gr.addColorStop(0.6, "#3e3f94"); gr.addColorStop(1, "#24255e");
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = "rgba(0,166,81,.85)"; g.beginPath(); g.ellipse(w * 0.98, h * 1.05, 330, 260, -0.5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "rgba(166,206,57,.75)"; g.beginPath(); g.ellipse(w * 1.05, h * 0.9, 200, 150, -0.5, 0, Math.PI * 2); g.fill();
+    const cg = g.createLinearGradient(90, 250, 230, 360); cg.addColorStop(0, "#f3f4f6"); cg.addColorStop(1, "#a9abb3");
+    g.fillStyle = cg; g.beginPath(); g.roundRect(90, 250, 140, 106, 18); g.fill();
+    g.strokeStyle = "rgba(0,0,0,.25)"; g.lineWidth = 3; g.beginPath(); g.moveTo(90, 303); g.lineTo(230, 303); g.moveTo(160, 250); g.lineTo(160, 356); g.stroke();
+    g.fillStyle = "#fff"; g.font = "700 76px Arial"; g.fillText("SUA MARCA AQUI", 90, 180);
+    g.fillStyle = "rgba(255,255,255,.6)"; g.font = "600 40px Arial"; g.fillText("••••  ••••  ••••  ••••", 90, 470);
+    g.fillStyle = "rgba(255,255,255,.85)"; g.font = "600 34px Arial"; g.fillText("CARTÃO DA LOJA", 90, 560);
+  });
+  tex.repeat.set(1 / W, 1 / H); tex.offset.set(0.5, 0.5);
+  const face = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.28, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const edge = new THREE.MeshPhysicalMaterial({ color: 0x2b2c6e, metalness: 0.6, roughness: 0.3 });
+  card.add(new THREE.Mesh(geo, [face, edge]));
+}
+card.visible = false; scene.add(card);
+
+const clock = new THREE.Group(); let hHand, mHand;
+{
+  const faceTex = canvasTex(512, 512, (g) => { g.fillStyle = "#fbfbfd"; g.fillRect(0, 0, 512, 512); g.translate(256, 256);
+    for (let i = 0; i < 12; i++) { g.save(); g.rotate(i * Math.PI / 6); g.fillStyle = i % 3 ? "#8e8e93" : "#3e3f94"; g.fillRect(-5, -232, 10, i % 3 ? 30 : 46); g.restore(); } });
+  faceTex.center.set(0.5, 0.5); faceTex.rotation = Math.PI / 2;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.3, 96), [ceramic(0xf2f2f7), new THREE.MeshPhysicalMaterial({ map: faceTex, roughness: 0.3, clearcoat: 1 }), ceramic(0xf2f2f7)]);
+  body.rotation.x = Math.PI / 2; clock.add(body);
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.07, 20, 96), alu); bezel.position.z = 0.15; clock.add(bezel);
+  const dark = new THREE.MeshPhysicalMaterial({ color: 0x3e3f94, roughness: 0.3, clearcoat: 1 });
+  hHand = new THREE.Group(); const hm = new THREE.Mesh(new RoundedBoxGeometry(0.09, 0.55, 0.04, 2, 0.02), dark); hm.position.y = 0.25; hHand.add(hm);
+  mHand = new THREE.Group(); const mm = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.8, 0.04, 2, 0.02), dark); mm.position.y = 0.37; mHand.add(mm);
+  hHand.position.z = 0.19; mHand.position.z = 0.23; clock.add(hHand, mHand);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 24), new THREE.MeshPhysicalMaterial({ color: 0x00a651, roughness: 0.3, clearcoat: 1 }));
+  cap.rotation.x = Math.PI / 2; cap.position.z = 0.26; clock.add(cap);
+}
+clock.visible = false; scene.add(clock);
+
+const win = (t, a, b) => t >= a && t < b;
+function renderAt(t) {
+  const A = window.__A;
+  hanger.visible = win(t, A.prova - 0.1, A.mirror);
+  if (hanger.visible) { const p = clamp((t - A.prova + 0.1) / 0.45);
+    hanger.position.copy(px(540, 330 + (1 - outExpo(p)) * -260)); hanger.scale.setScalar(Math.max(0.001, 0.52 * outBack(p)));
+    hanger.rotation.set(0.05, (1 - outExpo(p)) * Math.PI * 2 + 0.35 * Math.sin(t * 2.2), 0.06 * Math.sin(t * 3)); }
+  mirror.visible = win(t, A.mirror, A.gostou + 0.6);
+  if (mirror.visible) { const p = clamp((t - A.mirror) / 0.45);
+    mirror.position.copy(px(540, 340)); mirror.scale.setScalar(Math.max(0.001, 0.62 * outBack(p)));
+    mirror.rotation.set(0.08, -0.5 + 0.5 * outExpo(p) + 0.12 * Math.sin(t * 1.6), 0); }
+  bag.visible = win(t, A.vaipassar - 0.25, A.vaipassar + 1.75);
+  if (bag.visible) { const p = clamp((t - A.vaipassar + 0.25) / 2.0);
+    bag.position.copy(px(-260 + 1600 * inOut(p), 360 - 40 * Math.sin(p * Math.PI))); bag.scale.setScalar(0.62);
+    bag.rotation.set(0.22, -0.75 + p * 1.5, 0.08 * Math.sin(t * 5)); }
+  card.visible = win(t, A.marca - 0.12, A.quem - 0.05);
+  if (card.visible) { const p = clamp((t - A.marca + 0.12) / 0.8);
+    card.position.copy(px(540, 330 + (1 - outExpo(p)) * 120)); card.scale.setScalar(Math.max(0.001, 0.78 * outBack(p, 1.2)));
+    card.rotation.set(0.18 + 0.05 * Math.sin(t * 1.3), (1 - outExpo(p)) * Math.PI * 4 - 0.25 + 0.22 * Math.sin((t - A.marca) * 1.1), -0.05); }
+  clock.visible = win(t, A.esabe - 0.05, A.essaH - 0.05);
+  if (clock.visible) { const p = clamp((t - A.esabe + 0.05) / 0.5), h = clamp((t - A.esabe - 0.1) / 1.9);
+    clock.position.copy(px(470, 340)); clock.scale.setScalar(Math.max(0.001, 0.78 * outBack(p)));
+    clock.rotation.set(0.12, -0.35 + 0.2 * Math.sin(t * 1.2), 0);
+    const e = outExpo(h); mHand.rotation.z = -(Math.PI * 2 * 3) * e; hHand.rotation.z = -Math.PI * 2 * (8 / 12) - (Math.PI * 2 * (2 / 12)) * e; }
+  renderer.render(scene, camera);
+}
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+</script>
+</div>
+</body>
+</html>

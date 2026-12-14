@@ -1,4 +1,4 @@
-# mídia e saídas (nunca suba seus vídeos)
+﻿# mÃ­dia e saÃ­das (nunca suba seus vÃ­deos)
 *.mp4
 *.mov
 *.webm
@@ -12,7 +12,7 @@ words*.json
 keep.json
 cues.json
 
-# dependências e build
+# dependÃªncias e build
 node_modules/
 kit/template/public/
 
@@ -21,8 +21,17 @@ kit/template/public/
 *.key
 secrets*
 
-# projetos de edição por produto (mídia pesada)
+# projetos de ediÃ§Ã£o por produto (mÃ­dia pesada)
 produtos/*/videos/
 
-# pacote EDIT-IA-PRO: inclui exemplos e vídeo de teste
+# saídas intermediárias das edições
+*.raw
+*.log
+*.zip
+.hyperframes/
+__pycache__/
+snaps*/
+*.bin
+
+# pacote EDIT-IA-PRO: inclui exemplos e vÃ­deo de teste
 !EDIT-IA-PRO/**

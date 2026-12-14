@@ -1,0 +1,37 @@
+<template>
+<style>
+:root{--cream:#F5EFE6;--wine:#4A1F3D;--rose:#F48FC0;--rose2:#D9559A;--ink:#2B1226;--green:#2FB67A}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;background:var(--cream);font-family:Inter,sans-serif;overflow:hidden;color:var(--wine)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(74,31,61,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(74,31,61,.07) 2px,transparent 2px);background-size:60px 60px}
+.hl{position:absolute;left:90px;width:900px;top:190px;font-size:88px;font-weight:800;line-height:1.04;letter-spacing:-0.025em;color:var(--wine)}
+.acc{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;color:var(--rose2);letter-spacing:-0.01em}
+.card{position:absolute;background:#fff;border-radius:44px;box-shadow:0 34px 60px rgba(74,31,61,.18),0 6px 16px rgba(74,31,61,.10)}
+.dk{background:var(--wine);color:var(--rose)}
+.pk{background:var(--rose);color:var(--wine)}
+.gn{background:var(--green);color:#fff}
+.lab{font-size:34px;font-weight:600;opacity:.65}
+.big{font-weight:800;letter-spacing:-0.03em}
+.ctr{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+img.cardimg{position:absolute;border-radius:44px;box-shadow:0 40px 70px rgba(74,31,61,.30),0 8px 18px rgba(74,31,61,.18)}
+</style>
+<div id="root" data-composition-id="s8" data-width="1080" data-height="1920">
+<div class="grid"></div>
+<img class="cardimg" id="f1" src="assets/cartao.png" style="left:90px;top:300px;width:900px;height:631px">
+<div class="big" id="f2" style="position:absolute;left:90px;width:900px;top:1010px;font-size:112px;line-height:1;text-align:center;color:#4A1F3D">CLUBE MAGABI</div>
+<div id="f3" style="position:absolute;left:110px;width:860px;top:1160px;font-size:46px;font-weight:700;line-height:1.25;text-align:center">Mais que vender roupas. É estar presente nos <span class="acc">melhores momentos</span> de cada cliente.</div>
+<div id="f4" style="position:absolute;left:110px;width:860px;top:1420px;font-size:38px;font-weight:600;line-height:1.3;text-align:center;opacity:.8">Uma nova forma de fidelizar.<br>Uma nova razão para voltar.</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const IN=(sel,at,v={})=>tl.fromTo(sel,{opacity:0,y:50,scale:.96},Object.assign({opacity:1,y:0,scale:1,duration:.7,ease:'power3.out'},v),at);
+const OUT=(sel,at,v={})=>tl.to(sel,Object.assign({opacity:0,y:-30,duration:.4,ease:'power2.in'},v),at);
+
+tl.fromTo('#f1',{opacity:0,y:100,scale:.9,rotation:-4},{opacity:1,y:0,scale:1,rotation:-2,duration:.8,ease:'power3.out'},0.05);
+IN('#f2',0.4); IN('#f3',0.7); IN('#f4',1.2);
+tl.to('#f1',{y:-14,duration:2,ease:'sine.inOut',yoyo:true,repeat:1},1.4);
+
+tl.fromTo(".grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"0px -180px",duration:30,ease:"none"},0);
+window.__timelines["s8"] = tl;
+</script>
+</template>

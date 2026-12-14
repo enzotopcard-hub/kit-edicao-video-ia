@@ -1,0 +1,66 @@
+{
+  "audio": "assets/audio/s3b.wav",
+  "language": "pt",
+  "words": [
+    {
+      "text": "Lembrete",
+      "start": 0.06,
+      "end": 0.6,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "antes",
+      "start": 0.66,
+      "end": 0.9,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "do",
+      "start": 0.92,
+      "end": 0.98,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "vencimento,",
+      "start": 1.04,
+      "end": 1.64,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "aviso",
+      "start": 2.04,
+      "end": 2.38,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "no",
+      "start": 2.42,
+      "end": 2.48,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "atraso",
+      "start": 2.54,
+      "end": 3,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "e",
+      "start": 3.32,
+      "end": 3.38,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "boleto",
+      "start": 3.42,
+      "end": 3.82,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "pronto",
+      "start": 3.9,
+      "end": 4.18,
+      "speaker": "speaker_0"
+    }
+  ]
+}

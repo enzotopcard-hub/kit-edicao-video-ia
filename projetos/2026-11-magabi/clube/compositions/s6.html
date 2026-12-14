@@ -1,0 +1,47 @@
+<template>
+<style>
+:root{--cream:#F5EFE6;--wine:#4A1F3D;--rose:#F48FC0;--rose2:#D9559A;--ink:#2B1226;--green:#2FB67A}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;background:var(--cream);font-family:Inter,sans-serif;overflow:hidden;color:var(--wine)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(74,31,61,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(74,31,61,.07) 2px,transparent 2px);background-size:60px 60px}
+.hl{position:absolute;left:90px;width:900px;top:190px;font-size:88px;font-weight:800;line-height:1.04;letter-spacing:-0.025em;color:var(--wine)}
+.acc{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;color:var(--rose2);letter-spacing:-0.01em}
+.card{position:absolute;background:#fff;border-radius:44px;box-shadow:0 34px 60px rgba(74,31,61,.18),0 6px 16px rgba(74,31,61,.10)}
+.dk{background:var(--wine);color:var(--rose)}
+.pk{background:var(--rose);color:var(--wine)}
+.gn{background:var(--green);color:#fff}
+.lab{font-size:34px;font-weight:600;opacity:.65}
+.big{font-weight:800;letter-spacing:-0.03em}
+.ctr{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+img.cardimg{position:absolute;border-radius:44px;box-shadow:0 40px 70px rgba(74,31,61,.30),0 8px 18px rgba(74,31,61,.18)}
+</style>
+<div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+<div class="grid"></div>
+<div class="hl" id="h6">A cliente compra <span class="acc">com o que já pagou</span></div>
+<div class="card" id="sb" style="left:90px;top:560px;width:900px;height:330px">
+<div class="lab" style="position:absolute;left:44px;top:34px">Saldo acumulado</div>
+<div class="big" id="sbn" style="position:absolute;left:44px;top:84px;font-size:110px;color:#D9559A">R$ 300</div>
+<div style="position:absolute;left:44px;top:236px;width:812px;height:34px;border-radius:17px;background:#EFD9E6"><div id="sbf" style="width:100%;height:100%;border-radius:17px;background:#D9559A"></div></div>
+<div id="used" class="pk ctr" style="position:absolute;right:44px;top:50px;width:300px;height:80px;border-radius:40px;font-size:30px;font-weight:800;opacity:0">valor utilizado</div>
+</div>
+<div class="card dk ctr bn" id="b1" style="left:90px;top:960px;width:900px;height:190px"><div class="big" style="font-size:64px;color:#fff">MAIS VISITAS</div></div>
+<div class="card dk ctr bn" id="b2" style="left:90px;top:1180px;width:900px;height:190px"><div class="big" style="font-size:64px;color:#fff">MAIS FIDELIZAÇÃO</div></div>
+<div class="card pk ctr bn" id="b3" style="left:90px;top:1400px;width:900px;height:210px"><div class="big" style="font-size:54px;line-height:1.05;padding:0 40px">MAIS OPORTUNIDADES DE VENDAS</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const IN=(sel,at,v={})=>tl.fromTo(sel,{opacity:0,y:50,scale:.96},Object.assign({opacity:1,y:0,scale:1,duration:.7,ease:'power3.out'},v),at);
+const OUT=(sel,at,v={})=>tl.to(sel,Object.assign({opacity:0,y:-30,duration:.4,ease:'power2.in'},v),at);
+
+IN('#h6',0.2);
+IN('#sb',0.30+0.2);
+tl.to('#sbf',{width:'30%',duration:1.0,ease:'power2.inOut'},3.05+0.1);
+tl.to('#sbn',{opacity:.6,duration:.4},3.05+0.1);
+tl.fromTo('#used',{opacity:0,y:20},{opacity:1,y:0,duration:.4},3.05+0.1);
+const c=6.37;
+IN('#b1',c+0.2,{ease:'back.out(1.5)'}); IN('#b2',c+1.5,{ease:'back.out(1.5)'}); IN('#b3',c+2.8,{ease:'back.out(1.5)'});
+
+tl.fromTo(".grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"0px -180px",duration:30,ease:"none"},0);
+window.__timelines["s6"] = tl;
+</script>
+</template>

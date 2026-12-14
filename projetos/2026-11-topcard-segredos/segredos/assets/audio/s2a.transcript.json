@@ -1,0 +1,42 @@
+{
+  "audio": "assets/audio/s2a.wav",
+  "language": "pt",
+  "words": [
+    {
+      "text": "Dois:",
+      "start": 0.06,
+      "end": 0.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 1.38,
+      "end": 1.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "inadimplência",
+      "start": 1.5,
+      "end": 2.2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "começa",
+      "start": 2.28,
+      "end": 2.68,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "no",
+      "start": 2.72,
+      "end": 2.8,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "balcão",
+      "start": 2.84,
+      "end": 3.18,
+      "speaker": "speaker_0"
+    }
+  ]
+}

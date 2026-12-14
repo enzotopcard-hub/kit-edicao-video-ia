@@ -1,0 +1,34 @@
+◆  Capturing 9 frames at [3s, 12s, 24s, 36s, 50s, 62s, 75s, 86s, 89s] from clube
+[INFO] [Compiler] Fetched 11 font face(s) for "Inter" from Google Fonts (cached to C:\Users\Enzo\.cache\hyperframes\fonts\inter)
+[INFO] [Compiler] Fetched 8 font face(s) for "Playfair Display" from Google Fonts (cached to C:\Users\Enzo\.cache\hyperframes\fonts\playfair-display)
+[INFO] [Compiler] Injected deterministic @font-face rules for 2 requested font families
+[hyperframes] browserGpuMode probe → hardware (WebGL renderer vendor="Google Inc. (AMD)" renderer="ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)")
+
+   Fonts: 16 loaded
+   Note: added an end-of-timeline frame at 89.57s. Short beats between your --at times may still be skipped — pass them explicitly.
+[hyperframes] snapshot: frame 1/10 at 3s
+[hyperframes] snapshot: frame 2/10 at 12s
+[hyperframes] snapshot: frame 3/10 at 24s
+[hyperframes] snapshot: frame 4/10 at 36s
+[hyperframes] snapshot: frame 5/10 at 50s
+[hyperframes] snapshot: frame 6/10 at 62s
+[hyperframes] snapshot: frame 7/10 at 75s
+[hyperframes] snapshot: frame 8/10 at 86s
+[hyperframes] snapshot: frame 9/10 at 89s
+[hyperframes] snapshot: frame 10/10 at 89.57s
+   Revision: 88ee90da-081e-4574-9b71-1dcc7f18de45 (recorded-revision)
+   State: C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\video-state.json
+
+◇  10 snapshots saved to C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5
+   C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5\frame-00-at-3s.png
+   C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5\frame-01-at-12s.png
+   C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5\frame-02-at-24s.png
+   C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5\frame-03-at-36s.png
+   C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5\frame-04-at-50s.png
+   C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5\frame-05-at-62s.png
+   C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5\frame-06-at-75s.png
+   C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5\frame-07-at-86s.png
+   C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5\frame-08-at-89s.png
+   C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5\frame-09-at-89.57s.png
+   C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5\contact-sheet-1.jpg (grid view for AI review)
+   C:\Users\Enzo\Desktop\Vídeos\magabi\clube\.hyperframes\artifacts\snapshots\31641f80-3f56-4f1e-90ac-428cfd8b26d5\contact-sheet-2.jpg (grid view for AI review)
