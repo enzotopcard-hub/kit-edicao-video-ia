@@ -1,0 +1,48 @@
+﻿VAD: (0.48,1.63) (1.76,2.75) (3.81,7.10) (7.33,10.01) (10.28,12.57) (12.77,14.91) (15.20,16.57) (16.74,19.74) (21.73,24.99) (25.19,27.58) (27.81,31.48) (35.52,38.84) (39.11,42.14) (42.37,44.28) (46.88,51.77) (52.68,54.01) (54.24,57.34) (60.04,61.15) (61.44,63.39) (66.69,68.38) (68.55,69.47) (69.83,70.91) (71.20,72.44) (72.61,74.01) (74.24,74.94) (75.24,76.51) (78.72,83.42) (87.20,92.06) (92.45,94.08) (94.24,95.58) (95.78,96.48) (96.61,101.50) (101.73,103.39) (105.16,107.61) (107.88,113.12) (113.64,114.40) (114.69,117.66) (118.08,122.52) (122.76,125.44) (126.66,129.66) (129.92,130.43) (131.01,134.75) (135.08,135.84) (136.29,141.05) (141.35,142.33) (142.56,145.53) (145.96,149.50) (149.67,151.93) (153.96,156.48) (156.64,157.66) (159.62,161.79) (161.96,163.00) (164.26,165.12) (165.28,168.60) (168.74,171.71) (171.94,175.45) (175.81,176.80) (179.08,183.52) (183.84,188.96) (189.19,192.76)
+[  0.00-  2.64] Eu vou te contar uma história que você já sabe.
+[  3.58-  5.20] Mas primeiro, deixa eu me apresentar.
+[  5.36-  9.86] Meu nome é Enzo, sou da Top Card e nós trabalhamos há 23 anos com varejo.
+[ 10.04- 14.64] E se tem uma coisa que a gente aprendeu nesse tempo, é que nenhuma experiência é individual.
+[ 15.14- 19.42] Você pode ter certeza que o que acontece aí na sua loja, acontece em todas as outras.
+[ 21.46- 23.86] Sabe aquela cliente que você conhece há anos?
+[ 24.08- 27.36] Ela chega, prova uma roupa, você sabe que ela gostou,
+[ 27.36- 31.26] mas no final, ela fala pra você separar, porque ela vai passar semana que vem.
+[ 35.24- 38.60] Ela não fala pra você que tá sem limite, não fala que tá sem dinheiro,
+[ 38.78- 44.18] e muito menos pensa em pedir prazo, porque ela sabe, você não vende a prazo.
+[ 46.54- 51.64] E aí você já sabe, seu cliente não vai voltar ou vai passar com a sacola de outra loja.
+[ 52.46- 57.10] Ela sempre te pagou, você sabe que ela ia te pagar, e mesmo assim você não vendeu.
+[ 59.68- 63.12] Mas isso é te falar que essa história pode ter outro final.
+[ 66.44- 69.30] Esse é o cartão da sua loja, com a sua marca.
+[ 69.74- 72.28] Sabe aquela cliente que você não vendeu a prazo?
+[ 72.46- 76.16] Agora você pode vender, e o melhor, com muita segurança.
+[ 78.16- 83.28] Quem libera o limite é você, afinal, ninguém conhece seus clientes melhor que você mesmo.
+[ 86.78- 91.92] Quem libera o limite é você, afinal, ninguém conhece seus clientes melhor que você mesmo.
+[ 92.20- 95.32] Ela leva a peça na hora, e tem prazo pra pagar.
+[ 95.66- 99.38] E você pode acompanhar quem tá em dia, quem tá te devendo,
+[ 99.62-103.14] quem compra frequentemente com você, e quem sumiu da sua loja.
+[104.74-107.40] E tem mais uma situação que sempre acontece.
+[107.68-112.84] Sabe aquela cliente que vê os seus stories 10 horas da noite e te manda mensagem perguntando se você tem um tamanho?
+[113.64-114.16] Acabou.
+[114.60-117.46] Agora, ela tem a vitrine da sua loja na palma da mão.
+[117.86-122.32] Ela simplesmente entra, faz a compra, paga no cartão da sua loja,
+[122.32-125.24] e no outro dia você só combina como que ela vai passar.
+[126.34-129.44] E sabe aquela cliente que vê os seus stories 10 horas da noite?
+[130.66-140.76] E sabe aquela cliente que vê os seus stories 10 horas da noite e te pergunta se você ainda tem o tamanho?
+[141.20-142.08] Essa história acabou.
+[142.46-145.34] Agora ela tem a vitrine da sua loja na palma da mão.
+[145.82-149.32] Ela pode simplesmente fazer o pedido, pagar com o cartão da sua loja,
+[149.46-151.68] e no outro dia você só combina como que ela vai pegar.
+[153.60-154.40] Você viu?
+[154.64-157.42] Essa é a história que você já conhece com o outro final.
+[159.16-163.02] Se você acredita que as suas clientes merecem esse...
+[163.84-168.40] Se você acredita que as suas clientes merecem essa novidade,
+[168.86-171.34] esse ecossistema de vendas e fidelização,
+[172.02-175.38] entre em contato comigo que eu te explico como fazer tudo isso sem custo.
+[175.60-176.58] Pode me chamar.
+[178.62-182.22] Se você acredita que as suas clientes merecem essa novidade,
+[183.36-188.80] se você acredita que as suas clientes merecem essa novidade de fidelização e vendas,
+[188.94-192.72] entre em contato comigo que eu te ensino a fazer tudo isso sem custo.
+[192.72-193.50] E aí
+[193.50-193.96] E aí
+[193.96-194.00] E aí
+513 palavras -> words.json

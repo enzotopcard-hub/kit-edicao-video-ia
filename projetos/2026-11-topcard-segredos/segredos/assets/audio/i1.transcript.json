@@ -1,0 +1,96 @@
+{
+  "audio": "assets/audio/i1.wav",
+  "language": "pt",
+  "words": [
+    {
+      "text": "Enquanto",
+      "start": 0.06,
+      "end": 0.48,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "isso,",
+      "start": 0.62,
+      "end": 0.82,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "separei",
+      "start": 1.2,
+      "end": 1.54,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "os",
+      "start": 1.58,
+      "end": 1.66,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "sete",
+      "start": 1.7,
+      "end": 1.9,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "segredos",
+      "start": 1.98,
+      "end": 2.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "das",
+      "start": 2.46,
+      "end": 2.6,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "lojas",
+      "start": 2.66,
+      "end": 3.04,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "que",
+      "start": 3.1,
+      "end": 3.22,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "fazem",
+      "start": 3.26,
+      "end": 3.54,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "o",
+      "start": 3.58,
+      "end": 3.64,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "crediário",
+      "start": 3.68,
+      "end": 4.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "próprio",
+      "start": 4.2,
+      "end": 4.5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "dar",
+      "start": 4.56,
+      "end": 4.7,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "lucro",
+      "start": 4.78,
+      "end": 5.06,
+      "speaker": "speaker_0"
+    }
+  ]
+}

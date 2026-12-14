@@ -1,0 +1,48 @@
+<template>
+<style>
+:root{--cream:#F5EFE6;--wine:#4A1F3D;--rose:#F48FC0;--rose2:#D9559A;--ink:#2B1226;--green:#2FB67A}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;background:var(--cream);font-family:Inter,sans-serif;overflow:hidden;color:var(--wine)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(74,31,61,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(74,31,61,.07) 2px,transparent 2px);background-size:60px 60px}
+.hl{position:absolute;left:90px;width:900px;top:190px;font-size:88px;font-weight:800;line-height:1.04;letter-spacing:-0.025em;color:var(--wine)}
+.acc{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;color:var(--rose2);letter-spacing:-0.01em}
+.card{position:absolute;background:#fff;border-radius:44px;box-shadow:0 34px 60px rgba(74,31,61,.18),0 6px 16px rgba(74,31,61,.10)}
+.dk{background:var(--wine);color:var(--rose)}
+.pk{background:var(--rose);color:var(--wine)}
+.gn{background:var(--green);color:#fff}
+.lab{font-size:34px;font-weight:600;opacity:.65}
+.big{font-weight:800;letter-spacing:-0.03em}
+.ctr{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+img.cardimg{position:absolute;border-radius:44px;box-shadow:0 40px 70px rgba(74,31,61,.30),0 8px 18px rgba(74,31,61,.18)}
+</style>
+<div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+<div class="grid"></div>
+<div class="hl" id="h4">3ª parcela paga: <span class="acc">compra liberada</span></div>
+<div class="card ctr mm" id="mm1" style="left:90px;top:540px;width:260px;height:250px;border-radius:36px"><div class="lab" style="font-size:32px">Mês 1</div><div class="big" style="font-size:54px">R$ 100</div><div class="ck" id="ck1" style="height:60px;margin-top:8px"><svg viewBox="0 0 64 64" width="70" height="70"><circle cx="32" cy="32" r="30" fill="#F48FC0"/><path d="M18 33l10 10 19-21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="card ctr mm" id="mm2" style="left:410px;top:540px;width:260px;height:250px;border-radius:36px"><div class="lab" style="font-size:32px">Mês 2</div><div class="big" style="font-size:54px">R$ 100</div><div class="ck" id="ck2" style="height:60px;margin-top:8px"><svg viewBox="0 0 64 64" width="70" height="70"><circle cx="32" cy="32" r="30" fill="#F48FC0"/><path d="M18 33l10 10 19-21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><div class="card ctr mm" id="mm3" style="left:730px;top:540px;width:260px;height:250px;border-radius:36px"><div class="lab" style="font-size:32px">Mês 3</div><div class="big" style="font-size:54px">R$ 100</div><div class="ck" id="ck3" style="height:60px;margin-top:8px"><svg viewBox="0 0 64 64" width="70" height="70"><circle cx="32" cy="32" r="30" fill="#F48FC0"/><path d="M18 33l10 10 19-21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="card dk ctr" id="sal" style="left:90px;top:840px;width:900px;height:230px"><div style="font-size:36px;opacity:.85">Saldo acumulado</div><div class="big" style="font-size:120px;color:#fff;line-height:1.05" id="saln">R$ 100</div></div>
+<div class="card gn ctr" id="ban" style="left:90px;top:1110px;width:900px;height:160px;border-radius:50px"><div class="big" style="font-size:44px;line-height:1.1;padding:0 30px">3ª PARCELA PAGA<br>COMPRA LIBERADA!</div></div>
+<div class="card pk ctr" id="dsc" style="left:90px;top:1330px;width:900px;height:290px"><div class="big" style="font-size:150px;line-height:1;color:#4A1F3D">20%</div><div class="big" style="font-size:54px">DE DESCONTO</div><div style="font-size:30px;font-weight:600;opacity:.8">nos produtos participantes</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const IN=(sel,at,v={})=>tl.fromTo(sel,{opacity:0,y:50,scale:.96},Object.assign({opacity:1,y:0,scale:1,duration:.7,ease:'power3.out'},v),at);
+const OUT=(sel,at,v={})=>tl.to(sel,Object.assign({opacity:0,y:-30,duration:.4,ease:'power2.in'},v),at);
+
+IN('#h4',0.2);
+const a=0.30, b=5.32;
+IN('#mm1',a+0.4,{ease:'back.out(1.4)'}); IN('#mm2',a+1.6,{ease:'back.out(1.4)'}); IN('#mm3',a+2.8,{ease:'back.out(1.4)'});
+IN('#sal',a+0.6);
+const n={v:100};
+tl.to(n,{v:200,duration:.6,onUpdate:()=>{document.querySelector('#saln').textContent='R$ '+Math.round(n.v)}},a+1.7);
+tl.to(n,{v:300,duration:.6,onUpdate:()=>{document.querySelector('#saln').textContent='R$ '+Math.round(n.v)}},a+2.9);
+tl.to('#mm3',{backgroundColor:'#2FB67A',color:'#fff',duration:.4},a+3.4);
+tl.to('#mm3 .ck svg circle',{attr:{fill:'#ffffff'},duration:.3},a+3.4);
+tl.to('#mm3 .ck svg path',{attr:{stroke:'#2FB67A'},duration:.3},a+3.4);
+IN('#ban',a+3.6,{ease:'back.out(1.6)'});
+IN('#dsc',b+0.3,{ease:'back.out(1.5)'});
+tl.to('#dsc',{scale:1.04,duration:.5,yoyo:true,repeat:3,ease:'sine.inOut'},b+1.4);
+
+tl.fromTo(".grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"0px -180px",duration:30,ease:"none"},0);
+window.__timelines["s4"] = tl;
+</script>
+</template>

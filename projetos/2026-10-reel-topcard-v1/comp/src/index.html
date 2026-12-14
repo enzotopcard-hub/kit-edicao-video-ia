@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<!--
+  Reel Topcard · cartão fidelidade da loja + vitrine WantCash
+  Tempos = vídeo JÁ CORTADO (tight.mp4, 100,26 s). Encerramento com logos: 100,26 → 102,36.
+-->
+<style>
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Medium.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: block; }
+
+:root { --bg: #f5f5f7; --ink: #1d1d1f; --ink2: #6e6e73; --blue: #0071e3; --red: #ff3b30; --green: #34c759; --amber: #ff9f0a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f5f5f7; font-family: "Geist", sans-serif; color: #1d1d1f; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+.layer { position: absolute; inset: 0; }
+.ico svg { width: 100%; height: 100%; display: block; }
+
+/* .cam = layout (tela cheia / card) · .zoom = punch-ins com origem no rosto */
+.cam { position: absolute; inset: 0; transform-origin: 540px 960px; clip-path: inset(0px round 0px); }
+.zoom { position: absolute; inset: 0; transform-origin: 585px 880px; }
+.zoom video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+#camShadow { position: absolute; left: 270px; top: 900px; width: 540px; height: 960px; border-radius: 36px;
+  box-shadow: 0 40px 90px rgba(0,0,0,.16), 0 8px 24px rgba(0,0,0,.08); opacity: 0; }
+/* tratamento sutil só no vídeo: escurecer e dessaturar */
+#dim { position: absolute; inset: 0; background: #000; opacity: 0; }
+#desat { position: absolute; inset: 0; background: #808080; mix-blend-mode: saturation; opacity: 0; }
+
+/* texto atrás da pessoa */
+.bw { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; text-transform: uppercase;
+  letter-spacing: -0.045em; line-height: .9; opacity: 0;
+  background: linear-gradient(180deg, #1d1d1f 30%, rgba(29,29,31,.62)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+#plate { position: absolute; inset: 0; background: var(--bg); opacity: 0; }
+#plate::after { content: ""; position: absolute; left: 50%; top: 45%; width: 1400px; height: 1400px; transform: translate(-50%,-50%);
+  background: radial-gradient(closest-side, rgba(255,255,255,1), rgba(255,255,255,0)); }
+#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+
+.scene { position: absolute; inset: 0; opacity: 0; }
+.serif { font-family: "Fraunces", serif; font-style: italic; font-weight: 600; letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #1d1d1f 30%, rgba(29,29,31,.58)); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .08em; }
+.serif.w { background: linear-gradient(180deg, #fff 35%, rgba(255,255,255,.7)); -webkit-background-clip: text; background-clip: text; }
+.glass { background: rgba(255,255,255,.86); border: 1px solid rgba(0,0,0,.06); border-radius: 44px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.16), 0 4px 14px rgba(0,0,0,.06); }
+.block { position: absolute; left: 0; right: 0; text-align: center; transform-origin: 540px 200px; }
+.s { font-weight: 500; font-size: 60px; color: var(--ink2); }
+.big { font-weight: 600; font-size: 150px; letter-spacing: -0.045em; line-height: 1.05; white-space: nowrap; }
+.pop { opacity: 0; }
+
+/* gancho */
+#hook { position: absolute; left: 0; right: 0; top: 168px; text-align: center; }
+#hook .l { font-weight: 700; font-size: 86px; letter-spacing: -0.04em; line-height: 1.02; color: var(--ink); white-space: nowrap; }
+#hook .l b { color: var(--blue); font-weight: 700; }
+
+/* logo Topcard no canto + 23 */
+.tile { position: absolute; background: #fff; border-radius: 48px; box-shadow: 0 30px 70px rgba(0,0,0,.18), 0 4px 12px rgba(0,0,0,.08);
+  display: grid; place-items: center; opacity: 0; }
+.tile img { width: 86%; height: 86%; object-fit: contain; }
+#tcCorner { left: 56px; top: 168px; width: 230px; height: 230px; border-radius: 52px; }
+#n23 { position: absolute; left: 770px; top: 560px; width: 290px; text-align: center; opacity: 0; }
+#n23 .n { font-weight: 700; font-size: 250px; letter-spacing: -0.06em; line-height: .9; color: #1d1d1f;
+  text-shadow: 1px 1px 0 #3a3a3c, 2px 2px 0 #3a3a3c, 3px 3px 0 #48484a, 4px 4px 0 #48484a, 5px 5px 0 #545456, 6px 6px 0 #545456,
+  7px 7px 0 #636366, 8px 8px 0 #636366, 10px 14px 30px rgba(0,0,0,.28), 0 0 60px rgba(0,113,227,.35); }
+#n23 .a { font-size: 72px; margin-top: 4px; }
+#n23 .glint { position: absolute; right: 14px; top: -26px; width: 70px; height: 70px; color: var(--blue); opacity: 0; }
+
+/* nenhuma experiência */
+#nen { position: absolute; left: 0; right: 0; top: 1230px; text-align: center; opacity: 0; }
+#nen .a { font-weight: 600; font-size: 76px; color: #fff; letter-spacing: -0.02em; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+#nen .serif { font-size: 132px; line-height: 1.05; filter: drop-shadow(0 2px 16px rgba(0,0,0,.45)); }
+
+/* chips de loja */
+.chip { position: absolute; top: 300px; width: 160px; height: 160px; border-radius: 40px; display: grid; place-items: center; opacity: 0; }
+.chip .ico { width: 78px; height: 78px; color: var(--ink); }
+
+/* balão de mensagem */
+.bubble { position: absolute; left: 90px; width: 900px; top: 220px; padding: 34px 44px 30px; border-radius: 40px 40px 40px 12px;
+  background: #e3f9da; box-shadow: 0 30px 80px rgba(0,0,0,.22), 0 4px 14px rgba(0,0,0,.08); opacity: 0; transform-origin: 80px 300px; }
+.bubble .t { position: relative; display: block; font-weight: 500; font-size: 54px; line-height: 1.22; color: #111b21; letter-spacing: -0.01em; }
+.bubble .meta { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 6px; color: #53bdeb; }
+.bubble .meta .ico { width: 44px; height: 44px; }
+.bubble .meta span { font-size: 28px; color: #667781; font-weight: 500; }
+.strikeLine { position: absolute; height: 10px; margin-top: -5px; border-radius: 6px; background: var(--red);
+  transform-origin: 0 50%; transform: scaleX(0); }
+#chk { position: absolute; right: -34px; top: -40px; width: 120px; height: 120px; border-radius: 60px; background: var(--green); color: #fff;
+  display: grid; place-items: center; box-shadow: 0 16px 40px rgba(52,199,89,.45); opacity: 0; }
+#chk .ico { width: 70px; height: 70px; }
+
+/* ícones riscados */
+.xt { position: absolute; top: 240px; width: 250px; height: 270px; border-radius: 48px; opacity: 0; }
+.xt .ico { position: absolute; left: 65px; top: 40px; width: 120px; height: 120px; color: var(--ink); }
+.xt .lb { position: absolute; left: 0; right: 0; top: 182px; text-align: center; font-weight: 600; font-size: 40px; color: var(--ink2); }
+.xt .sl { position: absolute; left: 30px; top: 116px; width: 190px; height: 14px; border-radius: 8px; background: var(--red);
+  transform-origin: 0 50%; transform: rotate(-32deg) scaleX(0); box-shadow: 0 4px 14px rgba(255,59,48,.4); }
+
+/* calendário */
+#cal { position: absolute; left: 380px; top: 170px; width: 320px; height: 350px; opacity: 0; perspective: 1400px; }
+#cal .base { position: absolute; inset: 0; border-radius: 40px; background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.2); }
+#cal .head { position: absolute; left: 0; right: 0; top: 0; height: 92px; border-radius: 40px 40px 0 0; background: #1d1d1f; }
+#cal .ring { position: absolute; top: -18px; width: 22px; height: 52px; border-radius: 11px; background: #8e8e93; }
+#cal .pg { position: absolute; left: 0; right: 0; top: 92px; bottom: 0; background: #fff; border-radius: 0 0 40px 40px; display: grid; place-items: center;
+  font-weight: 700; font-size: 104px; letter-spacing: -0.04em; color: #1d1d1f; transform-origin: 50% 0; backface-visibility: hidden; border-top: 2px solid #e5e5ea; }
+
+/* cartão / selo / limite / dashboard */
+#seal { position: absolute; left: 650px; top: 420px; height: 112px; padding: 0 34px 0 18px; border-radius: 56px; display: flex; align-items: center; gap: 14px;
+  background: #1d1d1f; color: #fff; font-weight: 700; font-size: 46px; letter-spacing: .02em; opacity: 0; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+#seal .c { width: 78px; height: 78px; border-radius: 39px; background: var(--blue); display: grid; place-items: center; }
+#seal .c .ico { width: 48px; height: 48px; color: #fff; }
+#lim { position: absolute; left: 120px; top: 180px; width: 840px; height: 270px; padding: 40px 50px; opacity: 0; }
+#lim small { display: block; font-size: 32px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); }
+#lim b { display: block; font-size: 58px; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px; }
+#lim .tr { position: absolute; left: 50px; right: 50px; bottom: 44px; height: 38px; border-radius: 19px; background: #e8e8ed; overflow: hidden; }
+#lim .fill { position: absolute; inset: 0; border-radius: 19px; background: linear-gradient(90deg, #0071e3, #40a0ff); transform-origin: 0 50%; transform: scaleX(0); }
+.dc { position: absolute; width: 470px; height: 150px; padding: 0 30px; display: flex; align-items: center; gap: 24px; border-radius: 40px; opacity: 0; }
+.dc .i { width: 92px; height: 92px; border-radius: 28px; display: grid; place-items: center; color: #fff; flex: none; }
+.dc .i .ico { width: 56px; height: 56px; }
+.dc b { font-size: 54px; font-weight: 600; letter-spacing: -0.02em; }
+
+/* celular */
+#phWrap { position: absolute; left: 0; right: 0; top: 0; height: 900px; perspective: 1800px; }
+#ph { position: absolute; left: 370px; top: 150px; width: 340px; height: 712px; border-radius: 58px; background: #1d1d1f; padding: 12px;
+  box-shadow: 0 50px 90px rgba(0,0,0,.28), inset 0 0 0 2px #3a3a3c; opacity: 0; }
+#ph .scr { position: relative; width: 316px; height: 688px; border-radius: 46px; overflow: hidden; background: #fff; }
+#ph .scr img { position: absolute; left: 0; top: 0; width: 316px; height: 685px; transform-origin: 50% 0; }
+#ph .isl { position: absolute; left: 50%; top: 14px; width: 96px; height: 28px; margin-left: -48px; border-radius: 14px; background: #000; z-index: 3; }
+#ring { position: absolute; left: 40px; top: 388px; width: 238px; height: 68px; border-radius: 14px; border: 5px solid var(--blue);
+  box-shadow: 0 0 0 6px rgba(0,113,227,.2); opacity: 0; z-index: 2; }
+.wcPill { position: absolute; background: #111; border-radius: 40px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.3); opacity: 0; }
+.wcPill img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+#wcSmall { left: 770px; top: 180px; width: 250px; height: 170px; }
+#wcSmall img { width: 200px; height: auto; }
+
+/* notificação */
+#notif { position: absolute; left: 56px; top: 160px; width: 968px; height: 172px; padding: 0 34px; display: flex; align-items: center; gap: 28px;
+  border-radius: 46px; opacity: 0; }
+#notif .ic { width: 110px; height: 110px; border-radius: 28px; background: #111; overflow: hidden; position: relative; flex: none; }
+#notif .ic img { position: absolute; left: 50%; top: 50%; width: 92px; height: auto; transform: translate(-50%, -50%); }
+#notif small { display: block; font-size: 30px; font-weight: 600; color: var(--ink2); letter-spacing: .04em; text-transform: uppercase; }
+#notif b { display: block; font-size: 56px; font-weight: 600; letter-spacing: -0.02em; margin-top: 2px; }
+
+/* relógio */
+#clk { position: absolute; left: 730px; top: 250px; height: 110px; padding: 0 34px; border-radius: 55px; background: #1d1d1f; color: #fff;
+  font-weight: 700; font-size: 66px; letter-spacing: .02em; display: grid; place-items: center; opacity: 0; box-shadow: 0 20px 50px rgba(0,0,0,.3);
+  font-variant-numeric: tabular-nums; }
+
+/* selo exclusivo */
+#exc { position: absolute; left: 780px; top: 170px; width: 250px; height: 250px; opacity: 0; }
+#exc .disc { position: absolute; inset: 0; border-radius: 50%; background: #1d1d1f; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+#exc svg.txt { position: absolute; inset: 0; }
+#exc .st { position: absolute; left: 80px; top: 80px; width: 90px; height: 90px; color: #ffd60a; }
+
+/* CTA */
+#cta { position: absolute; left: 230px; top: 260px; width: 620px; height: 150px; border-radius: 75px; background: #1d1d1f; color: #fff;
+  display: flex; align-items: center; justify-content: center; gap: 22px; font-size: 64px; font-weight: 600; letter-spacing: -0.02em; opacity: 0;
+  box-shadow: 0 30px 70px rgba(0,0,0,.3); }
+#cta .ico { width: 70px; height: 70px; }
+
+/* encerramento */
+#endWrap { position: absolute; inset: 0; perspective: 1800px; }
+#tcEnd { left: 300px; top: 500px; width: 480px; height: 480px; border-radius: 96px; }
+#wcEnd { left: 340px; top: 1080px; width: 400px; height: 270px; border-radius: 60px; }
+#wcEnd img { width: 330px; height: auto; }
+
+/* legendas: bloco inteiro com fade (nunca palavra por palavra) */
+#caps { position: absolute; left: 50px; right: 50px; top: 1440px; height: 150px; }
+.chunk { position: absolute; inset: 0; display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 18px; opacity: 0; }
+.cw { display: inline-block; font-weight: 600; font-size: 66px; color: #fff; letter-spacing: -0.015em; text-shadow: 0 2px 22px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.4); }
+.cw.k { font-family: "Fraunces", serif; font-style: italic; font-size: 80px; text-shadow: none;
+  background: linear-gradient(180deg, #fff 35%, rgba(255,255,255,.66)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(0,0,0,.5)); padding: 0 .06em; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/" } }</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-width="1080" data-height="1920" data-duration="{{DUR2}}" data-fps="30">
+
+  <div id="camShadow"></div>
+  <div class="cam"><div class="zoom"><video id="vid" class="clip" src="tight.mp4" muted playsinline data-start="0" data-duration="{{VDUR}}" data-track-index="1"></video></div>
+    <div id="dim"></div><div id="desat"></div></div>
+
+  <div class="layer" id="behind">
+    <div class="bw" id="bwOF" style="top:215px;font-size:250px;">outro<br>final</div>
+  </div>
+
+  <!-- recorte da pessoa só no "OUTRO FINAL" (42,40 → 44,00) -->
+  <div class="cam" id="pcam"><div class="zoom"><video id="pvid" class="clip" src="person.webm" muted playsinline data-start="{{PSTART}}" data-duration="{{PDUR}}" data-track-index="2"></video></div></div>
+
+  <div id="plate"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+
+  <div class="layer" id="ui">
+    <!-- 0 · gancho -->
+    <div id="hook"><div class="l">UMA HISTÓRIA</div><div class="l">QUE VOCÊ <b>JÁ SABE</b></div></div>
+
+    <!-- 3,46 · Topcard / 5,12 · 23 anos -->
+    <div class="tile" id="tcCorner"><img src="img/logo-topcard.png" alt=""></div>
+    <div id="n23"><div class="n">23</div><div class="a serif">anos</div><div class="glint ico">{{i:sparkles}}</div></div>
+
+    <!-- 8,70 · nenhuma experiência é individual -->
+    <div class="ico" id="mGlint" style="position:absolute;left:640px;top:170px;width:90px;height:90px;color:#0071e3;opacity:0">{{i:sparkles}}</div>
+    <div id="nen"><div class="a">nenhuma experiência</div><div><span class="serif w">é individual.</span></div></div>
+
+    <!-- 13,66 · acontece em todas -->
+    <div class="chip glass" id="ch1" style="left:60px"><div class="ico">{{i:store}}</div></div>
+    <div class="chip glass" id="ch2" style="left:250px"><div class="ico">{{i:store}}</div></div>
+    <div class="chip glass" id="ch3" style="left:460px"><div class="ico">{{i:store}}</div></div>
+    <div class="chip glass" id="ch4" style="left:670px"><div class="ico">{{i:store}}</div></div>
+    <div class="chip glass" id="ch5" style="left:860px"><div class="ico">{{i:store}}</div></div>
+
+    <!-- 21,07 · balão / 79,31 · balão riscado + ✓ -->
+    <div class="bubble" id="bub"><div class="t" id="bubT">Separa, que semana que vem eu passo aqui 😅<div class="strikeLine bx" style="left:-6px;width:800px;top:33px"></div><div class="strikeLine bx" style="left:-6px;width:318px;top:99px"></div></div>
+      <div class="meta"><div class="ico">{{i:check-check}}</div></div><div id="chk"><div class="ico">{{i:check}}</div></div></div>
+
+    <!-- 24,40 / 26,06 / 27,94 · riscados -->
+    <div class="xt glass" id="x1" style="left:60px"><div class="ico">{{i:credit-card}}</div><div class="lb">limite</div><div class="sl"></div></div>
+    <div class="xt glass" id="x2" style="left:415px"><div class="ico">{{i:dollar-sign}}</div><div class="lb">dinheiro</div><div class="sl"></div></div>
+    <div class="xt glass" id="x3" style="left:770px"><div class="ico">{{i:calendar-days}}</div><div class="lb">prazo</div><div class="sl"></div></div>
+
+    <!-- 28,30 · placa: você não vende a prazo -->
+    <div class="scene" id="scP"><div class="block" style="top:700px">
+      <div class="s" id="pS">porque ela sabe que</div>
+      <div class="big" id="pB" style="font-size:128px">você não vende</div>
+      <div id="pC"><span class="serif" style="font-size:170px">a prazo.</span></div>
+    </div></div>
+
+    <!-- 32,62 · calendário passando -->
+    <div id="cal"><div class="base"></div><div class="head"></div>
+      <div class="ring" style="left:80px"></div><div class="ring" style="left:218px"></div>
+      <div class="pg" id="pg5">SEX</div><div class="pg" id="pg4">QUI</div><div class="pg" id="pg3">QUA</div><div class="pg" id="pg2">TER</div><div class="pg" id="pg1">SEG</div></div>
+
+    <!-- 48,28 · selo A PRAZO -->
+    <div id="seal"><div class="c"><div class="ico">{{i:check}}</div></div>A PRAZO</div>
+
+    <!-- 51,56 · limite -->
+    <div class="glass" id="lim"><small>limite da cliente</small><b>liberado por <span class="serif" style="font-size:66px">você</span></b><div class="tr"><div class="fill" id="limF"></div></div></div>
+
+    <!-- 61,00… · acompanha tudo -->
+    <div class="dc glass" id="d1" style="left:50px;top:170px"><div class="i" style="background:var(--green)"><div class="ico">{{i:check}}</div></div><b>Comprando</b></div>
+    <div class="dc glass" id="d2" style="left:560px;top:170px"><div class="i" style="background:var(--amber)"><div class="ico">{{i:triangle-alert}}</div></div><b>Sumiu</b></div>
+    <div class="dc glass" id="d3" style="left:50px;top:345px"><div class="i" style="background:var(--green)"><div class="ico">{{i:check}}</div></div><b>Em dia</b></div>
+    <div class="dc glass" id="d4" style="left:560px;top:345px"><div class="i" style="background:var(--amber)"><div class="ico">{{i:triangle-alert}}</div></div><b>Devendo</b></div>
+
+    <!-- 64,47 · placa: sem a menor complicação -->
+    <div class="scene" id="scC"><div class="block" style="top:720px">
+      <div class="s" id="cS">tudo isso,</div>
+      <div class="big" id="cB" style="font-size:140px">sem a menor</div>
+      <div id="cC"><span class="serif" style="font-size:160px">complicação.</span></div>
+    </div></div>
+
+    <!-- 68,94 · 22:00 -->
+    <div id="clk">22:00</div>
+
+    <!-- celular (vitrine 69,55 / pagamento 55,18 e 76,36) -->
+    <div id="phWrap"><div id="ph"><div class="scr"><div class="isl"></div>
+      <img id="phL" src="img/loja-wantcash.webp" alt=""><img id="phP" src="img/pagamento-wantcash.webp" alt=""><div id="ring"></div></div></div></div>
+    <div class="wcPill" id="wcSmall"><img src="img/logo-wantcash-crop.png" alt=""></div>
+
+    <!-- 75,52 · notificação -->
+    <div class="glass" id="notif"><div class="ic"><img src="img/logo-wantcash-crop.png" alt=""></div><div><small>WantCash · agora</small><b>Nova venda! 🛍️</b></div></div>
+
+    <!-- 84,36 · selo EXCLUSIVO -->
+    <div id="exc"><div class="disc"></div>
+      <svg class="txt" id="excT" viewBox="0 0 250 250"><defs><path id="circ" d="M125,125 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+        <text fill="#fff" font-family="Geist" font-weight="700" font-size="27" letter-spacing="4.6"><textPath href="#circ">EXCLUSIVO • EXCLUSIVO • </textPath></text></svg>
+      <div class="st ico">{{i:star}}</div></div>
+
+    <!-- 85,16 · placa: só 1 loja por cidade -->
+    <div class="scene" id="scL"><div class="block" style="top:720px">
+      <div class="s" id="lS">exclusivo</div>
+      <div class="big" id="lB" style="font-size:170px">Só 1 loja</div>
+      <div id="lC"><span class="serif" style="font-size:160px">por cidade.</span></div>
+    </div></div>
+
+    <!-- 93,14 · CTA -->
+    <div id="cta"><div class="ico">{{i:message-circle}}</div>Fala comigo</div>
+
+    <!-- 100,26 · encerramento -->
+    <div class="scene" id="scEnd"><div id="endWrap">
+      <div class="tile" id="tcEnd"><img src="img/logo-topcard.png" alt=""></div>
+      <div class="wcPill" id="wcEnd"><img src="img/logo-wantcash-crop.png" alt=""></div>
+    </div></div>
+  </div>
+
+  <div id="caps"></div>
+  <audio id="voice" src="tight.mp4" data-start="0" data-duration="{{VDUR}}" data-track-index="10" data-volume="1"></audio>
+
+<script src="vendor/gsap.min.js"></script>
+<script>
+(function () {
+  const WORDS = {{WORDS}};
+  const VD = 100.26;                        // fim do corte ANTIGO: as cenas abaixo estão em tempos do corte antigo
+  const VDN = {{VDUR}};                      // fim do corte novo
+  // corte antigo -> bruto -> corte novo (as bordas mudaram para não comer palavras; as cenas continuam na mesma palavra)
+  const KOLD = [[0.0, 2.48], [2.71, 7.36], [7.43, 11.7], [12.53, 17.04], [18.11, 19.7], [19.87, 22.44], [22.57, 25.04], [25.65, 27.46], [46.31, 55.24], [56.07, 57.52], [57.75, 62.54], [62.67, 64.46], [64.61, 66.96], [67.03, 70.02], [77.65, 80.62], [80.83, 85.64], [92.01, 96.62], [97.07, 100.24], [100.39, 102.76], [103.07, 105.82], [106.29, 107.94], [108.23, 110.7], [113.49, 116.46], [116.81, 121.82], [127.87, 133.3], [139.91, 143.4], [145.35, 151.56], [152.09, 156.84], [157.17, 165.0]], KNEW = [[0.0, 2.49], [2.76, 4.6], [4.84, 7.33], [7.48, 11.94], [12.58, 17.3], [18.16, 22.45], [22.62, 25.09], [25.55, 27.51], [46.36, 55.25], [56.12, 56.24], [56.46, 62.59], [62.72, 67.0], [67.08, 70.2], [77.7, 80.74], [80.86, 85.8], [92.06, 96.65], [97.12, 97.24], [97.46, 100.38], [100.44, 102.87], [103.12, 106.08], [106.34, 110.87], [113.54, 116.49], [116.86, 121.83], [127.92, 133.41], [139.81, 143.49], [152.14, 152.26], [152.48, 157.15], [157.22, 161.8], [161.98, 165.0]], SP = 1.07;
+  const O2N = (o) => { let acc = 0; for (const [s, e] of KNEW) { if (o < s) return acc; if (o <= e) return acc + (o - s) / SP; acc += (e - s) / SP; } return acc; };
+  const N2O = (n) => { let acc = 0; for (const [s, e] of KNEW) { const d = (e - s) / SP; if (n <= acc + d) return s + (n - acc) * SP; acc += d; } return 1e9; };
+  const O2OLD = (o) => { let acc = 0; for (const [s, e] of KOLD) { if (o < s) return acc; if (o <= e) return acc + (o - s) / SP; acc += (e - s) / SP; } return acc; };
+  const M = (t) => { if (t >= VD - 1e-6) return VDN + (t - VD); let acc = 0; for (const [s, e] of KOLD) { const d = (e - s) / SP; if (t <= acc + d + 1e-6) return O2N(s + (t - acc) * SP); acc += d; } return VDN; };
+  window.__N2OLD = (n) => (n >= VDN - 1e-6 ? VD + (n - VDN) : O2OLD(N2O(n)));
+  const TL = gsap.timeline({ paused: true });
+  let tl = TL;
+  const P = (s) => document.querySelector(s);
+
+  // ---------- LEGENDAS ----------
+  const HIDE = [[0, 2.32], [8.70, 10.65], [28.30, 31.10], [42.64, 45.40], [55.18, 58.14], [64.47, 66.78],
+                [69.55, 74.23], [76.36, 79.31], [85.16, 88.37], [VD, 999]].map(([a, b]) => [M(a), b >= 999 ? 999 : M(b)]);
+  const KEY = new Set(["topcard", "varejo", "individual", "todas", "gostou", "aqui", "final", "segurança", "hora", "tudo",
+                       "noite", "feita", "cidade", "novidade", "bolso"]);
+  const hidden = (t) => HIDE.some(([a, b]) => t >= a - 0.01 && t < b);
+  const clean = (w) => w.replace(/[.,!…]+$/g, "");
+  const chunks = []; let cur = null;
+  WORDS.forEach((w, i) => {
+    if (hidden(w.s)) { cur = null; return; }
+    const prev = WORDS[i - 1];
+    const brk = !cur || cur.words.length >= 3 || /[,.?!]$/.test(prev ? prev.w : "") || (prev && w.s - prev.e > 0.35);
+    if (brk) { cur = { words: [] }; chunks.push(cur); }
+    cur.words.push(w);
+  });
+  for (let i = 0; i < chunks.length - 1; i++) {
+    const c = chunks[i], n = chunks[i + 1];
+    const endsSentence = /[.?!…]$/.test(c.words[c.words.length - 1].w);   // nunca junta o fim de uma frase com o começo da próxima
+    if (!endsSentence && n.words[0].s - c.words[0].s < 0.5 && c.words.length + n.words.length <= 4 && !HIDE.some(([h]) => h > c.words[0].s && h <= n.words[0].s)) {
+      c.words = c.words.concat(n.words); chunks.splice(i + 1, 1); i--;
+    }
+  }
+  // fim de frase curto demais (< 0,5 s) volta para o bloco anterior da MESMA frase
+  for (let i = 1; i < chunks.length; i++) {
+    const p = chunks[i - 1], c = chunks[i], n = chunks[i + 1];
+    const short = n && n.words[0].s - c.words[0].s < 0.5;
+    if (short && /[.?!…]$/.test(c.words[c.words.length - 1].w) && !/[.?!…]$/.test(p.words[p.words.length - 1].w) &&
+        p.words.length + c.words.length <= 4 && c.words[0].s - p.words[p.words.length - 1].e < 0.35) {
+      p.words = p.words.concat(c.words); chunks.splice(i, 1); i--;
+    }
+  }
+  const capsEl = P("#caps");
+  chunks.forEach((c, ci) => {
+    const el = document.createElement("div"); el.className = "chunk";
+    c.words.forEach((w) => { const s = document.createElement("span"); const t = clean(w.w);
+      s.className = "cw" + (KEY.has(t.toLowerCase()) ? " k" : ""); s.textContent = t; el.appendChild(s); });
+    capsEl.appendChild(el);
+    const start = c.words[0].s, nxt = chunks[ci + 1];
+    let end = c.words[c.words.length - 1].e + 0.5;
+    if (nxt && nxt.words[0].s < end + 0.6) end = nxt.words[0].s;
+    const hz = HIDE.find(([a]) => a > start); if (hz && end > hz[0]) end = hz[0];
+    const tIn = Math.max(0, start - 0.04);
+    const dIn = Math.max(0.06, Math.min(0.2, (end - tIn) * 0.4));
+    const tOut = Math.max(tIn + dIn, end - 0.12);
+    const dOut = Math.max(0.04, Math.min(0.1, end - tOut));
+    tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: dIn, ease: "power2.out", immediateRender: false }, tIn);
+    tl.fromTo(el, { opacity: 1, y: 0 }, { opacity: 0, y: -8, duration: dOut, ease: "power1.in", immediateRender: false }, tOut);
+  });
+
+  tl = { fromTo: (a, b, c, p) => TL.fromTo(a, b, c, M(p)), to: (a, b, p) => TL.to(a, b, M(p)), set: (a, b, p) => TL.set(a, b, M(p)) };
+  // ---------- helpers ----------
+  const scene = (sel, t0, t1) => { tl.set(sel, { opacity: 1 }, t0); if (t1) tl.set(sel, { opacity: 0 }, t1); };
+  const rise = (sel, t, d = 0.3) => tl.fromTo(sel, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: d, ease: "power3.out", immediateRender: false }, t);
+  const pop = (sel, t0, t1, s = 1.6) => { tl.fromTo(sel, { opacity: 0, y: -24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: `back.out(${s})`, immediateRender: false }, t0);
+    if (t1) tl.to(sel, { opacity: 0, y: -16, duration: 0.16, ease: "power2.in" }, t1 - 0.16); };
+  const out = (sel, t) => tl.set(sel, { opacity: 0 }, t);
+  const plate = (id, t0, t1, a, b, c) => {
+    scene("#plate", t0, t1); scene(id, t0, t1);
+    tl.fromTo(id + " .block", { scale: 1.07 }, { scale: 1, duration: 0.32, ease: "power2.out", immediateRender: false }, t0);
+    tl.fromTo(id + " .block", { scale: 1 }, { scale: 1.035, duration: t1 - t0 - 0.32, ease: "none", immediateRender: false }, t0 + 0.32);
+    rise(a, t0, 0.24); rise(b, t0 + 0.3); tl.fromTo(c, { opacity: 0, x: -1080 }, { opacity: 1, x: 0, duration: 0.24, ease: "power3.out", immediateRender: false }, t0 + 0.75);
+  };
+
+  // ---------- CÂMERA ----------
+  const punch = (t, S) => tl.fromTo(".zoom", { scale: S * 1.07 }, { scale: S, duration: 0.32, ease: "power2.out", immediateRender: false }, t);
+  tl.fromTo(".zoom", { scale: 1 }, { scale: 1.06, duration: 2.32, ease: "none", immediateRender: false }, 0);   // gancho: zoom lento
+  [[2.32, 1.0], [4.20, 1.1], [6.66, 1.18], [8.70, 1.04], [10.65, 1.12], [13.66, 1.0], [14.87, 1.12], [16.36, 1.0], [18.76, 1.14],
+   [21.07, 1.0], [22.76, 1.08], [25.16, 1.0], [26.94, 1.1], [31.10, 1.15], [32.46, 1.0], [34.20, 1.1], [36.93, 1.2], [38.61, 1.06],
+   [40.80, 1.0], [46.37, 1.12], [49.24, 1.04], [50.87, 1.0], [52.14, 1.18], [52.62, 1.06], [58.14, 1.0], [59.42, 1.1], [60.36, 1.0],
+   [62.93, 1.06], [66.78, 1.0], [74.23, 1.12], [79.31, 1.0], [81.82, 1.1], [82.57, 1.0], [88.37, 1.12], [90.50, 1.0], [91.74, 1.1],
+   [92.81, 1.0], [95.62, 1.08], [97.32, 1.0], [98.22, 1.18]].forEach(([t, s]) => punch(t, s));
+  // cartões físicos: zoom no objeto (origem nos cartões, sobe para o centro), sem animação por cima
+  tl.set(".zoom", { transformOrigin: "690px 1560px" }, 43.6);
+  tl.fromTo(".zoom", { scale: 1, y: 0 }, { scale: 1.4, y: -140, duration: 0.4, ease: "power3.out", immediateRender: false }, 43.6);
+  tl.to(".zoom", { scale: 1, y: 0, duration: 0.4, ease: "power3.inOut" }, 45.32);
+  tl.set(".zoom", { transformOrigin: "585px 880px" }, 46.3);
+
+  function split(t0, t1) { // vídeo vira card embaixo; topo livre para o celular
+    tl.set(".zoom", { scale: 1 }, t0);
+    tl.fromTo(".cam", { scale: 1, y: 0, clipPath: "inset(0px round 0px)" },
+      { scale: 0.5, y: 420, clipPath: "inset(0px round 72px)", duration: 0.55, ease: "power3.inOut", immediateRender: false }, t0);
+    tl.fromTo("#camShadow", { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, t0 + 0.3);
+    tl.set(".cam", { scale: 1, y: 0, clipPath: "inset(0px round 0px)" }, t1);
+    tl.set("#camShadow", { opacity: 0 }, t1);
+  }
+
+  // ---------- TRATAMENTO DO VÍDEO ----------
+  tl.fromTo("#dim", { opacity: 0 }, { opacity: 0.42, duration: 0.25, immediateRender: false }, 8.70); tl.set("#dim", { opacity: 0 }, 10.65);
+  tl.fromTo("#dim", { opacity: 0 }, { opacity: 0.3, duration: 0.25, immediateRender: false }, 21.07); tl.set("#dim", { opacity: 0 }, 22.76);
+  tl.set("#desat", { opacity: 0.62 }, 31.10); tl.set("#dim", { opacity: 0.1 }, 31.10);       // o final que ela conhece
+  tl.set("#desat", { opacity: 0 }, 40.80); tl.set("#dim", { opacity: 0 }, 40.80);           // virada: corte seco, cor volta
+
+  // ---------- CENAS ----------
+  // 0 · gancho
+  tl.set("#hook", { opacity: 1 }, 0);
+  tl.fromTo("#hook", { scale: 1.06, transformOrigin: "540px 0px" }, { scale: 1, duration: 2.2, ease: "power2.out", immediateRender: false }, 0);
+  tl.to("#hook", { opacity: 0, duration: 0.12 }, 2.2);
+  // 3,46 · logo Topcard girando no canto (2 s)
+  tl.fromTo("#tcCorner", { opacity: 0, rotationY: -540, scale: 0.6, transformPerspective: 1200 },
+    { opacity: 1, rotationY: 0, scale: 1, duration: 0.9, ease: "power3.out", immediateRender: false }, 3.40);
+  tl.to("#tcCorner", { rotationY: 14, duration: 1.0, ease: "sine.inOut" }, 4.3);
+  tl.to("#tcCorner", { opacity: 0, scale: 0.85, duration: 0.18 }, 5.25);
+  // 5,12 · 23 anos
+  tl.fromTo("#n23", { opacity: 0, rotationY: -75, x: 80, transformPerspective: 1000 }, { opacity: 1, rotationY: -12, x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, 5.08);
+  tl.to("#n23", { rotationY: 8, duration: 1.0, ease: "sine.inOut" }, 5.58);
+  tl.fromTo("#n23 .glint", { opacity: 0, scale: 0.3, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)", immediateRender: false }, 5.45);
+  out("#n23", 6.66);
+  // 8,70 · nenhuma experiência é individual
+  tl.fromTo("#nen", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 8.86);
+  tl.fromTo("#nen .serif", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, 9.88);
+  out("#nen", 10.65);
+  // 13,66 · acontece em todas
+  ["#ch1", "#ch2", "#ch3", "#ch4", "#ch5"].forEach((s, i) => pop(s, 13.66 + i * 0.09, 14.87, 1.8));
+  tl.fromTo("#mGlint", { opacity: 0, scale: 0.3, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)", immediateRender: false }, 18.30);
+  out("#mGlint", 18.76);
+  // 21,07 · balão
+  tl.fromTo("#bub", { opacity: 0, scale: 0.7, rotationX: 18, transformPerspective: 1400 }, { opacity: 1, scale: 1, rotationX: 0, duration: 0.42, ease: "back.out(1.5)", immediateRender: false }, 21.07);
+  out("#bub", 22.76);
+  // 24,40 / 26,06 / 27,94 · riscados
+  [["#x1", 24.30], ["#x2", 25.94], ["#x3", 27.80]].forEach(([s, t]) => {
+    pop(s, t - 0.3, 28.30, 1.6);
+    tl.fromTo(s + " .sl", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", immediateRender: false }, t + 0.12);
+  });
+  // 28,30 · placa
+  plate("#scP", 28.30, 31.10, "#pS", "#pB", "#pC");
+  // 32,62 · calendário virando
+  pop("#cal", 32.50, 34.20, 1.5);
+  ["#pg1", "#pg2", "#pg3", "#pg4"].forEach((s, i) => tl.fromTo(s, { rotationX: 0 }, { rotationX: 110, duration: 0.24, ease: "power2.in", immediateRender: false }, 32.95 + i * 0.26));
+  // 42,86 · OUTRO FINAL atrás da pessoa
+  tl.fromTo("#bwOF", { opacity: 0, scale: 1.14, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "power3.out", immediateRender: false }, 42.86);
+  out("#bwOF", 43.6); out("#pcam", 43.6);
+  // 48,28 · selo A PRAZO (cartão 3D no canvas)
+  tl.fromTo("#seal", { opacity: 0, scale: 0.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.42, ease: "back.out(2)", immediateRender: false }, 48.24);
+  out("#seal", 50.87);
+  // 51,56 · limite
+  pop("#lim", 51.02, 55.18, 1.4);
+  tl.fromTo("#limF", { scaleX: 0 }, { scaleX: 0.82, duration: 0.9, ease: "power3.out", immediateRender: false }, 51.56);
+  // 55,18 · pagamento no celular (tela dividida)
+  split(55.18, 58.14);
+  tl.set("#phP", { opacity: 1 }, 55.18); tl.set("#phL", { opacity: 0 }, 55.18);
+  tl.fromTo("#ph", { opacity: 0, y: 160, rotationY: -28, rotationX: 10 }, { opacity: 1, y: 0, rotationY: -12, rotationX: 4, duration: 0.6, ease: "power3.out", immediateRender: false }, 55.30);
+  tl.to("#ph", { rotationY: 8, duration: 2.2, ease: "sine.inOut" }, 55.9);
+  out("#ph", 58.14);
+  // 61,00… · acompanha tudo
+  pop("#d1", 60.96, 64.47); pop("#d2", 61.96, 64.47); pop("#d3", 63.36, 64.47); pop("#d4", 64.00, 64.47);
+  // 64,47 · placa
+  plate("#scC", 64.47, 66.78, "#cS", "#cB", "#cC");
+  // 68,94 · 22:00 (relógio 3D no canvas)
+  pop("#clk", 68.90, 69.55, 1.8);
+  // 69,55 · vitrine no celular
+  split(69.55, 74.23);
+  tl.set("#phL", { opacity: 1 }, 69.55); tl.set("#phP", { opacity: 0 }, 69.55);
+  tl.fromTo("#ph", { opacity: 0, y: 160, rotationY: 28, rotationX: 10 }, { opacity: 1, y: 0, rotationY: 12, rotationX: 4, duration: 0.6, ease: "power3.out", immediateRender: false }, 69.70);
+  tl.to("#ph", { rotationY: -10, duration: 4.0, ease: "sine.inOut" }, 70.3);
+  tl.fromTo("#phL", { scale: 1, y: 0 }, { scale: 1.12, y: -30, duration: 3.6, ease: "sine.inOut", immediateRender: false }, 70.6);   // rolagem lenta
+  pop("#wcSmall", 73.70, 74.23, 1.8);
+  out("#ph", 74.23);
+  // 75,52 · notificação
+  tl.fromTo("#notif", { opacity: 0, y: -220 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.3)", immediateRender: false }, 75.44);
+  out("#notif", 76.36);
+  // 76,36 · pagou no cartão da loja
+  split(76.36, 79.31);
+  tl.set("#phP", { opacity: 1, scale: 1, y: 0 }, 76.36); tl.set("#phL", { opacity: 0 }, 76.36);
+  tl.fromTo("#ph", { opacity: 0, y: 160, rotationY: -28, rotationX: 10 }, { opacity: 1, y: 0, rotationY: -10, rotationX: 4, duration: 0.6, ease: "power3.out", immediateRender: false }, 76.48);
+  tl.to("#ph", { rotationY: 6, duration: 2.2, ease: "sine.inOut" }, 77.1);
+  tl.fromTo("#ring", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 77.06);
+  out("#ph", 79.31); out("#ring", 79.31);
+  // 79,80 · balão volta, riscado, ✓
+  tl.set("#bub .bx", { scaleX: 0 }, 79.3);
+  tl.fromTo("#bub", { opacity: 0, scale: 0.7, rotationX: 18, transformPerspective: 1400 }, { opacity: 1, scale: 1, rotationX: 0, duration: 0.42, ease: "back.out(1.5)", immediateRender: false }, 79.76);
+  tl.fromTo("#bub .bx", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out", stagger: 0.16, immediateRender: false }, 81.80);
+  tl.fromTo("#chk", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.2)", immediateRender: false }, 82.02);
+  out("#bub", 82.57);
+  // 93,14 · CTA
+  pop("#cta", 93.10, 95.62, 1.6);
+  // 100,26 · encerramento com logos
+  scene("#plate", VD); scene("#scEnd", VD);
+  tl.fromTo("#tcEnd", { opacity: 0, rotationY: -540, scale: 0.6 }, { opacity: 1, rotationY: 0, scale: 1, duration: 1.0, ease: "power3.out", immediateRender: false }, VD + 0.02);
+  tl.to("#tcEnd", { rotationY: 10, duration: 1.0, ease: "sine.inOut" }, VD + 1.02);
+  tl.fromTo("#wcEnd", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, VD + 0.55);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = TL;
+})();
+</script>
+
+<script type="module">
+// ---------- 3D (Three.js) — renderiza SÓ a partir do tempo (hf-seek) ----------
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/RoundedBoxGeometry.js";
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), alpha: true, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(30, 1080 / 1920, 0.1, 100); camera.position.set(0, 0, 16);
+const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3, 5, 8); scene.add(key);
+const U = 2 * 16 * Math.tan(THREE.MathUtils.degToRad(15)) / 1920;
+const px = (x, y) => new THREE.Vector3((x - 540) * U, (960 - y) * U, 0);
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const outBack = (p, s = 1.6) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2);
+const outExpo = (p) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p));
+const inOut = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const alu = new THREE.MeshPhysicalMaterial({ color: 0xd4d6dc, metalness: 1, roughness: 0.25 });
+const ceramic = (c) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2 });
+
+// cabide + vestido
+const hanger = new THREE.Group();
+{
+  const hook = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.045, 16, 48, Math.PI * 1.35), alu);
+  hook.position.set(0.12, 1.42, 0); hook.rotation.z = -0.35; hanger.add(hook);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.32, 16), alu); neck.position.set(0, 1.0, 0); hanger.add(neck);
+  const path = new THREE.CatmullRomCurve3([new THREE.Vector3(-1.35, 0.2, 0), new THREE.Vector3(0, 0.86, 0), new THREE.Vector3(1.35, 0.2, 0),
+    new THREE.Vector3(0, 0.2, 0)], true, "catmullrom", 0.05);
+  hanger.add(new THREE.Mesh(new THREE.TubeGeometry(path, 96, 0.05, 12, true), alu));
+  const prof = [[0.0, 0.62], [0.42, 0.6], [0.5, 0.45], [0.38, 0.05], [0.42, -0.2], [0.95, -1.75], [1.0, -1.82], [0.0, -1.82]]
+    .map(([x, y]) => new THREE.Vector2(x, y));
+  const dress = new THREE.Mesh(new THREE.LatheGeometry(prof, 72), ceramic(0xe9cfc4));
+  dress.scale.set(1, 1, 0.42); dress.position.y = 0.05; hanger.add(dress);
+}
+hanger.visible = false; scene.add(hanger);
+
+// espelho
+const mirror = new THREE.Group();
+{
+  const frame = new THREE.Mesh(new THREE.TorusGeometry(1, 0.1, 24, 96), new THREE.MeshPhysicalMaterial({ color: 0xe8e3da, metalness: 0.9, roughness: 0.2 }));
+  frame.scale.set(1, 1.38, 1); mirror.add(frame);
+  const glass = new THREE.Mesh(new THREE.CircleGeometry(0.97, 96), new THREE.MeshPhysicalMaterial({ color: 0xeef4fb, metalness: 0.92, roughness: 0.08 }));
+  glass.scale.set(1, 1.38, 1); glass.position.z = -0.01; mirror.add(glass);
+}
+mirror.visible = false; scene.add(mirror);
+
+// sacola genérica (sem marca)
+const bag = new THREE.Group();
+{
+  const body = new THREE.Mesh(new RoundedBoxGeometry(1.5, 1.75, 0.62, 4, 0.06), ceramic(0xb98a5c)); bag.add(body);
+  const hm = new THREE.MeshPhysicalMaterial({ color: 0x8a7258, roughness: 0.6 });
+  [-0.33, 0.33].forEach((z) => { const h = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.04, 12, 40, Math.PI), hm); h.position.set(0, 0.87, z * 0.55); bag.add(h); });
+}
+bag.visible = false; scene.add(bag);
+
+// cartão da loja "SUA MARCA AQUI"
+const card = new THREE.Group();
+{
+  const W = 3.37, H = 2.125, r = 0.16, s = new THREE.Shape();
+  s.moveTo(-W / 2 + r, -H / 2); s.lineTo(W / 2 - r, -H / 2); s.quadraticCurveTo(W / 2, -H / 2, W / 2, -H / 2 + r); s.lineTo(W / 2, H / 2 - r);
+  s.quadraticCurveTo(W / 2, H / 2, W / 2 - r, H / 2); s.lineTo(-W / 2 + r, H / 2); s.quadraticCurveTo(-W / 2, H / 2, -W / 2, H / 2 - r);
+  s.lineTo(-W / 2, -H / 2 + r); s.quadraticCurveTo(-W / 2, -H / 2, -W / 2 + r, -H / 2);
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3, curveSegments: 16 });
+  geo.translate(0, 0, -0.025);
+  const tex = canvasTex(1024, 646, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#3a3a3e"); gr.addColorStop(0.55, "#17171a"); gr.addColorStop(1, "#050506");
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "rgba(255,255,255,.07)"; g.lineWidth = 3;
+    for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(w * 0.95, h * 1.15, 260 + i * 46, 200 + i * 40, -0.4, 0, Math.PI * 2); g.stroke(); }
+    const cg = g.createLinearGradient(90, 250, 230, 360); cg.addColorStop(0, "#f3f4f6"); cg.addColorStop(1, "#a9abb3");
+    g.fillStyle = cg; g.beginPath(); g.roundRect(90, 250, 140, 106, 18); g.fill();
+    g.strokeStyle = "rgba(0,0,0,.25)"; g.lineWidth = 3; g.beginPath(); g.moveTo(90, 303); g.lineTo(230, 303); g.moveTo(160, 250); g.lineTo(160, 356); g.stroke();
+    g.fillStyle = "#fff"; g.font = "700 74px Arial"; g.textBaseline = "alphabetic"; g.fillText("SUA MARCA AQUI", 90, 180);
+    g.fillStyle = "rgba(255,255,255,.55)"; g.font = "600 40px Arial"; g.fillText("••••  ••••  ••••  ••••", 90, 470);
+    g.fillStyle = "rgba(255,255,255,.75)"; g.font = "600 34px Arial"; g.fillText("CARTÃO DA LOJA", 90, 560);
+  });
+  tex.repeat.set(1 / W, 1 / H); tex.offset.set(0.5, 0.5);
+  const face = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.28, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const edge = new THREE.MeshPhysicalMaterial({ color: 0x2c2c2e, metalness: 0.8, roughness: 0.3 });
+  card.add(new THREE.Mesh(geo, [face, edge]));
+}
+card.visible = false; scene.add(card);
+
+// relógio 22:00
+const clock = new THREE.Group(); let hHand, mHand;
+{
+  const faceTex = canvasTex(512, 512, (g) => { g.fillStyle = "#fbfbfd"; g.fillRect(0, 0, 512, 512); g.translate(256, 256);
+    for (let i = 0; i < 12; i++) { g.save(); g.rotate(i * Math.PI / 6); g.fillStyle = i % 3 ? "#8e8e93" : "#1d1d1f"; g.fillRect(-5, -232, 10, i % 3 ? 30 : 46); g.restore(); } });
+  faceTex.center.set(0.5, 0.5); faceTex.rotation = Math.PI / 2;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.3, 96), [ceramic(0xf2f2f7), new THREE.MeshPhysicalMaterial({ map: faceTex, roughness: 0.3, clearcoat: 1 }), ceramic(0xf2f2f7)]);
+  body.rotation.x = Math.PI / 2; clock.add(body);
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.07, 20, 96), alu); bezel.position.z = 0.15; clock.add(bezel);
+  const dark = new THREE.MeshPhysicalMaterial({ color: 0x1d1d1f, roughness: 0.3, clearcoat: 1 });
+  hHand = new THREE.Group(); const hm = new THREE.Mesh(new RoundedBoxGeometry(0.09, 0.55, 0.04, 2, 0.02), dark); hm.position.y = 0.25; hHand.add(hm);
+  mHand = new THREE.Group(); const mm = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.8, 0.04, 2, 0.02), dark); mm.position.y = 0.37; mHand.add(mm);
+  hHand.position.z = 0.19; mHand.position.z = 0.23; clock.add(hHand, mHand);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 24), new THREE.MeshPhysicalMaterial({ color: 0x0071e3, roughness: 0.3, clearcoat: 1 }));
+  cap.rotation.x = Math.PI / 2; cap.position.z = 0.26; clock.add(cap);
+}
+clock.visible = false; scene.add(clock);
+
+// pino de mapa (1 ponto) sobre um "mapa" genérico
+const pinG = new THREE.Group(); let pin, ground;
+{
+  const mapTex = canvasTex(1024, 1024, (g, w, h) => { const gr = g.createRadialGradient(512, 512, 60, 512, 512, 512); gr.addColorStop(0, "#ffffff"); gr.addColorStop(1, "#e4e6ec");
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); g.strokeStyle = "#d0d3db"; g.lineCap = "round";
+    [[0, 300, 1024, 380, 26], [0, 700, 1024, 640, 22], [260, 0, 330, 1024, 22], [720, 0, 650, 1024, 26], [0, 900, 1024, 120, 14]].forEach(([a, b, c, d, lw]) => {
+      g.lineWidth = lw; g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); });
+    g.globalCompositeOperation = "destination-in"; const m = g.createRadialGradient(512, 512, 300, 512, 512, 512); m.addColorStop(0, "#000"); m.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = m; g.fillRect(0, 0, w, h); });
+  ground = new THREE.Mesh(new THREE.CircleGeometry(2.2, 96), new THREE.MeshBasicMaterial({ map: mapTex, transparent: true, depthWrite: false }));
+  ground.rotation.x = -1.15; pinG.add(ground);
+  const blue = new THREE.MeshPhysicalMaterial({ color: 0x0071e3, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.05 });
+  pin = new THREE.Group();
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.5, 48, 32), blue); head.position.y = 1.15; pin.add(head);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.95, 48), blue); cone.rotation.x = Math.PI; cone.position.y = 0.55; pin.add(cone);
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.19, 32, 16), ceramic(0xffffff)); dot.position.set(0, 1.18, 0.38); pin.add(dot);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.42, 48), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18, depthWrite: false }));
+  shadow.rotation.x = -1.15; shadow.position.y = 0.02; shadow.name = "sh"; pinG.add(shadow);
+  pinG.add(pin);
+}
+pinG.visible = false; scene.add(pinG);
+
+const win = (t, a, b) => t >= a && t < b;
+function renderAt(tNew) {
+  const t = window.__N2OLD ? window.__N2OLD(tNew) : tNew;   // 3D continua nos tempos aprovados
+  // 16,54 · cabide com vestido (sai quando entra o espelho)
+  hanger.visible = win(t, 16.40, 17.30);
+  if (hanger.visible) { const p = clamp((t - 16.40) / 0.5);
+    hanger.position.copy(px(540, 330 + (1 - outExpo(p)) * -260)); hanger.scale.setScalar(Math.max(0.001, 0.52 * outBack(p)));
+    hanger.rotation.set(0.05, (1 - outExpo(p)) * Math.PI * 2 + 0.35 * Math.sin(t * 2.2), 0.06 * Math.sin(t * 3)); }
+  // 17,30 · espelho com brilho
+  mirror.visible = win(t, 17.30, 18.76);
+  if (mirror.visible) { const p = clamp((t - 17.30) / 0.45);
+    mirror.position.copy(px(540, 340)); mirror.scale.setScalar(Math.max(0.001, 0.62 * outBack(p)));
+    mirror.rotation.set(0.08, -0.5 + 0.5 * outExpo(p) + 0.12 * Math.sin(t * 1.6), 0); }
+  // 34,96 · sacola de outra loja atravessando
+  bag.visible = win(t, 34.90, 36.90);
+  if (bag.visible) { const p = clamp((t - 34.90) / 2.0);
+    bag.position.copy(px(-260 + 1600 * inOut(p), 360 - 40 * Math.sin(p * Math.PI))); bag.scale.setScalar(0.62);
+    bag.rotation.set(0.22, -0.75 + p * 1.5, 0.08 * Math.sin(t * 5)); }
+  // 45,40 · cartão da loja girando
+  card.visible = win(t, 45.40, 50.87);
+  if (card.visible) { const p = clamp((t - 45.40) / 0.8);
+    card.position.copy(px(470, 330 + (1 - outExpo(p)) * 120)); card.scale.setScalar(Math.max(0.001, 0.7 * outBack(p, 1.2)));
+    card.rotation.set(0.18 + 0.05 * Math.sin(t * 1.3), (1 - outExpo(p)) * Math.PI * 4 - 0.28 + 0.22 * Math.sin((t - 45.4) * 1.1), -0.06); }
+  // 66,78 · relógio chegando em 22:00
+  clock.visible = win(t, 66.78, 69.55);
+  if (clock.visible) { const p = clamp((t - 66.78) / 0.5), h = clamp((t - 66.9) / 1.9);
+    clock.position.copy(px(470, 340)); clock.scale.setScalar(Math.max(0.001, 0.78 * outBack(p)));
+    clock.rotation.set(0.12, -0.35 + 0.2 * Math.sin(t * 1.2), 0);
+    const e = outExpo(h); mHand.rotation.z = -(Math.PI * 2 * 3) * e; hHand.rotation.z = -Math.PI * 2 * (8 / 12) - (Math.PI * 2 * (2 / 12)) * e; }
+  // 82,57 · pino de mapa num único ponto
+  pinG.visible = false;   // "1 loja por cidade" saiu do vídeo
+  if (pinG.visible) { const p = clamp((t - 82.57) / 0.4), d = clamp((t - 83.80) / 0.55);
+    pinG.position.copy(px(470, 420)); pinG.scale.setScalar(Math.max(0.001, 0.62 * outExpo(p)));
+    pin.visible = t >= 83.80; pin.position.y = (1 - outBack(d, 2.2)) * 3.2 * (d < 1 ? 1 : 0); pin.rotation.y = (t - 83.8) * 1.6;
+    pinG.getObjectByName("sh").visible = pin.visible; pinG.rotation.y = 0.15 * Math.sin(t); }
+  renderer.render(scene, camera);
+}
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+</script>
+</div>
+</body>
+</html>

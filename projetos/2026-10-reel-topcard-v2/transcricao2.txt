@@ -1,0 +1,30 @@
+﻿[  0.00-  2.50] Eu vou te contar uma história que você já sabe.
+[  2.64-  6.86] Meu nome é Enzo, sou da Top Card e nós trabalhamos há 23 anos com varejo.
+[  7.02- 11.30] E se tem uma coisa que a gente aprendeu nesse tempo, é que nenhuma experiência é individual.
+[ 11.48- 15.42] Você pode ter certeza que o que acontece aí nessa loja, acontece em todas as outras.
+[ 15.74- 17.84] Sabe aquela cliente que você conhece há anos?
+[ 18.00- 20.86] Ela chega, prova uma roupa, você sabe que ela gostou,
+[ 21.04- 24.48] mas no final ela fala pra você separar, porque ela passa na semana que vem.
+[ 24.78- 27.76] Ela não fala pra você que tá sem limite, não fala que tá sem dinheiro
+[ 27.76- 32.98] e muito menos pensa em pedir prazo, porque ela sabe, você não vende a prazo.
+[ 33.34- 37.86] E aí você já sabe, seu cliente não vai voltar ou vai passar com a sacola de outra loja.
+[ 38.06- 42.12] Ela sempre te pagou, você sabe que ela ia te pagar e mesmo assim você não vendeu.
+[ 42.30- 45.12] Mas isso é te falar que essa história pode ter outro final.
+[ 45.28- 47.88] Esse é o cartão da sua loja, com a sua marca.
+[ 48.06- 50.40] Sabe aquela cliente que você não vendeu a prazo?
+[ 50.54- 53.96] Agora você pode vender. E o melhor, com muita segurança.
+[ 53.96- 58.70] Quem libera o limite é você. Afinal, ninguém conhece seus clientes melhor que você mesmo.
+[ 58.90- 61.76] Ela leva a peça na hora e tem prazo pra pagar.
+[ 61.96- 65.40] E você pode acompanhar quem tá em dia, quem tá te devendo,
+[ 65.62- 68.90] quem compra frequentemente com você e quem sumiu da sua loja.
+[ 69.02- 71.60] E sabe aquela cliente que vê os seus stories 10 horas da noite
+[ 71.60- 73.18] e te pergunta se você ainda tem o tamanho?
+[ 73.40- 74.14] Essa história acabou.
+[ 74.34- 77.00] Agora ela tem a vitrine da sua loja na palma da mão.
+[ 77.18- 80.42] Ela pode simplesmente fazer o pedido, pagar com o cartão da sua loja
+[ 80.42- 82.62] e no outro dia você só combina como que ela vai pegar.
+[ 82.62- 85.34] Essa história que você já conhece com o outro final.
+[ 85.52- 90.12] Se você acredita que as suas clientes merecem essa novidade de fidelização e vendas,
+[ 90.30- 93.78] entra em contato comigo que eu te ensino a fazer tudo isso sem custo.
+[ 93.90- 95.02] Pode me chamar...
+352 palavras -> words2.json

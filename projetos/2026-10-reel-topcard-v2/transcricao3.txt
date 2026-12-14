@@ -1,0 +1,30 @@
+﻿[  0.00-  2.28] Eu vou te contar uma história que você já sabe.
+[  2.40-  6.48] Meu nome é Enson, sou da Top Card e nós trabalhamos há 23 anos com varejo.
+[  6.76- 10.96] E se tem uma coisa que a gente aprendeu nesse tempo, é que nenhuma experiência é individual.
+[ 11.30- 15.34] Você pode ter certeza que o que acontece aí na sua loja, acontece em todas as outras.
+[ 15.72- 17.86] Sabe aquela cliente que você conhece há anos?
+[ 18.02- 23.58] Ela chega, prova uma roupa, você sabe que ela gostou, mas no final ela fala pra você separar,
+[ 23.70- 24.84] porque ela passa na semana que vem.
+[ 25.10- 28.22] Ela não fala pra você que tá sem limite, não fala que tá sem dinheiro
+[ 28.22- 33.12] e muito menos pensa em pedir prazo, porque ela sabe, você não vende a prazo.
+[ 33.56- 38.16] E aí você já sabe, seu cliente não vai voltar ou vai passar com a sacola de outra loja.
+[ 38.40- 42.72] Ela sempre te pagou, você sabe que ela ia te pagar e mesmo assim você não vendeu.
+[ 42.96- 46.14] Mas isso é te falar que essa história pode ter outro final.
+[ 46.64- 49.10] Esse é o cartão da sua loja com a sua marca.
+[ 49.28- 51.42] Sabe aquela cliente que você não vendeu a prazo?
+[ 51.56- 54.66] Agora você pode vender, e o melhor, com muita segurança.
+[ 54.66- 59.82] Quem libera o limite é você, afinal, ninguém conhece seus clientes melhor que você mesmo.
+[ 60.00- 62.94] Ela leva a peça na hora e tem prazo pra pagar.
+[ 63.30- 68.46] E você pode acompanhar quem tá em dia, quem tá te devendo, quem compra frequentemente com você
+[ 68.46- 70.30] e quem sumiu da sua loja.
+[ 70.42- 74.70] E sabe aquela cliente que vê os seus stories 10 horas da noite e te pergunta se você ainda tem o tamanho?
+[ 74.92- 75.78] Essa história acabou.
+[ 76.02- 78.76] Agora ela tem a vitrine da sua loja na palma da mão.
+[ 78.92- 82.22] Ela pode simplesmente fazer o pedido, pagar com o cartão da sua loja,
+[ 82.22- 84.48] e no outro dia você só combina como que ela vai pegar.
+[ 84.70- 87.34] Essa é a história que você já conhece com o outro final.
+[ 87.74- 91.90] Se você acredita que as suas clientes merecem essa novidade,
+[ 92.18- 94.56] esse ecossistema de vendas e finalização,
+[ 94.92- 98.08] entre em contato comigo que eu te explico como fazer tudo isso sem custo.
+[ 98.18- 98.98] Pode me chamar.
+357 palavras -> words2.json

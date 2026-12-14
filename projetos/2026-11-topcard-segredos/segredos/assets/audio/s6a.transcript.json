@@ -1,0 +1,42 @@
+{
+  "audio": "assets/audio/s6a.wav",
+  "language": "pt",
+  "words": [
+    {
+      "text": "Seis:",
+      "start": 0.12,
+      "end": 0.46,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "bom",
+      "start": 1.44,
+      "end": 1.58,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "pagador",
+      "start": 1.66,
+      "end": 2.06,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "merece",
+      "start": 2.14,
+      "end": 2.5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "limite",
+      "start": 2.52,
+      "end": 2.9,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "maior",
+      "start": 2.96,
+      "end": 3.26,
+      "speaker": "speaker_0"
+    }
+  ]
+}

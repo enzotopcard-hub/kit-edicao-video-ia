@@ -1,0 +1,45 @@
+﻿[  0.00-  2.28] Eu vou te contar uma história que você já sabe.
+[  2.50-  3.90] Meu nome é Enzo, sou da Top Card,
+[  4.08-  6.36] e nós já estamos há 23 anos trabalhando com varejo.
+[  6.60-  8.12] E se tem uma coisa que eu aprendi nesse tempo,
+[  8.36- 10.28] é que nenhuma experiência é individual.
+[ 10.68- 12.20] O que acontece aí na sua loja,
+[ 12.40- 14.66] pode ter certeza, acontece em todas as outras.
+[ 15.08- 16.38] Entra uma cliente na sua loja,
+[ 16.70- 18.92] prova uma roupa, e você já sabe que ela gostou.
+[ 19.16- 21.20] Ela guarda de novo no cabide e te fala
+[ 21.20- 23.06] separa, que semana que vem eu passo aqui.
+[ 23.26- 25.04] Ela não vai te falar que tá sem limite,
+[ 25.26- 26.84] não vai te falar que tá sem dinheiro agora,
+[ 27.24- 28.58] e nem pensar em te pedir prazo.
+[ 28.58- 31.38] Porque ela sabe que você não vende a prazo.
+[ 31.54- 32.52] E você sabe o final.
+[ 32.82- 34.34] Ela não vai passar na sua loja,
+[ 34.56- 37.20] ou pior, vai passar com a roupa de outra loja.
+[ 37.36- 38.90] E você sabe que ela ia pagar,
+[ 39.28- 41.22] mas não tem coragem de vender a prazo pra ela.
+[ 41.46- 44.02] Só que se eu te falar que essa história pode ter outro final,
+[ 44.40- 46.92] esse é o cartão da sua loja com a sua marca.
+[ 47.20- 49.62] Aquela cliente, agora você vende a prazo pra ela.
+[ 49.80- 51.40] E o melhor, com segurança.
+[ 51.74- 53.14] Quem libera o limite é você,
+[ 53.34- 55.92] porque afinal ninguém conhece sua cliente melhor do que você.
+[ 55.92- 58.70] Ela leva a peça na hora, com prazo pra pagar.
+[ 58.94- 61.00] E o melhor, você acompanha tudo.
+[ 61.28- 63.64] Quem tá comprando, quem sumiu da sua loja,
+[ 63.96- 65.38] quem tá em dia, quem tá devendo.
+[ 65.84- 67.96] Tudo isso, sem a menor complicação.
+[ 68.46- 70.84] Imagina ela ver um store seu às 10 da noite.
+[ 70.98- 72.38] Agora, ela pode comprar aqui,
+[ 72.66- 73.52] na palma da mão,
+[ 73.68- 75.50] com a vitrine digital do Anticash.
+[ 75.64- 77.42] Você acorda e a venda já tá feita.
+[ 77.54- 78.94] Ela pagou no cartão da sua loja,
+[ 79.18- 80.54] sem precisar falar com você.
+[ 81.20- 83.96] Essa é a história que você já conhece com o outro final.
+[ 84.24- 87.00] Se você acha que a sua loja merece essa novidade,
+[ 87.14- 88.30] e as suas clientes também,
+[ 88.82- 91.08] fala comigo, a gente marca o horário e eu te explico tudo.
+[ 91.28- 92.72] Como criar esse ecossistema,
+[ 92.88- 95.34] e o melhor, sem tirar um real do seu bolso.
+354 palavras -> words2.json

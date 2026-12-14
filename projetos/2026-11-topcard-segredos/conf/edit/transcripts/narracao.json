@@ -1,0 +1,1881 @@
+{
+  "source": "C:\\Users\\Enzo\\Desktop\\Vídeos\\topcard-segredos\\conf\\narracao.m4a",
+  "source_sig": "1603073:1794330470123867600",
+  "stem": "narracao",
+  "duration": 110.394,
+  "language": "pt",
+  "engine": "faster-whisper/large-v3-turbo",
+  "words": [
+    {
+      "text": "Enquanto",
+      "start": 0.0,
+      "end": 0.68,
+      "prob": 0.995
+    },
+    {
+      "text": "isso,",
+      "start": 0.68,
+      "end": 0.98,
+      "prob": 1.0
+    },
+    {
+      "text": "separei",
+      "start": 1.2,
+      "end": 1.6,
+      "prob": 0.999
+    },
+    {
+      "text": "os",
+      "start": 1.6,
+      "end": 1.84,
+      "prob": 1.0
+    },
+    {
+      "text": "sete",
+      "start": 1.84,
+      "end": 2.32,
+      "prob": 0.873
+    },
+    {
+      "text": "segredos",
+      "start": 2.32,
+      "end": 2.88,
+      "prob": 1.0
+    },
+    {
+      "text": "das",
+      "start": 2.88,
+      "end": 3.06,
+      "prob": 0.997
+    },
+    {
+      "text": "lojas",
+      "start": 3.06,
+      "end": 3.52,
+      "prob": 1.0
+    },
+    {
+      "text": "que",
+      "start": 3.52,
+      "end": 3.72,
+      "prob": 0.995
+    },
+    {
+      "text": "fazem",
+      "start": 3.72,
+      "end": 4.06,
+      "prob": 1.0
+    },
+    {
+      "text": "o",
+      "start": 4.06,
+      "end": 4.22,
+      "prob": 1.0
+    },
+    {
+      "text": "crediário",
+      "start": 4.22,
+      "end": 4.62,
+      "prob": 0.989
+    },
+    {
+      "text": "próprio",
+      "start": 4.62,
+      "end": 5.04,
+      "prob": 0.999
+    },
+    {
+      "text": "dar",
+      "start": 5.04,
+      "end": 5.3,
+      "prob": 1.0
+    },
+    {
+      "text": "lucro.",
+      "start": 5.3,
+      "end": 5.8,
+      "prob": 1.0
+    },
+    {
+      "text": "1.",
+      "start": 6.1,
+      "end": 6.36,
+      "prob": 0.804
+    },
+    {
+      "text": "Crediário",
+      "start": 6.56,
+      "end": 7.08,
+      "prob": 0.992
+    },
+    {
+      "text": "não",
+      "start": 7.08,
+      "end": 7.2,
+      "prob": 0.999
+    },
+    {
+      "text": "é",
+      "start": 7.2,
+      "end": 7.3,
+      "prob": 1.0
+    },
+    {
+      "text": "fiado.",
+      "start": 7.3,
+      "end": 7.72,
+      "prob": 0.999
+    },
+    {
+      "text": "Fiado",
+      "start": 8.06,
+      "end": 8.58,
+      "prob": 0.999
+    },
+    {
+      "text": "é",
+      "start": 8.58,
+      "end": 8.68,
+      "prob": 1.0
+    },
+    {
+      "text": "quando",
+      "start": 8.68,
+      "end": 8.94,
+      "prob": 1.0
+    },
+    {
+      "text": "você",
+      "start": 8.94,
+      "end": 9.26,
+      "prob": 1.0
+    },
+    {
+      "text": "não",
+      "start": 9.26,
+      "end": 9.42,
+      "prob": 1.0
+    },
+    {
+      "text": "sabe",
+      "start": 9.42,
+      "end": 9.82,
+      "prob": 1.0
+    },
+    {
+      "text": "na",
+      "start": 9.82,
+      "end": 9.98,
+      "prob": 0.968
+    },
+    {
+      "text": "hora",
+      "start": 9.98,
+      "end": 10.3,
+      "prob": 1.0
+    },
+    {
+      "text": "quanto",
+      "start": 10.3,
+      "end": 10.6,
+      "prob": 0.994
+    },
+    {
+      "text": "tem",
+      "start": 10.6,
+      "end": 10.78,
+      "prob": 0.996
+    },
+    {
+      "text": "a",
+      "start": 10.78,
+      "end": 10.92,
+      "prob": 1.0
+    },
+    {
+      "text": "receber,",
+      "start": 10.92,
+      "end": 11.34,
+      "prob": 1.0
+    },
+    {
+      "text": "quanto",
+      "start": 11.58,
+      "end": 11.86,
+      "prob": 0.999
+    },
+    {
+      "text": "é",
+      "start": 11.86,
+      "end": 11.98,
+      "prob": 1.0
+    },
+    {
+      "text": "dívida",
+      "start": 11.98,
+      "end": 12.36,
+      "prob": 0.997
+    },
+    {
+      "text": "antiga",
+      "start": 12.36,
+      "end": 12.78,
+      "prob": 1.0
+    },
+    {
+      "text": "e",
+      "start": 12.78,
+      "end": 13.1,
+      "prob": 0.989
+    },
+    {
+      "text": "qual",
+      "start": 13.1,
+      "end": 13.46,
+      "prob": 1.0
+    },
+    {
+      "text": "é",
+      "start": 13.46,
+      "end": 13.64,
+      "prob": 1.0
+    },
+    {
+      "text": "sua",
+      "start": 13.64,
+      "end": 14.26,
+      "prob": 0.897
+    },
+    {
+      "text": "inadimplência.",
+      "start": 14.26,
+      "end": 15.06,
+      "prob": 1.0
+    },
+    {
+      "text": "Crediário",
+      "start": 15.4,
+      "end": 16.04,
+      "prob": 0.995
+    },
+    {
+      "text": "é",
+      "start": 16.04,
+      "end": 16.12,
+      "prob": 1.0
+    },
+    {
+      "text": "ter",
+      "start": 16.12,
+      "end": 16.28,
+      "prob": 1.0
+    },
+    {
+      "text": "tudo",
+      "start": 16.28,
+      "end": 16.58,
+      "prob": 1.0
+    },
+    {
+      "text": "isso",
+      "start": 16.58,
+      "end": 16.94,
+      "prob": 1.0
+    },
+    {
+      "text": "na",
+      "start": 16.94,
+      "end": 17.1,
+      "prob": 1.0
+    },
+    {
+      "text": "palma",
+      "start": 17.1,
+      "end": 17.46,
+      "prob": 1.0
+    },
+    {
+      "text": "da",
+      "start": 17.46,
+      "end": 17.58,
+      "prob": 1.0
+    },
+    {
+      "text": "mão,",
+      "start": 17.58,
+      "end": 17.82,
+      "prob": 1.0
+    },
+    {
+      "text": "em",
+      "start": 17.92,
+      "end": 18.08,
+      "prob": 1.0
+    },
+    {
+      "text": "dois",
+      "start": 18.08,
+      "end": 18.3,
+      "prob": 0.996
+    },
+    {
+      "text": "ou",
+      "start": 18.3,
+      "end": 18.46,
+      "prob": 1.0
+    },
+    {
+      "text": "três",
+      "start": 18.46,
+      "end": 18.78,
+      "prob": 1.0
+    },
+    {
+      "text": "cliques.",
+      "start": 18.78,
+      "end": 19.48,
+      "prob": 0.998
+    },
+    {
+      "text": "2.",
+      "start": 19.86,
+      "end": 20.14,
+      "prob": 0.997
+    },
+    {
+      "text": "A",
+      "start": 20.54,
+      "end": 20.68,
+      "prob": 0.999
+    },
+    {
+      "text": "inadimplência",
+      "start": 20.68,
+      "end": 21.38,
+      "prob": 1.0
+    },
+    {
+      "text": "começa",
+      "start": 21.38,
+      "end": 21.74,
+      "prob": 1.0
+    },
+    {
+      "text": "no",
+      "start": 21.74,
+      "end": 21.94,
+      "prob": 1.0
+    },
+    {
+      "text": "balcão.",
+      "start": 21.94,
+      "end": 22.34,
+      "prob": 0.999
+    },
+    {
+      "text": "Cada",
+      "start": 22.66,
+      "end": 22.98,
+      "prob": 0.992
+    },
+    {
+      "text": "cliente",
+      "start": 22.98,
+      "end": 23.54,
+      "prob": 1.0
+    },
+    {
+      "text": "precisa",
+      "start": 23.54,
+      "end": 24.02,
+      "prob": 1.0
+    },
+    {
+      "text": "de",
+      "start": 24.02,
+      "end": 24.2,
+      "prob": 1.0
+    },
+    {
+      "text": "um",
+      "start": 24.2,
+      "end": 24.6,
+      "prob": 1.0
+    },
+    {
+      "text": "limite",
+      "start": 24.6,
+      "end": 25.02,
+      "prob": 1.0
+    },
+    {
+      "text": "definido",
+      "start": 25.02,
+      "end": 25.68,
+      "prob": 1.0
+    },
+    {
+      "text": "pelo",
+      "start": 25.68,
+      "end": 25.9,
+      "prob": 1.0
+    },
+    {
+      "text": "histórico",
+      "start": 25.9,
+      "end": 26.28,
+      "prob": 1.0
+    },
+    {
+      "text": "de",
+      "start": 26.28,
+      "end": 26.42,
+      "prob": 0.999
+    },
+    {
+      "text": "pagamento.",
+      "start": 26.42,
+      "end": 27.2,
+      "prob": 0.998
+    },
+    {
+      "text": "e",
+      "start": 27.325,
+      "end": 27.585,
+      "prob": 0.591
+    },
+    {
+      "text": "não",
+      "start": 27.585,
+      "end": 27.865,
+      "prob": 0.999
+    },
+    {
+      "text": "pela",
+      "start": 27.865,
+      "end": 28.105,
+      "prob": 1.0
+    },
+    {
+      "text": "amizade.",
+      "start": 28.105,
+      "end": 28.645,
+      "prob": 1.0
+    },
+    {
+      "text": "Limite",
+      "start": 28.865,
+      "end": 29.425,
+      "prob": 0.991
+    },
+    {
+      "text": "certo",
+      "start": 29.425,
+      "end": 29.865,
+      "prob": 0.999
+    },
+    {
+      "text": "para",
+      "start": 29.865,
+      "end": 30.045,
+      "prob": 0.855
+    },
+    {
+      "text": "o",
+      "start": 30.045,
+      "end": 30.125,
+      "prob": 1.0
+    },
+    {
+      "text": "cliente",
+      "start": 30.125,
+      "end": 30.545,
+      "prob": 1.0
+    },
+    {
+      "text": "certo",
+      "start": 30.545,
+      "end": 30.885,
+      "prob": 1.0
+    },
+    {
+      "text": "evita",
+      "start": 30.885,
+      "end": 31.405,
+      "prob": 0.775
+    },
+    {
+      "text": "a",
+      "start": 31.405,
+      "end": 31.625,
+      "prob": 0.985
+    },
+    {
+      "text": "dívida",
+      "start": 31.625,
+      "end": 31.985,
+      "prob": 1.0
+    },
+    {
+      "text": "antes",
+      "start": 31.985,
+      "end": 32.565,
+      "prob": 0.999
+    },
+    {
+      "text": "dela",
+      "start": 32.565,
+      "end": 32.865,
+      "prob": 0.999
+    },
+    {
+      "text": "nascer.",
+      "start": 32.865,
+      "end": 33.345,
+      "prob": 1.0
+    },
+    {
+      "text": "3.",
+      "start": 33.565,
+      "end": 33.825,
+      "prob": 0.882
+    },
+    {
+      "text": "Cobrança",
+      "start": 34.125,
+      "end": 34.545,
+      "prob": 0.993
+    },
+    {
+      "text": "com",
+      "start": 34.545,
+      "end": 34.705,
+      "prob": 1.0
+    },
+    {
+      "text": "dia",
+      "start": 34.705,
+      "end": 35.025,
+      "prob": 0.993
+    },
+    {
+      "text": "e",
+      "start": 35.025,
+      "end": 35.205,
+      "prob": 1.0
+    },
+    {
+      "text": "regra.",
+      "start": 35.205,
+      "end": 35.545,
+      "prob": 0.999
+    },
+    {
+      "text": "Lembrete",
+      "start": 35.785,
+      "end": 36.465,
+      "prob": 0.999
+    },
+    {
+      "text": "antes",
+      "start": 36.465,
+      "end": 36.745,
+      "prob": 0.999
+    },
+    {
+      "text": "do",
+      "start": 36.745,
+      "end": 36.925,
+      "prob": 1.0
+    },
+    {
+      "text": "vencimento,",
+      "start": 36.925,
+      "end": 37.545,
+      "prob": 1.0
+    },
+    {
+      "text": "aviso",
+      "start": 37.665,
+      "end": 37.925,
+      "prob": 0.981
+    },
+    {
+      "text": "no",
+      "start": 37.925,
+      "end": 38.065,
+      "prob": 0.998
+    },
+    {
+      "text": "atraso",
+      "start": 38.065,
+      "end": 38.423,
+      "prob": 0.999
+    },
+    {
+      "text": "e",
+      "start": 39.081,
+      "end": 39.125,
+      "prob": 0.765
+    },
+    {
+      "text": "boleto",
+      "start": 39.125,
+      "end": 39.525,
+      "prob": 1.0
+    },
+    {
+      "text": "pronto.",
+      "start": 39.525,
+      "end": 39.865,
+      "prob": 1.0
+    },
+    {
+      "text": "Quem",
+      "start": 40.065,
+      "end": 40.425,
+      "prob": 0.998
+    },
+    {
+      "text": "cobra",
+      "start": 40.425,
+      "end": 40.805,
+      "prob": 1.0
+    },
+    {
+      "text": "com",
+      "start": 40.805,
+      "end": 40.985,
+      "prob": 1.0
+    },
+    {
+      "text": "método",
+      "start": 40.985,
+      "end": 41.445,
+      "prob": 0.914
+    },
+    {
+      "text": "recebe",
+      "start": 41.445,
+      "end": 41.945,
+      "prob": 0.961
+    },
+    {
+      "text": "mais",
+      "start": 41.945,
+      "end": 42.365,
+      "prob": 1.0
+    },
+    {
+      "text": "e",
+      "start": 42.365,
+      "end": 42.725,
+      "prob": 0.999
+    },
+    {
+      "text": "desgasta",
+      "start": 42.725,
+      "end": 43.305,
+      "prob": 1.0
+    },
+    {
+      "text": "menos",
+      "start": 43.305,
+      "end": 43.765,
+      "prob": 1.0
+    },
+    {
+      "text": "o",
+      "start": 43.765,
+      "end": 43.985,
+      "prob": 0.998
+    },
+    {
+      "text": "relacionamento",
+      "start": 43.985,
+      "end": 44.785,
+      "prob": 1.0
+    },
+    {
+      "text": "com",
+      "start": 44.785,
+      "end": 44.985,
+      "prob": 1.0
+    },
+    {
+      "text": "o",
+      "start": 44.985,
+      "end": 45.105,
+      "prob": 1.0
+    },
+    {
+      "text": "cliente.",
+      "start": 45.105,
+      "end": 45.645,
+      "prob": 1.0
+    },
+    {
+      "text": "4.",
+      "start": 45.885,
+      "end": 46.325,
+      "prob": 0.998
+    },
+    {
+      "text": "Dívida",
+      "start": 46.945,
+      "end": 47.225,
+      "prob": 1.0
+    },
+    {
+      "text": "antiga",
+      "start": 47.225,
+      "end": 47.665,
+      "prob": 0.999
+    },
+    {
+      "text": "ainda",
+      "start": 47.665,
+      "end": 47.865,
+      "prob": 0.999
+    },
+    {
+      "text": "é",
+      "start": 47.865,
+      "end": 47.985,
+      "prob": 1.0
+    },
+    {
+      "text": "dinheiro.",
+      "start": 47.985,
+      "end": 48.385,
+      "prob": 1.0
+    },
+    {
+      "text": "Aquele",
+      "start": 48.545,
+      "end": 49.045,
+      "prob": 0.999
+    },
+    {
+      "text": "caderno",
+      "start": 49.045,
+      "end": 49.625,
+      "prob": 1.0
+    },
+    {
+      "text": "de",
+      "start": 49.625,
+      "end": 49.765,
+      "prob": 1.0
+    },
+    {
+      "text": "anos",
+      "start": 49.765,
+      "end": 50.085,
+      "prob": 1.0
+    },
+    {
+      "text": "atrás",
+      "start": 50.085,
+      "end": 50.445,
+      "prob": 1.0
+    },
+    {
+      "text": "tem",
+      "start": 50.445,
+      "end": 50.725,
+      "prob": 1.0
+    },
+    {
+      "text": "valor.",
+      "start": 50.725,
+      "end": 51.065,
+      "prob": 1.0
+    },
+    {
+      "text": "Com",
+      "start": 51.065,
+      "end": 51.765,
+      "prob": 0.911
+    },
+    {
+      "text": "renegociação",
+      "start": 51.765,
+      "end": 52.545,
+      "prob": 0.997
+    },
+    {
+      "text": "organizada,",
+      "start": 52.545,
+      "end": 53.305,
+      "prob": 1.0
+    },
+    {
+      "text": "A",
+      "start": 53.653,
+      "end": 53.765,
+      "prob": 0.865
+    },
+    {
+      "text": "parte",
+      "start": 53.765,
+      "end": 54.045,
+      "prob": 0.999
+    },
+    {
+      "text": "dele",
+      "start": 54.045,
+      "end": 54.285,
+      "prob": 1.0
+    },
+    {
+      "text": "volta",
+      "start": 54.285,
+      "end": 54.685,
+      "prob": 1.0
+    },
+    {
+      "text": "para",
+      "start": 54.685,
+      "end": 54.905,
+      "prob": 1.0
+    },
+    {
+      "text": "o",
+      "start": 54.905,
+      "end": 55.025,
+      "prob": 0.992
+    },
+    {
+      "text": "caixa",
+      "start": 55.025,
+      "end": 55.445,
+      "prob": 0.995
+    },
+    {
+      "text": "e",
+      "start": 55.445,
+      "end": 55.825,
+      "prob": 0.943
+    },
+    {
+      "text": "o",
+      "start": 55.825,
+      "end": 56.065,
+      "prob": 1.0
+    },
+    {
+      "text": "cliente",
+      "start": 56.065,
+      "end": 56.425,
+      "prob": 1.0
+    },
+    {
+      "text": "volta",
+      "start": 56.425,
+      "end": 56.785,
+      "prob": 1.0
+    },
+    {
+      "text": "a",
+      "start": 56.785,
+      "end": 56.925,
+      "prob": 0.999
+    },
+    {
+      "text": "comprar",
+      "start": 56.925,
+      "end": 57.165,
+      "prob": 0.993
+    },
+    {
+      "text": "na",
+      "start": 57.165,
+      "end": 57.345,
+      "prob": 1.0
+    },
+    {
+      "text": "loja.",
+      "start": 57.345,
+      "end": 57.745,
+      "prob": 1.0
+    },
+    {
+      "text": "5.",
+      "start": 58.045,
+      "end": 58.365,
+      "prob": 0.648
+    },
+    {
+      "text": "Cartão",
+      "start": 58.725,
+      "end": 59.145,
+      "prob": 0.998
+    },
+    {
+      "text": "com",
+      "start": 59.145,
+      "end": 59.285,
+      "prob": 0.996
+    },
+    {
+      "text": "a",
+      "start": 59.285,
+      "end": 59.365,
+      "prob": 0.987
+    },
+    {
+      "text": "sua",
+      "start": 59.365,
+      "end": 59.485,
+      "prob": 1.0
+    },
+    {
+      "text": "marca",
+      "start": 59.485,
+      "end": 59.805,
+      "prob": 1.0
+    },
+    {
+      "text": "Fideliza.",
+      "start": 59.805,
+      "end": 60.445,
+      "prob": 0.957
+    },
+    {
+      "text": "O",
+      "start": 61.05,
+      "end": 61.125,
+      "prob": 0.997
+    },
+    {
+      "text": "cliente",
+      "start": 61.125,
+      "end": 61.525,
+      "prob": 1.0
+    },
+    {
+      "text": "com",
+      "start": 61.525,
+      "end": 61.645,
+      "prob": 1.0
+    },
+    {
+      "text": "o",
+      "start": 61.645,
+      "end": 61.765,
+      "prob": 0.991
+    },
+    {
+      "text": "cartão",
+      "start": 61.765,
+      "end": 62.105,
+      "prob": 1.0
+    },
+    {
+      "text": "da",
+      "start": 62.105,
+      "end": 62.245,
+      "prob": 1.0
+    },
+    {
+      "text": "sua",
+      "start": 62.245,
+      "end": 62.425,
+      "prob": 1.0
+    },
+    {
+      "text": "loja",
+      "start": 62.425,
+      "end": 62.725,
+      "prob": 1.0
+    },
+    {
+      "text": "na",
+      "start": 62.725,
+      "end": 62.845,
+      "prob": 1.0
+    },
+    {
+      "text": "carteira",
+      "start": 62.845,
+      "end": 63.413,
+      "prob": 1.0
+    },
+    {
+      "text": "lembra",
+      "start": 63.704,
+      "end": 64.245,
+      "prob": 0.988
+    },
+    {
+      "text": "de",
+      "start": 64.245,
+      "end": 64.425,
+      "prob": 1.0
+    },
+    {
+      "text": "você",
+      "start": 64.425,
+      "end": 64.765,
+      "prob": 1.0
+    },
+    {
+      "text": "primeiro.",
+      "start": 64.765,
+      "end": 65.305,
+      "prob": 1.0
+    },
+    {
+      "text": "O",
+      "start": 65.875,
+      "end": 65.925,
+      "prob": 0.999
+    },
+    {
+      "text": "limite",
+      "start": 65.925,
+      "end": 66.245,
+      "prob": 1.0
+    },
+    {
+      "text": "que",
+      "start": 66.245,
+      "end": 66.405,
+      "prob": 1.0
+    },
+    {
+      "text": "ele",
+      "start": 66.405,
+      "end": 66.525,
+      "prob": 1.0
+    },
+    {
+      "text": "tem",
+      "start": 66.525,
+      "end": 66.785,
+      "prob": 1.0
+    },
+    {
+      "text": "é",
+      "start": 66.785,
+      "end": 67.005,
+      "prob": 1.0
+    },
+    {
+      "text": "para",
+      "start": 67.005,
+      "end": 67.145,
+      "prob": 0.848
+    },
+    {
+      "text": "comprar",
+      "start": 67.145,
+      "end": 67.665,
+      "prob": 1.0
+    },
+    {
+      "text": "com",
+      "start": 67.665,
+      "end": 67.865,
+      "prob": 1.0
+    },
+    {
+      "text": "você,",
+      "start": 67.865,
+      "end": 68.205,
+      "prob": 1.0
+    },
+    {
+      "text": "não",
+      "start": 68.345,
+      "end": 68.605,
+      "prob": 1.0
+    },
+    {
+      "text": "no",
+      "start": 68.605,
+      "end": 68.765,
+      "prob": 1.0
+    },
+    {
+      "text": "concorrente.",
+      "start": 68.765,
+      "end": 69.425,
+      "prob": 1.0
+    },
+    {
+      "text": "6.",
+      "start": 69.945,
+      "end": 70.045,
+      "prob": 0.987
+    },
+    {
+      "text": "Bom",
+      "start": 70.365,
+      "end": 70.585,
+      "prob": 0.998
+    },
+    {
+      "text": "pagador",
+      "start": 70.585,
+      "end": 71.105,
+      "prob": 1.0
+    },
+    {
+      "text": "merece",
+      "start": 71.105,
+      "end": 71.565,
+      "prob": 1.0
+    },
+    {
+      "text": "limite",
+      "start": 71.565,
+      "end": 71.925,
+      "prob": 0.999
+    },
+    {
+      "text": "maior.",
+      "start": 71.925,
+      "end": 72.285,
+      "prob": 1.0
+    },
+    {
+      "text": "Quem",
+      "start": 72.485,
+      "end": 72.925,
+      "prob": 0.993
+    },
+    {
+      "text": "tem",
+      "start": 72.925,
+      "end": 73.105,
+      "prob": 1.0
+    },
+    {
+      "text": "crédito",
+      "start": 73.105,
+      "end": 73.585,
+      "prob": 1.0
+    },
+    {
+      "text": "disponível",
+      "start": 73.585,
+      "end": 74.265,
+      "prob": 1.0
+    },
+    {
+      "text": "compra",
+      "start": 74.265,
+      "end": 74.685,
+      "prob": 0.977
+    },
+    {
+      "text": "mais",
+      "start": 74.685,
+      "end": 75.065,
+      "prob": 0.994
+    },
+    {
+      "text": "em",
+      "start": 75.065,
+      "end": 75.265,
+      "prob": 1.0
+    },
+    {
+      "text": "cada",
+      "start": 75.265,
+      "end": 75.505,
+      "prob": 1.0
+    },
+    {
+      "text": "visita.",
+      "start": 75.505,
+      "end": 76.025,
+      "prob": 1.0
+    },
+    {
+      "text": "e",
+      "start": 76.398,
+      "end": 76.665,
+      "prob": 0.839
+    },
+    {
+      "text": "leva",
+      "start": 76.665,
+      "end": 76.905,
+      "prob": 0.988
+    },
+    {
+      "text": "a",
+      "start": 76.905,
+      "end": 77.065,
+      "prob": 0.908
+    },
+    {
+      "text": "peça",
+      "start": 77.065,
+      "end": 77.365,
+      "prob": 1.0
+    },
+    {
+      "text": "que",
+      "start": 77.365,
+      "end": 77.525,
+      "prob": 0.999
+    },
+    {
+      "text": "completa",
+      "start": 77.525,
+      "end": 77.965,
+      "prob": 0.999
+    },
+    {
+      "text": "o",
+      "start": 77.965,
+      "end": 78.125,
+      "prob": 1.0
+    },
+    {
+      "text": "look.",
+      "start": 78.125,
+      "end": 78.385,
+      "prob": 0.996
+    },
+    {
+      "text": "Premiar",
+      "start": 78.953,
+      "end": 79.445,
+      "prob": 0.899
+    },
+    {
+      "text": "quem",
+      "start": 79.445,
+      "end": 79.725,
+      "prob": 0.997
+    },
+    {
+      "text": "paga",
+      "start": 79.725,
+      "end": 80.105,
+      "prob": 0.999
+    },
+    {
+      "text": "em",
+      "start": 80.105,
+      "end": 80.245,
+      "prob": 0.999
+    },
+    {
+      "text": "dia",
+      "start": 80.245,
+      "end": 80.425,
+      "prob": 1.0
+    },
+    {
+      "text": "aumenta",
+      "start": 80.425,
+      "end": 80.925,
+      "prob": 0.999
+    },
+    {
+      "text": "o",
+      "start": 80.925,
+      "end": 81.005,
+      "prob": 1.0
+    },
+    {
+      "text": "ticket",
+      "start": 81.005,
+      "end": 81.265,
+      "prob": 0.97
+    },
+    {
+      "text": "médio.",
+      "start": 81.265,
+      "end": 81.885,
+      "prob": 0.997
+    },
+    {
+      "text": "7.",
+      "start": 82.145,
+      "end": 82.585,
+      "prob": 0.41
+    },
+    {
+      "text": "Sua",
+      "start": 82.805,
+      "end": 83.125,
+      "prob": 0.999
+    },
+    {
+      "text": "carteira",
+      "start": 83.125,
+      "end": 83.585,
+      "prob": 0.999
+    },
+    {
+      "text": "de",
+      "start": 83.585,
+      "end": 83.705,
+      "prob": 1.0
+    },
+    {
+      "text": "clientes",
+      "start": 83.705,
+      "end": 84.165,
+      "prob": 1.0
+    },
+    {
+      "text": "é",
+      "start": 84.165,
+      "end": 84.265,
+      "prob": 1.0
+    },
+    {
+      "text": "um",
+      "start": 84.265,
+      "end": 84.345,
+      "prob": 1.0
+    },
+    {
+      "text": "ativo.",
+      "start": 84.345,
+      "end": 84.745,
+      "prob": 1.0
+    },
+    {
+      "text": "Sabendo",
+      "start": 85.065,
+      "end": 85.625,
+      "prob": 1.0
+    },
+    {
+      "text": "quem",
+      "start": 85.625,
+      "end": 85.825,
+      "prob": 1.0
+    },
+    {
+      "text": "compra,",
+      "start": 85.825,
+      "end": 86.345,
+      "prob": 1.0
+    },
+    {
+      "text": "quanto",
+      "start": 86.425,
+      "end": 86.625,
+      "prob": 1.0
+    },
+    {
+      "text": "gasta",
+      "start": 86.625,
+      "end": 87.185,
+      "prob": 1.0
+    },
+    {
+      "text": "e",
+      "start": 87.185,
+      "end": 87.465,
+      "prob": 0.998
+    },
+    {
+      "text": "como",
+      "start": 87.465,
+      "end": 87.705,
+      "prob": 1.0
+    },
+    {
+      "text": "paga,",
+      "start": 87.705,
+      "end": 88.225,
+      "prob": 1.0
+    },
+    {
+      "text": "você",
+      "start": 88.445,
+      "end": 88.725,
+      "prob": 1.0
+    },
+    {
+      "text": "cria",
+      "start": 88.725,
+      "end": 89.025,
+      "prob": 1.0
+    },
+    {
+      "text": "campanhas",
+      "start": 89.025,
+      "end": 89.705,
+      "prob": 1.0
+    },
+    {
+      "text": "e",
+      "start": 89.705,
+      "end": 89.825,
+      "prob": 1.0
+    },
+    {
+      "text": "ofertas",
+      "start": 89.825,
+      "end": 90.325,
+      "prob": 1.0
+    },
+    {
+      "text": "para",
+      "start": 90.325,
+      "end": 90.545,
+      "prob": 1.0
+    },
+    {
+      "text": "seus",
+      "start": 90.545,
+      "end": 90.765,
+      "prob": 0.998
+    },
+    {
+      "text": "melhores",
+      "start": 90.765,
+      "end": 91.185,
+      "prob": 1.0
+    },
+    {
+      "text": "clientes.",
+      "start": 91.185,
+      "end": 91.965,
+      "prob": 1.0
+    },
+    {
+      "text": "Carteira",
+      "start": 92.325,
+      "end": 92.885,
+      "prob": 0.997
+    },
+    {
+      "text": "organizada",
+      "start": 92.885,
+      "end": 93.565,
+      "prob": 0.999
+    },
+    {
+      "text": "vira",
+      "start": 93.565,
+      "end": 93.845,
+      "prob": 1.0
+    },
+    {
+      "text": "receita",
+      "start": 93.845,
+      "end": 94.265,
+      "prob": 1.0
+    },
+    {
+      "text": "nova.",
+      "start": 94.265,
+      "end": 94.605,
+      "prob": 1.0
+    },
+    {
+      "text": "Resumindo,",
+      "start": 95.145,
+      "end": 95.705,
+      "prob": 0.997
+    },
+    {
+      "text": "vender",
+      "start": 95.865,
+      "end": 96.165,
+      "prob": 0.994
+    },
+    {
+      "text": "no",
+      "start": 96.165,
+      "end": 96.345,
+      "prob": 0.995
+    },
+    {
+      "text": "crediário.",
+      "start": 96.345,
+      "end": 96.985,
+      "prob": 0.99
+    },
+    {
+      "text": "É",
+      "start": 97.333,
+      "end": 97.395,
+      "prob": 0.753
+    },
+    {
+      "text": "um",
+      "start": 97.395,
+      "end": 97.515,
+      "prob": 0.999
+    },
+    {
+      "text": "ótimo",
+      "start": 97.515,
+      "end": 97.875,
+      "prob": 1.0
+    },
+    {
+      "text": "negócio,",
+      "start": 97.875,
+      "end": 98.335,
+      "prob": 1.0
+    },
+    {
+      "text": "desde",
+      "start": 98.752,
+      "end": 98.995,
+      "prob": 1.0
+    },
+    {
+      "text": "que",
+      "start": 98.995,
+      "end": 99.215,
+      "prob": 1.0
+    },
+    {
+      "text": "bem",
+      "start": 99.215,
+      "end": 99.475,
+      "prob": 1.0
+    },
+    {
+      "text": "administrado.",
+      "start": 99.475,
+      "end": 100.215,
+      "prob": 0.999
+    },
+    {
+      "text": "Na",
+      "start": 100.335,
+      "end": 100.775,
+      "prob": 0.998
+    },
+    {
+      "text": "nossa",
+      "start": 100.775,
+      "end": 101.015,
+      "prob": 1.0
+    },
+    {
+      "text": "conversa,",
+      "start": 101.015,
+      "end": 101.675,
+      "prob": 1.0
+    },
+    {
+      "text": "a",
+      "start": 101.735,
+      "end": 101.835,
+      "prob": 1.0
+    },
+    {
+      "text": "especialista",
+      "start": 101.835,
+      "end": 102.455,
+      "prob": 0.996
+    },
+    {
+      "text": "vai",
+      "start": 102.455,
+      "end": 102.695,
+      "prob": 1.0
+    },
+    {
+      "text": "mostrar",
+      "start": 102.695,
+      "end": 103.295,
+      "prob": 1.0
+    },
+    {
+      "text": "como",
+      "start": 103.295,
+      "end": 103.635,
+      "prob": 0.999
+    },
+    {
+      "text": "aplicar",
+      "start": 103.635,
+      "end": 104.095,
+      "prob": 1.0
+    },
+    {
+      "text": "cada",
+      "start": 104.095,
+      "end": 104.435,
+      "prob": 1.0
+    },
+    {
+      "text": "um",
+      "start": 104.435,
+      "end": 104.575,
+      "prob": 1.0
+    },
+    {
+      "text": "desses",
+      "start": 104.575,
+      "end": 104.835,
+      "prob": 0.999
+    },
+    {
+      "text": "pontos",
+      "start": 104.835,
+      "end": 105.455,
+      "prob": 1.0
+    },
+    {
+      "text": "na",
+      "start": 105.455,
+      "end": 105.735,
+      "prob": 0.999
+    },
+    {
+      "text": "sua",
+      "start": 105.735,
+      "end": 105.935,
+      "prob": 1.0
+    },
+    {
+      "text": "loja,",
+      "start": 105.935,
+      "end": 106.275,
+      "prob": 0.984
+    },
+    {
+      "text": "com",
+      "start": 106.775,
+      "end": 106.835,
+      "prob": 0.122
+    },
+    {
+      "text": "o",
+      "start": 106.835,
+      "end": 106.975,
+      "prob": 0.999
+    },
+    {
+      "text": "cartão",
+      "start": 106.975,
+      "end": 107.375,
+      "prob": 0.999
+    },
+    {
+      "text": "Top",
+      "start": 107.375,
+      "end": 107.595,
+      "prob": 0.952
+    },
+    {
+      "text": "Card",
+      "start": 107.595,
+      "end": 107.975,
+      "prob": 0.675
+    },
+    {
+      "text": "Private",
+      "start": 107.975,
+      "end": 108.455,
+      "prob": 0.995
+    },
+    {
+      "text": "Label.",
+      "start": 108.455,
+      "end": 109.095,
+      "prob": 0.997
+    },
+    {
+      "text": "Até",
+      "start": 109.569,
+      "end": 109.835,
+      "prob": 0.999
+    },
+    {
+      "text": "lá!",
+      "start": 109.835,
+      "end": 110.035,
+      "prob": 1.0
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.8,
+      "text": "Enquanto isso, separei os sete segredos das lojas que fazem o crediário próprio dar lucro."
+    },
+    {
+      "start": 6.1,
+      "end": 7.72,
+      "text": "1. Crediário não é fiado."
+    },
+    {
+      "start": 8.06,
+      "end": 15.06,
+      "text": "Fiado é quando você não sabe na hora quanto tem a receber, quanto é dívida antiga e qual é sua inadimplência."
+    },
+    {
+      "start": 15.4,
+      "end": 19.48,
+      "text": "Crediário é ter tudo isso na palma da mão, em dois ou três cliques."
+    },
+    {
+      "start": 19.86,
+      "end": 22.34,
+      "text": "2. A inadimplência começa no balcão."
+    },
+    {
+      "start": 22.66,
+      "end": 27.2,
+      "text": "Cada cliente precisa de um limite definido pelo histórico de pagamento."
+    },
+    {
+      "start": 27.325,
+      "end": 28.645,
+      "text": "e não pela amizade."
+    },
+    {
+      "start": 28.865,
+      "end": 33.345,
+      "text": "Limite certo para o cliente certo evita a dívida antes dela nascer."
+    },
+    {
+      "start": 33.565,
+      "end": 35.545,
+      "text": "3. Cobrança com dia e regra."
+    },
+    {
+      "start": 35.785,
+      "end": 39.865,
+      "text": "Lembrete antes do vencimento, aviso no atraso e boleto pronto."
+    },
+    {
+      "start": 40.065,
+      "end": 45.645,
+      "text": "Quem cobra com método recebe mais e desgasta menos o relacionamento com o cliente."
+    },
+    {
+      "start": 45.885,
+      "end": 48.385,
+      "text": "4. Dívida antiga ainda é dinheiro."
+    },
+    {
+      "start": 48.545,
+      "end": 51.065,
+      "text": "Aquele caderno de anos atrás tem valor."
+    },
+    {
+      "start": 51.065,
+      "end": 53.305,
+      "text": "Com renegociação organizada,"
+    },
+    {
+      "start": 53.653,
+      "end": 57.745,
+      "text": "A parte dele volta para o caixa e o cliente volta a comprar na loja."
+    },
+    {
+      "start": 58.045,
+      "end": 60.445,
+      "text": "5. Cartão com a sua marca Fideliza."
+    },
+    {
+      "start": 61.05,
+      "end": 65.305,
+      "text": "O cliente com o cartão da sua loja na carteira lembra de você primeiro."
+    },
+    {
+      "start": 65.875,
+      "end": 69.425,
+      "text": "O limite que ele tem é para comprar com você, não no concorrente."
+    },
+    {
+      "start": 69.945,
+      "end": 72.285,
+      "text": "6. Bom pagador merece limite maior."
+    },
+    {
+      "start": 72.485,
+      "end": 76.025,
+      "text": "Quem tem crédito disponível compra mais em cada visita."
+    },
+    {
+      "start": 76.398,
+      "end": 78.385,
+      "text": "e leva a peça que completa o look."
+    },
+    {
+      "start": 78.953,
+      "end": 81.885,
+      "text": "Premiar quem paga em dia aumenta o ticket médio."
+    },
+    {
+      "start": 82.145,
+      "end": 84.745,
+      "text": "7. Sua carteira de clientes é um ativo."
+    },
+    {
+      "start": 85.065,
+      "end": 88.225,
+      "text": "Sabendo quem compra, quanto gasta e como paga,"
+    },
+    {
+      "start": 88.445,
+      "end": 91.965,
+      "text": "você cria campanhas e ofertas para seus melhores clientes."
+    },
+    {
+      "start": 92.325,
+      "end": 94.605,
+      "text": "Carteira organizada vira receita nova."
+    },
+    {
+      "start": 95.145,
+      "end": 96.985,
+      "text": "Resumindo, vender no crediário."
+    },
+    {
+      "start": 97.333,
+      "end": 100.215,
+      "text": "É um ótimo negócio, desde que bem administrado."
+    },
+    {
+      "start": 100.335,
+      "end": 106.275,
+      "text": "Na nossa conversa, a especialista vai mostrar como aplicar cada um desses pontos na sua loja,"
+    },
+    {
+      "start": 106.775,
+      "end": 109.095,
+      "text": "com o cartão Top Card Private Label."
+    },
+    {
+      "start": 109.569,
+      "end": 110.035,
+      "text": "Até lá!"
+    }
+  ],
+  "prompt": null,
+  "audio": {
+    "channels": 1,
+    "used": "mono",
+    "levels_db": [
+      -18.5
+    ],
+    "noise_db": -25.0,
+    "shortened_gaps": 0
+  },
+  "guard": {
+    "silence": 0,
+    "loop": 0,
+    "known_phrase": 0,
+    "refined_edges": 12
+  },
+  "timing": {
+    "audio_s": 0.36,
+    "whisper_s": 98.94,
+    "total_s": 99.31
+  },
+  "voz_s": 105.61
+}

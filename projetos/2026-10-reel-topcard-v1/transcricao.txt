@@ -1,0 +1,37 @@
+﻿VAD: (0.29,2.49) (2.85,7.42) (7.78,9.47) (9.64,12.00) (12.93,14.46) (14.63,17.34) (18.31,22.49) (22.88,25.18) (25.48,27.58) (29.09,31.04) (31.36,33.34) (33.48,34.78) (34.95,37.53) (38.21,40.03) (40.32,42.04) (42.24,44.06) (44.64,45.47) (46.63,48.57) (48.80,50.49) (50.66,52.28) (52.68,53.50) (53.70,55.32) (56.52,57.76) (57.89,59.55) (59.72,61.24) (61.38,62.62) (63.04,64.73) (64.87,67.04) (67.24,70.24) (71.59,73.50) (73.70,74.68) (77.86,80.73) (81.03,83.71) (84.00,84.70) (84.87,85.82) (86.50,90.72) (92.10,96.73) (97.54,99.04) (99.24,100.41) (100.68,102.91) (103.36,106.14) (106.37,108.09) (108.36,110.94) (112.29,113.44) (113.83,116.60) (116.93,118.59) (118.72,119.84) (120.00,121.92) (123.56,127.20) (128.16,133.47) (134.79,138.08) (140.39,143.55) (145.89,148.16) (148.39,151.64) (152.52,157.18) (157.51,161.76) (162.02,164.67)
+[  0.00-  2.40] Eu vou te contar uma história que você já sabe.
+[  2.78-  7.28] Meu nome é Enzo, sou do Top Card, e nós já estamos há 23 anos trabalhando com varejo.
+[  7.50- 11.62] E se tem uma coisa que eu aprendi nesse tempo, é que nenhuma experiência é individual.
+[ 12.60- 16.96] O que acontece aí na sua loja, pode ter certeza, acontece em todas as outras.
+[ 18.18- 22.36] Entre uma cliente na sua loja, prova uma roupa, e você já sabe que ela gostou.
+[ 22.64- 24.96] Ela guarda de novo no cabide e te fala,
+[ 25.72- 27.38] separa, que semana que vem eu passo aqui.
+[ 28.84- 33.14] Ela não vai te falar que está sem limite, não vai falar que está sem dinheiro agora,
+[ 33.30- 37.36] e muito menos pedir prazo, porque ela sabe que você não vende.
+[ 37.94- 41.82] Ela não vai te falar que está sem limite, não vai te falar que está sem dinheiro agora,
+[ 42.04- 45.52] e nem pensar em te pedir prazo, porque ela sabe...
+[ 46.38- 50.28] Ela não vai te falar que está sem limite, não vai te falar que está sem dinheiro agora,
+[ 50.48- 55.16] e nem pensar em te pedir prazo, porque ela sabe que você não vende a prazo.
+[ 56.14- 61.76] E você sabe o final, ela não vai passar na sua loja, ou pior, vai passar com a roupa
+[ 61.76- 62.46] de outra loja.
+[ 62.74- 66.88] E você sabe que ela iria pagar, mas não tem coragem de vender a prazo pra ela.
+[ 67.10- 69.94] Só que se eu te falar que essa história pode ter outro final.
+[ 71.48- 74.48] Esse é o cartão da sua loja com a sua marca.
+[ 77.72- 80.54] Esse é o cartão da sua loja com a sua marca.
+[ 80.90- 83.52] Aquela cliente, agora você vende a prazo pra ela.
+[ 83.52- 85.56] E o melhor, com segurança.
+[ 86.04- 96.24] Quem libera o limite é você, porque afinal ninguém conhece sua cliente melhor do que
+[ 96.24- 96.54] você.
+[ 97.14-100.16] Ela leva a peça na hora, com prazo pra pagar.
+[100.46-106.66] E o melhor, você acompanha tudo, quem tá comprando, quem sumiu da sua loja, quem tá
+[106.66-110.62] em dia, quem tá devendo, tudo isso sem a menor complicação.
+[139.20-140.60] Ah, e o melhor.
+[140.60-143.28] Essa é a história que você já conhece com outro final.
+[145.42-151.12] E a gente escolheu só uma loja por cidade, porque afinal o diferencial é só você ter
+[151.12-151.48] isso.
+[152.16-158.28] Se você acha que a sua loja merece essa novidade e as suas clientes também, fala comigo, a
+[158.28-159.82] gente marca o horário e eu te explico tudo.
+[160.02-164.56] Como criar esse ecossistema e o melhor, sem tirar um real do seu bolso.
+[164.56-164.70] E aí
+[165.24-165.48] E aí
+402 palavras -> words.json

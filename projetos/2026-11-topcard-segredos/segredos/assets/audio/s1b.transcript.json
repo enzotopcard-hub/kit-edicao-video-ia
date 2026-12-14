@@ -1,0 +1,138 @@
+{
+  "audio": "assets/audio/s1b.wav",
+  "language": "pt",
+  "words": [
+    {
+      "text": "Fiado",
+      "start": 0.02,
+      "end": 0.4,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "é",
+      "start": 0.44,
+      "end": 0.52,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "quando",
+      "start": 0.54,
+      "end": 0.74,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "você",
+      "start": 0.78,
+      "end": 1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "não",
+      "start": 1.04,
+      "end": 1.18,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "sabe",
+      "start": 1.24,
+      "end": 1.5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "na",
+      "start": 1.52,
+      "end": 1.62,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "hora",
+      "start": 1.64,
+      "end": 1.9,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "quanto",
+      "start": 1.94,
+      "end": 2.16,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "tem",
+      "start": 2.22,
+      "end": 2.3,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 2.34,
+      "end": 2.38,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "receber,",
+      "start": 2.42,
+      "end": 2.88,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "quanto",
+      "start": 3.18,
+      "end": 3.38,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "é",
+      "start": 3.42,
+      "end": 3.48,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "dívida",
+      "start": 3.52,
+      "end": 3.76,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "antiga,",
+      "start": 3.8,
+      "end": 4.2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "e",
+      "start": 4.56,
+      "end": 4.68,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "qual",
+      "start": 4.72,
+      "end": 4.9,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "é",
+      "start": 4.94,
+      "end": 4.96,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 4.98,
+      "end": 5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "sua",
+      "start": 5.1,
+      "end": 5.2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "inadimplência",
+      "start": 5.24,
+      "end": 5.9,
+      "speaker": "speaker_0"
+    }
+  ]
+}

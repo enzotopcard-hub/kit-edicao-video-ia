@@ -1,0 +1,129 @@
+{
+  "source": "C:\\Users\\Enzo\\Desktop\\Vídeos\\topcard-segredos\\conf\\narracao2.m4a",
+  "source_sig": "83815:1794331241355686300",
+  "stem": "narracao2",
+  "duration": 5.148,
+  "language": "pt",
+  "engine": "faster-whisper/large-v3-turbo",
+  "words": [
+    {
+      "text": "Enquanto",
+      "start": 0.0,
+      "end": 0.44,
+      "prob": 0.998
+    },
+    {
+      "text": "isso,",
+      "start": 0.44,
+      "end": 0.8,
+      "prob": 1.0
+    },
+    {
+      "text": "separei",
+      "start": 1.2,
+      "end": 1.56,
+      "prob": 0.999
+    },
+    {
+      "text": "os",
+      "start": 1.56,
+      "end": 1.68,
+      "prob": 0.999
+    },
+    {
+      "text": "sete",
+      "start": 1.68,
+      "end": 1.96,
+      "prob": 0.936
+    },
+    {
+      "text": "segredos",
+      "start": 1.96,
+      "end": 2.42,
+      "prob": 1.0
+    },
+    {
+      "text": "das",
+      "start": 2.42,
+      "end": 2.56,
+      "prob": 1.0
+    },
+    {
+      "text": "lojas",
+      "start": 2.56,
+      "end": 2.96,
+      "prob": 1.0
+    },
+    {
+      "text": "que",
+      "start": 2.96,
+      "end": 3.16,
+      "prob": 1.0
+    },
+    {
+      "text": "fazem",
+      "start": 3.16,
+      "end": 3.5,
+      "prob": 1.0
+    },
+    {
+      "text": "o",
+      "start": 3.5,
+      "end": 3.66,
+      "prob": 1.0
+    },
+    {
+      "text": "crediário",
+      "start": 3.66,
+      "end": 4.06,
+      "prob": 0.988
+    },
+    {
+      "text": "próprio",
+      "start": 4.06,
+      "end": 4.44,
+      "prob": 0.999
+    },
+    {
+      "text": "dar",
+      "start": 4.44,
+      "end": 4.66,
+      "prob": 1.0
+    },
+    {
+      "text": "lucro.",
+      "start": 4.66,
+      "end": 5.04,
+      "prob": 1.0
+    }
+  ],
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.04,
+      "text": "Enquanto isso, separei os sete segredos das lojas que fazem o crediário próprio dar lucro."
+    }
+  ],
+  "prompt": null,
+  "audio": {
+    "channels": 1,
+    "used": "mono",
+    "levels_db": [
+      -20.0
+    ],
+    "noise_db": -33.7,
+    "shortened_gaps": 0
+  },
+  "guard": {
+    "silence": 0,
+    "loop": 0,
+    "known_phrase": 0,
+    "refined_edges": 0
+  },
+  "timing": {
+    "audio_s": 0.22,
+    "whisper_s": 15.88,
+    "total_s": 16.1
+  },
+  "voz_s": 4.86
+}

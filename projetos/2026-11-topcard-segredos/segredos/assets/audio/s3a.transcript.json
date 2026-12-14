@@ -1,0 +1,42 @@
+{
+  "audio": "assets/audio/s3a.wav",
+  "language": "pt",
+  "words": [
+    {
+      "text": "Três:",
+      "start": 0,
+      "end": 0.36,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "cobrança",
+      "start": 1.32,
+      "end": 1.9,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "com",
+      "start": 1.92,
+      "end": 2.04,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "dia",
+      "start": 2.14,
+      "end": 2.32,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "e",
+      "start": 2.36,
+      "end": 2.4,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "regra",
+      "start": 2.48,
+      "end": 2.76,
+      "speaker": "speaker_0"
+    }
+  ]
+}

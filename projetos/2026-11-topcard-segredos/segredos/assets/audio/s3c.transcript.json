@@ -1,0 +1,90 @@
+{
+  "audio": "assets/audio/s3c.wav",
+  "language": "pt",
+  "words": [
+    {
+      "text": "Quem",
+      "start": 0,
+      "end": 0.18,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "cobra",
+      "start": 0.28,
+      "end": 0.6,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "com",
+      "start": 0.64,
+      "end": 0.72,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "método",
+      "start": 0.78,
+      "end": 1.12,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "recebe",
+      "start": 1.16,
+      "end": 1.56,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "mais,",
+      "start": 1.6,
+      "end": 1.88,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "e",
+      "start": 2.18,
+      "end": 2.24,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "desgasta",
+      "start": 2.26,
+      "end": 2.76,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "menos",
+      "start": 2.86,
+      "end": 3.16,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "o",
+      "start": 3.2,
+      "end": 3.24,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "relacionamento",
+      "start": 3.26,
+      "end": 4.019,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "com",
+      "start": 4.059,
+      "end": 4.16,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "o",
+      "start": 4.18,
+      "end": 4.2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "cliente",
+      "start": 4.28,
+      "end": 4.64,
+      "speaker": "speaker_0"
+    }
+  ]
+}

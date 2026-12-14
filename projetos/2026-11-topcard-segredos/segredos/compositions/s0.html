@@ -1,0 +1,47 @@
+<template>
+<style>
+:root{--cream:#F5EFE6;--ink:#3E4095;--deep:#2A2B6B;--green:#00A859;--lime:#ACD04A;--pale:#E3EDBE;--soft:#E4E4F2}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;background:var(--cream);font-family:Inter,sans-serif;overflow:hidden;color:var(--ink)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(62,64,149,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(62,64,149,.07) 2px,transparent 2px);background-size:60px 60px}
+.hl{position:absolute;left:90px;width:900px;top:290px;font-size:84px;font-weight:800;line-height:1.05;letter-spacing:-0.025em;color:var(--ink)}
+.acc{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;color:var(--green);letter-spacing:-0.01em}
+.card{position:absolute;background:#fff;border-radius:44px;box-shadow:0 34px 60px rgba(42,43,107,.18),0 6px 16px rgba(42,43,107,.10)}
+.dk{background:var(--ink);color:#fff}
+.pk{background:var(--lime);color:var(--deep)}
+.gn{background:var(--green);color:#fff}
+.lab{font-size:32px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.big{font-weight:800;letter-spacing:-0.03em}
+.ctr{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.row{display:flex;align-items:center;justify-content:space-between}
+.tag{position:absolute;left:90px;top:160px;height:84px;padding:0 40px;border-radius:42px;background:var(--ink);color:var(--lime);font-size:36px;font-weight:800;letter-spacing:.1em;display:flex;align-items:center}
+.logo{position:absolute;left:860px;top:132px;width:130px;height:130px}
+.dots{position:absolute;left:0;width:1080px;top:1690px;display:flex;justify-content:center;gap:22px}
+.dots i{width:26px;height:26px;border-radius:13px;background:rgba(62,64,149,.18)}
+.dots i.on{background:var(--ink)}
+.dots i.cur{width:78px;background:var(--green)}
+.q{width:76px;height:76px;border-radius:38px;background:var(--soft);color:var(--ink);font-size:48px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.num{width:96px;height:96px;border-radius:48px;font-size:50px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+</style>
+<div data-hf-id="hf-kn34" id="root" data-composition-id="s0" data-width="1080" data-height="1920">
+<div data-hf-id="hf-kxq8" class="grid"></div>
+<img data-hf-id="hf-dy24" id="lg" src="assets/logo.png" style="position:absolute;left:370px;top:220px;width:340px;height:340px">
+<div data-hf-id="hf-tc7u" class="hl" id="h0" style="top:640px;text-align:center;font-size:92px">Os <span data-hf-id="hf-icwl" style="color:var(--green)">7 segredos</span> do crediário próprio que <span data-hf-id="hf-bang" class="acc">dá lucro</span></div>
+<div data-hf-id="hf-ztto" class="card ctr n7 dk" style="left:95px;top:1190px;width:110px;height:140px;border-radius:30px"><div data-hf-id="hf-rjbx" class="big" style="font-size:72px">1</div></div><div data-hf-id="hf-zwq1" class="card ctr n7 dk" style="left:225px;top:1190px;width:110px;height:140px;border-radius:30px"><div data-hf-id="hf-sq90" class="big" style="font-size:72px">2</div></div><div data-hf-id="hf-cdy9" class="card ctr n7 dk" style="left:355px;top:1190px;width:110px;height:140px;border-radius:30px"><div data-hf-id="hf-sbxz" class="big" style="font-size:72px">3</div></div><div data-hf-id="hf-53w9" class="card ctr n7 dk" style="left:485px;top:1190px;width:110px;height:140px;border-radius:30px"><div data-hf-id="hf-tiv2" class="big" style="font-size:72px">4</div></div><div data-hf-id="hf-1tb2" class="card ctr n7 dk" style="left:615px;top:1190px;width:110px;height:140px;border-radius:30px"><div data-hf-id="hf-t4k1" class="big" style="font-size:72px">5</div></div><div data-hf-id="hf-qmpw" class="card ctr n7 dk" style="left:745px;top:1190px;width:110px;height:140px;border-radius:30px"><div data-hf-id="hf-ubh4" class="big" style="font-size:72px">6</div></div><div data-hf-id="hf-vmce" class="card ctr n7 gn" style="left:875px;top:1190px;width:110px;height:140px;border-radius:30px"><div data-hf-id="hf-tx63" class="big" style="font-size:72px">7</div></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+const IN=(sel,at,v={})=>tl.fromTo(sel,{opacity:0,y:50,scale:.96},Object.assign({opacity:1,y:0,scale:1,duration:.7,ease:'power3.out'},v),at);
+const POP=(sel,at,v={})=>tl.fromTo(sel,{opacity:0,scale:.4},Object.assign({opacity:1,scale:1,duration:.45,ease:'back.out(2.2)'},v),at);
+const OUT=(sel,at,v={})=>tl.to(sel,Object.assign({opacity:0,y:-30,duration:.4,ease:'power2.in'},v),at);
+const HEAD=()=>{tl.fromTo('#tag',{opacity:0,x:-40},{opacity:1,x:0,duration:.5,ease:'power3.out'},0.05);tl.fromTo('.hl',{opacity:0,y:50},{opacity:1,y:0,duration:.7,ease:'power3.out'},0.2);};
+
+tl.fromTo('#lg',{opacity:1,scale:.85,y:20},{opacity:1,scale:1,y:0,duration:.8,ease:'back.out(1.6)'},0.05);
+tl.fromTo('#h0',{opacity:0,y:60},{opacity:1,y:0,duration:.8,ease:'power3.out'},1.47);
+tl.fromTo('.n7',{opacity:0,y:70,scale:.7},{opacity:1,y:0,scale:1,duration:.45,stagger:.13,ease:'back.out(1.8)'},1.95);
+tl.to('.n7',{y:-16,duration:.35,stagger:.07,yoyo:true,repeat:1,ease:'sine.inOut'},4.95);
+
+tl.fromTo(".grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"0px -180px",duration:30,ease:"none"},0);
+window.__timelines["s0"] = tl;
+</script>
+</template>

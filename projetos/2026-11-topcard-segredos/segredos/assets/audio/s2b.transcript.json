@@ -1,0 +1,96 @@
+{
+  "audio": "assets/audio/s2b.wav",
+  "language": "pt",
+  "words": [
+    {
+      "text": "Cada",
+      "start": 0.02,
+      "end": 0.22,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "cliente",
+      "start": 0.3,
+      "end": 0.66,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "precisa",
+      "start": 0.74,
+      "end": 1.08,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "de",
+      "start": 1.12,
+      "end": 1.16,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "um",
+      "start": 1.18,
+      "end": 1.22,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "limite",
+      "start": 1.26,
+      "end": 1.56,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "definido",
+      "start": 1.6,
+      "end": 2.08,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "pelo",
+      "start": 2.1,
+      "end": 2.24,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "histórico",
+      "start": 2.26,
+      "end": 2.64,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "de",
+      "start": 2.68,
+      "end": 2.76,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "pagamento,",
+      "start": 2.78,
+      "end": 3.28,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "e",
+      "start": 3.62,
+      "end": 3.7,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "não",
+      "start": 3.76,
+      "end": 3.94,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "pela",
+      "start": 3.98,
+      "end": 4.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "amizade",
+      "start": 4.14,
+      "end": 4.62,
+      "speaker": "speaker_0"
+    }
+  ]
+}

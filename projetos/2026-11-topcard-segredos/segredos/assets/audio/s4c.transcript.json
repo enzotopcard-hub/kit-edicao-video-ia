@@ -1,0 +1,108 @@
+{
+  "audio": "assets/audio/s4c.wav",
+  "language": "pt",
+  "words": [
+    {
+      "text": "Com",
+      "start": 0.02,
+      "end": 0.16,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "renegociação",
+      "start": 0.2,
+      "end": 0.9,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "organizada,",
+      "start": 0.94,
+      "end": 1.56,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "parte",
+      "start": 1.84,
+      "end": 2.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "dele",
+      "start": 2.16,
+      "end": 2.38,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "volta",
+      "start": 2.4,
+      "end": 2.72,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "para",
+      "start": 2.76,
+      "end": 2.84,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "o",
+      "start": 2.86,
+      "end": 2.94,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "caixa,",
+      "start": 2.96,
+      "end": 3.3,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "e",
+      "start": 3.7,
+      "end": 3.76,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "o",
+      "start": 3.78,
+      "end": 3.84,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "cliente",
+      "start": 3.86,
+      "end": 4.24,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "volta",
+      "start": 4.34,
+      "end": 4.58,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 4.6,
+      "end": 4.64,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "comprar",
+      "start": 4.66,
+      "end": 5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "na",
+      "start": 5.04,
+      "end": 5.14,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "loja",
+      "start": 5.18,
+      "end": 5.46,
+      "speaker": "speaker_0"
+    }
+  ]
+}
