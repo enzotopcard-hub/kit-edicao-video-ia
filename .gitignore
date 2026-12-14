@@ -35,3 +35,6 @@ snaps*/
 
 # pacote EDIT-IA-PRO: inclui exemplos e vÃ­deo de teste
 !EDIT-IA-PRO/**
+
+# vídeos baixados pelo modo nuvem
+entrada/

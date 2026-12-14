@@ -64,3 +64,33 @@ não for dito e houver mais de um, pergunte qual é. O catálogo de estilos est�
 - Não crie fatos, números, links ou nomes que a pessoa não disse. Se precisar de um dado (URL, @, nome de app),
   pergunte ou use um texto genérico ("link na descrição").
 - Não use logos de marcas — escreva o nome em texto.
+
+## Modo nuvem (celular)
+
+Vale quando `CLAUDE_CODE_REMOTE=true` (sessão aberta pelo app do Claude, aba Code). A pessoa está no celular: não
+vê arquivos, terminal nem o estúdio. Ela só lê as suas mensagens e abre links. Guia dela: `nuvem/LEIA.md`.
+
+- **Conversa:** português simples, frases curtas, sem caminho de arquivo nem log. Uma decisão por vez. Antes de etapa
+  demorada, diga quanto tempo leva mais ou menos.
+- **Ferramentas:** o gancho de início imprime uma linha `[preparar]`. Se aparecer `FALTOU`, rode
+  `bash nuvem/setup-ambiente.sh` de novo; se continuar faltando, diga à pessoa qual domínio liberar (tabela em
+  `nuvem/LEIA.md`) e pare. Não siga com ferramenta pela metade.
+- **Receber o vídeo:** peça o link do Google Drive em "Qualquer pessoa com o link" e rode
+  `python3 nuvem/baixar.py "<link>" <nome>.mp4` (salva em `entrada/`). Copie para a pasta do projeto
+  (`produtos/<nome>/videos/<AAAA-MM-DD-tema>/`) e siga o fluxo obrigatório.
+- **Comandos longos:** cada comando em primeiro plano é cortado em 10 minutos. Transcrição, render e recorte vão em
+  segundo plano, com log em arquivo, e você confere o arquivo de saída. A máquina tem 4 núcleos: render com `-w 4`.
+- **Aprovação sem estúdio:** troque "olhe os prints" por links. Para o corte, mande o roteiro de corte em texto e
+  uma prévia leve do corte (540×960, CRF 30). Para as cenas, monte uma folha de quadros JPG (snapshots lado a lado,
+  com o tempo escrito em cada um). Publique as prévias com `bash nuvem/entregar.sh <AAAA-MM-DD-tema> <arquivos>` e
+  mande os links que o script imprime.
+- **Recorte da pessoa** (`remove-background`): sem placa de vídeo pode passar de 30 minutos. Só use se a pessoa
+  pedir ou aceitar depois de saber o tempo.
+- **Efeitos sonoros:** só com `ELEVENLABS_API_KEY` definida no ambiente. Sem ela, avise e entregue sem efeitos ou com
+  sons simples gerados pelo ffmpeg.
+- **Entrega:** `bash nuvem/entregar.sh <AAAA-MM-DD-tema> final.mp4`. Mande o link do vídeo e diga: "Abra o link com
+  o GitHub logado, baixe o vídeo e salve na galeria." Lembre de tirar o compartilhamento do Drive depois de postar.
+- **Nada de vídeo no repositório:** vídeo, áudio e prévias só vão para os ramos `entregas/` pelo script. Nunca faça
+  commit de mídia no `main` ou no ramo da sessão. Roteiros e ajustes de `produto.md`/`estilo.md` podem ir por PR.
+- **Sessão retomada:** se os arquivos sumiram (a máquina da nuvem pode ser trocada), peça o link de novo e
+  recomece do último ponto aprovado, que deve estar anotado em `estado.md` na pasta do projeto.
