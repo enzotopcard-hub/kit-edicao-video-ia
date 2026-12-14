@@ -45,3 +45,4 @@ portfolio/render/assets/
 portfolio/render/renders/
 portfolio/render/index.html
 portfolio/saida/
+portfolio/render/log-*.txt
