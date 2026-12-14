@@ -1,0 +1,17 @@
+ok leg-apple 21s 605KB
+ok leg-impacto 18s 635KB
+ok leg-caixa 18s 580KB
+ok leg-gigante 18s 511KB
+ok leg-pulso 17s 388KB
+ok leg-fita 19s 588KB
+ok leg-papelaria 19s 575KB
+ok leg-discreta 18s 329KB
+ok leg-karaoke 16s 325KB
+ok gancho-manchete 19s 475KB
+ok gancho-tarjas 17s 526KB
+ok gancho-balao 25s 307KB
+ok gancho-marcatexto 18s 493KB
+ok gancho-vidro 18s 338KB
+ok gancho-lote 21s 498KB
+(node:31676) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
