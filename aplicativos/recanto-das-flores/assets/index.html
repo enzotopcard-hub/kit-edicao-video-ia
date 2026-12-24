@@ -103,6 +103,7 @@ dialog>footer{padding:12px 18px;border-top:1.5px solid var(--line);display:grid;
 #nt .mid{background:var(--bg);text-align:center}
 #nt canvas{width:min(100%,360px);height:auto;background:#fff;box-shadow:0 8px 28px #0004;color-scheme:light}
 #toast{position:fixed;inset:auto auto 84px 50%;translate:-50%;margin:0;border:0;border-radius:12px;background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;width:max-content;max-width:calc(100vw - 24px)}
+#toast:not([data-v]){display:none}
 #toast[data-v]{display:flex;align-items:center;gap:12px}
 #toast button{background:none;border:0;color:inherit;text-decoration:underline}
 #toast span{padding:8px 10px 8px 0}
@@ -2421,7 +2422,8 @@ const abrir=()=>{
   pronto=true;desenha();
   const r=le(App.ler('rascunho'));       // pedido que ficou pela metade
   if(r&&(!r.id||D.pedidos[r.id])){S.ed=r;mostraEd()}
-  else if(!cfg().impressora)escolher();
+  else if(!cfg().impressora&&!App.web)escolher();
+  App.pronto?.();
 };
 
 /* ---------- aviso ---------- */
@@ -2645,6 +2647,7 @@ let vistas={},espera=null,tent=null;
 const PROV=/print|xp[-_ ]?|x-?p|pos|mpt|mtp|rpp|58|80|therm|impress|knup|goojprt/i;
 const estado=t=>{const x=$('nt-s');if(x)x.textContent=t};
 const escolher=(msg)=>{
+  if(App.web)return App.telaImpressora(msg,cfg().impressora,espera);
   vistas={};
   $('im').innerHTML=`<header><h2 id="im-t">Escolha a impressora</h2><button data-a="fechaim">Fechar</button></header><div class="mid">${msg?`<p class="err" role="alert" style="margin-bottom:14px">${e(msg)}</p>`:''}<div id="im-l"></div></div>
 <footer><p id="im-s" role="status">Procurando impressoras por perto…</p><button data-a="procurar">Procurar de novo</button></footer>`;
@@ -2657,6 +2660,7 @@ const mostraIm=()=>{const at=cfg().impressora?.end,n=v=>(v.imp||PROV.test(v.nome
 const imprimir=async p=>{
   const im=cfg().impressora;
   if(!im){espera=p;return escolher()}
+  if(App.web&&im.end==='imagem')return App.compartilhar(await papel(p),'nota-'+p.nota+'.png',estado);
   if(tent)return;                         // já está imprimindo
   tent=p;estado('Imprimindo em '+im.nome+'…');
   try{App.imprimir(im.end,b64(escpos(await papel(p))))}catch{tent=null;estado('');avisa('Não consegui montar a nota.')}
@@ -2669,6 +2673,7 @@ self.bt=v=>{
   else if(v.t==='local')avisa('Ligue a localização do celular para achar aparelhos novos.');
   else if(v.t==='erro')fim(v.m);
   else if(v.t==='permissao'){const m='Permita “Dispositivos por perto” para o Recanto das Flores nas configurações do celular.';if(tent){espera=tent;tent=null;estado('')}$('im').open?fim(m):avisa(m)}
+  else if(v.t==='escolhida'){const p=espera;espera=null;gravar('config','geral',{...cfg(),impressora:{nome:v.nome,end:v.end}});if($('im').open)$('im').close();desenha();p?imprimir(p):avisa(v.end==='imagem'?'Pronto. A nota vai sair como imagem.':'Pronto. As notas vão sair em '+v.nome+'.')}
   else if(v.t==='impresso'){tent=null;estado('Nota enviada para a impressora.')}
   else if(v.t==='falhou'){espera=tent;tent=null;estado('A nota não foi impressa.');escolher(v.m+' Veja se ela está ligada e toque nela para tentar de novo.')}
   else if(v.t==='aviso')avisa(v.m);
