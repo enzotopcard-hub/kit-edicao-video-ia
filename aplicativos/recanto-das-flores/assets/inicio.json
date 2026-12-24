@@ -1,0 +1,127 @@
+{
+ "flores": {
+  "rosa-longa": {
+   "nome": "Rosa Longa",
+   "preco": 4500,
+   "ordem": 1
+  },
+  "rosa-curta": {
+   "nome": "Rosa Curta",
+   "preco": 4000,
+   "ordem": 2
+  },
+  "copo-de-leite": {
+   "nome": "Copo de Leite",
+   "preco": null,
+   "ordem": 3
+  },
+  "sorriso-de-maria": {
+   "nome": "Sorriso de Maria",
+   "preco": null,
+   "ordem": 4
+  },
+  "anturio": {
+   "nome": "Antúrio",
+   "preco": null,
+   "ordem": 5
+  },
+  "egipcio": {
+   "nome": "Egípcio",
+   "preco": 2000,
+   "ordem": 6
+  },
+  "aspargo": {
+   "nome": "Aspargo",
+   "preco": null,
+   "ordem": 7
+  },
+  "crisantemo": {
+   "nome": "Crisântemo",
+   "preco": null,
+   "ordem": 8
+  },
+  "tuia": {
+   "nome": "Tuia",
+   "preco": null,
+   "ordem": 9
+  },
+  "junco": {
+   "nome": "Junco",
+   "preco": null,
+   "ordem": 10
+  },
+  "paulistinha": {
+   "nome": "Paulistinha",
+   "preco": null,
+   "ordem": 11
+  },
+  "tango": {
+   "nome": "Tango",
+   "preco": null,
+   "ordem": 12
+  },
+  "eucalipto": {
+   "nome": "Eucalipto",
+   "preco": null,
+   "ordem": 13
+  },
+  "murta": {
+   "nome": "Murta",
+   "preco": null,
+   "ordem": 14
+  },
+  "alstroemeria": {
+   "nome": "Alstroeméria",
+   "preco": null,
+   "ordem": 15
+  },
+  "girassol": {
+   "nome": "Girassol",
+   "preco": 2000,
+   "ordem": 16
+  },
+  "gerbera": {
+   "nome": "Gérbera",
+   "preco": 2000,
+   "ordem": 17
+  },
+  "boca-de-leao": {
+   "nome": "Boca-de-leão",
+   "preco": null,
+   "ordem": 18
+  },
+  "avencao": {
+   "nome": "Avencão",
+   "preco": null,
+   "ordem": 19
+  },
+  "liziantus": {
+   "nome": "Liziantus",
+   "preco": null,
+   "ordem": 20
+  },
+  "pittosporum": {
+   "nome": "Pittosporum",
+   "preco": null,
+   "ordem": 21
+  },
+  "aster-mariano": {
+   "nome": "Aster Mariano",
+   "preco": null,
+   "ordem": 22
+  }
+ },
+ "config": {
+  "geral": {
+   "loja": "Recanto das Flores",
+   "contato": "Tel.: Contato (Renato): (28) 9 9886-1817",
+   "end1": "Rod. Pedro Cola - Km 01 - Providência",
+   "end2": "Venda Nova do Imigrante - Espírito Santo - CEP 29375-000",
+   "proximaNota": 1028,
+   "papel": 58,
+   "vias": 1,
+   "pixCidade": "Venda Nova do Imigrante"
+  }
+ },
+ "pedidos": {}
+}
