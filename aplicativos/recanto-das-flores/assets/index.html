@@ -2474,13 +2474,11 @@ const entra=async()=>{const c=$('en-c').value.trim().toLowerCase();if(!c)return 
   if(ok){$('en').close();avisa('Aparelho conectado.');if(!cfg().impressora&&!App.web)escolher()}
   else{N.chave='';salvaN();$('en-b').disabled=false;$('en-s').textContent=falha==='Código de acesso errado'?'Esse código não confere. Tente de novo.':falha+'. Tente de novo.';mostraN()}};
 const abrir=()=>{
-  const usado=!!App.ler('config');
-  if(!usado){const i=le(App.inicio())||{};for(const c in D)App.gravar(c,JSON.stringify(i[c]||{}))}
+  const velho=!!App.ler('config')&&TEMSERV&&!App.ler('sinc'),im=velho?le(App.ler('config'))?.geral?.impressora:null;
+  if(velho)App.gravar('antigo',JSON.stringify(Object.fromEntries(Object.keys(D).map(c=>[c,le(App.ler(c))||{}])))); // versão de antes do banco: começa do zero, o que havia fica só neste arquivo
+  if(velho||!App.ler('config')){const i=le(App.inicio())||{};if(im&&i.config?.geral)i.config.geral.impressora=im;for(const c in D)App.gravar(c,JSON.stringify(i[c]||{}))}
   for(const c in D)D[c]=le(App.ler(c))||{};
-  N={...N,...le(App.ler('sinc'))};
-  if(TEMSERV&&!App.ler('sinc')){         // versão de antes do banco: o que já existe aqui sobe na primeira conexão
-    if(usado){for(const i in D.pedidos)N.pend['pedidos/'+i]=D.pedidos[i].notaEm||D.pedidos[i].criado||1;for(const i in D.flores)N.pend['flores/'+i]=D.flores[i].mudou||1;N.pend['config/geral']=N.pend['config/numero']=1}
-    salvaN()}
+  N={...N,...le(App.ler('sinc'))};if(TEMSERV)salvaN();
   pronto=true;desenha();
   const r=le(App.ler('rascunho'));       // pedido que ficou pela metade
   if(r&&(!r.id||D.pedidos[r.id])){S.ed=r;mostraEd()}

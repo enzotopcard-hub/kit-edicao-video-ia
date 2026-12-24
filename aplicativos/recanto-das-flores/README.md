@@ -11,7 +11,7 @@ Cada aparelho pede o código de acesso uma vez.
 
 ## Servidor
 
-`servidor/servidor.js` (Node e Postgres) entrega a tela, o instalador e a sincronização (`/api/sinc`, `/api/nota`). O `Dockerfile` desta pasta monta tudo. Variáveis: `DATABASE_URL`, `ACESSO` (código de acesso, 8 letras ou mais) e `PORT` (padrão 3000). As tabelas são criadas sozinhas na primeira vez, com as flores de `assets/inicio.json`. Teste de vida: `/saude`.
+`servidor/servidor.js` (Node e Postgres) entrega a tela, o instalador e a sincronização (`/api/sinc`, `/api/nota`). O `Dockerfile` desta pasta monta tudo. Variáveis: `DATABASE_URL`, `ACESSO` (código de acesso, 4 letras ou mais) e `PORT` (padrão 3000). As tabelas são criadas sozinhas na primeira vez, com as flores de `assets/inicio.json`. Teste de vida: `/saude`.
 
 ## Como é feito
 

@@ -8,7 +8,7 @@ import { gzipSync } from 'node:zlib';
 import pg from 'pg';
 
 const { DATABASE_URL, ACESSO, PORT = 3000, PASTA = './publico' } = process.env;
-if (!DATABASE_URL || !ACESSO || ACESSO.length < 8) { console.error('Faltam DATABASE_URL e ACESSO (8 letras ou mais).'); process.exit(1); }
+if (!DATABASE_URL || !ACESSO || ACESSO.length < 4) { console.error('Faltam DATABASE_URL e ACESSO (4 letras ou mais).'); process.exit(1); }
 const banco = new pg.Pool({ connectionString: DATABASE_URL, max: 5, connectionTimeoutMillis: 5000 });
 banco.on('error', x => console.error('banco:', x.message));
 
