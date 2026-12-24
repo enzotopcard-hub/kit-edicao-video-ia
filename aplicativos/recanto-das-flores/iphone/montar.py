@@ -14,6 +14,8 @@ troca('<meta name="viewport" content="width=device-width,initial-scale=1">', '''
 troca('</style>', '''body{padding-top:env(safe-area-inset-top,0px)}dialog>header{padding-top:max(12px,env(safe-area-inset-top,0px))}dialog>footer{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
 input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}button,summary{-webkit-tap-highlight-color:transparent}
 #dica{margin:0 16px 8px;padding:12px 14px;border-radius:12px;background:var(--card);display:flex;gap:12px;align-items:center}#dica button{flex:none}
+/* espaço para o selo da hospedagem, que fica preso no canto de baixo */
+body:has(#hf-watermark) #base{padding-bottom:max(48px,env(safe-area-inset-bottom,0px))}body:has(#hf-watermark) .week .novo{bottom:118px}body:has(#hf-watermark) #toast{bottom:126px}
 </style>''')
 ini = (b.parent / 'assets/inicio.json').read_text().replace('<', '\\u003c')
 troca('<script>\n/* qrcode-generator', '<script type="application/json" id="inicio">' + ini + '</script>\n<script>\n' + (b / 'ponte.js').read_text() + '</script>\n<script>\n/* qrcode-generator')
