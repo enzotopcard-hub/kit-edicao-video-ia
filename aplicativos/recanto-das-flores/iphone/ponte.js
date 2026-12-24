@@ -106,7 +106,7 @@
         const d = document.createElement('div');
         d.id = 'dica';
         d.innerHTML = '<p><b>Instale no iPhone:</b> toque em Compartilhar e depois em “Adicionar à Tela de Início”. Abra pelo ícone antes de anotar o primeiro pedido.</p><button>Entendi</button>';
-        d.lastChild.onclick = () => { this.gravar('dica', '1'); d.remove(); };
+        d.lastChild.onclick = () => { this.gravar('dica', '1'); d.remove(); document.body.style.gridTemplateRows = ''; };
         id('main').before(d);
         document.body.style.gridTemplateRows = 'auto auto minmax(0,1fr) auto';
       }
