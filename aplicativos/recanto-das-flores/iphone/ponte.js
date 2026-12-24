@@ -58,6 +58,7 @@
 
   self.App = {
     web: true,
+    semSinc: modoNota,
     ler: c => {
       if (!modoNota) return guardado(c);
       if (c === 'config') return JSON.stringify({ geral: { ...recebida?.c, impressora: JSON.parse(guardado('impressora-nota') || 'null') || { nome: 'impressora', end: '?' } } });

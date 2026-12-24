@@ -1,0 +1,1 @@
+{"name":"recanto-das-flores","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"start":"node servidor.js"},"dependencies":{"pg":"8.23.1"}}
