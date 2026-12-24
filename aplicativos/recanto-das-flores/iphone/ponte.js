@@ -1,6 +1,7 @@
 /* Ponte para iPhone (e qualquer navegador): faz o papel do MainActivity.java.
-   Impressão: Bluetooth direto onde o navegador deixa (app Bluefy no iPhone, Chrome no computador/Android);
-   no Safari, a nota vai como imagem para o app da impressora. Tudo fica guardado no aparelho. */
+   Impressão: Bluetooth direto onde o navegador deixa (app Bluefy no iPhone, Chrome no computador/Android).
+   No ícone da Tela de Início não há Bluetooth: "Imprimir" abre o Bluefy em /?nota#n=<nota>, que só mostra e imprime
+   aquela nota. O que vem depois do # não sai do aparelho. Os pedidos ficam guardados só no ícone. */
 (() => {
   const K = 'recanto:', U = n => '0000' + n + '-0000-1000-8000-00805f9b34fb';
   const SERVICOS = [U('18f0'), '49535343-fe7d-4ae5-8fa9-9fafd205e455', 'e7810a71-73ae-499d-8c15-faa9aef0c3f2', U('ff00'), U('ffe0'), U('fff0'), U('ae30'), U('fee7')];
@@ -9,7 +10,16 @@
   const instalado = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   const id = i => document.getElementById(i), manda = o => self.bt(o);
   const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-  let aparelho = null, canal = null;
+  let aparelho = null, canal = null, tela = null, recebida = null;
+
+  // nota que veio do ícone da Tela de Início
+  const empacota = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const desempacota = t => { try { return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); } catch { return null; } };
+  const modoNota = new URLSearchParams(location.search).has('nota');
+  const recebe = () => { const o = modoNota && location.hash.startsWith('#n=') ? desempacota(location.hash.slice(3)) : null; recebida = o?.p && Array.isArray(o.p.itens) && o.c ? o : null; };
+  const guarda = (k, v) => { try { localStorage.setItem(K + k, v); return true; } catch { return false; } };
+  const guardado = k => { try { return localStorage.getItem(K + k) || ''; } catch { return ''; } };
+  recebe();
   const some = x => /NotFound|Abort/.test(x?.name || '') || /cancel/i.test(x?.message || '');
 
   const escolheAparelho = async () => {
@@ -48,8 +58,13 @@
 
   self.App = {
     web: true,
-    ler: c => { try { return localStorage.getItem(K + c) || ''; } catch { return ''; } },
-    gravar: (c, j) => { try { localStorage.setItem(K + c, j); return true; } catch { return false; } },
+    ler: c => {
+      if (!modoNota) return guardado(c);
+      if (c === 'config') return JSON.stringify({ geral: { ...recebida?.c, impressora: JSON.parse(guardado('impressora-nota') || 'null') || { nome: 'impressora', end: '?' } } });
+      return c === 'pedidos' && recebida ? JSON.stringify({ nota: { ...recebida.p, id: 'nota', status: 'entregue' } }) : c === 'pedidos' || c === 'flores' ? '{}' : '';
+    },
+    // mostrando uma nota recebida, só a impressora é guardada: os pedidos deste navegador não são tocados
+    gravar: (c, j) => !modoNota ? guarda(c, j) : c === 'config' ? guarda('impressora-nota', JSON.stringify(JSON.parse(j).geral?.impressora || null)) : true,
     inicio: () => id('inicio').textContent,
     procurar() {},
     async imprimir(end, b64) {
@@ -60,12 +75,23 @@
         if (!aparelho) await escolheAparelho();
         await envia(d);
         manda({ t: 'impresso' });
+        if (modoNota) {
+          guarda('impressora-nota', JSON.stringify({ nome: aparelho.name || 'impressora', end: aparelho.id }));
+          guarda('nota-feita', String(recebida?.i));
+          id('nt-s').textContent = 'Nota enviada para a impressora. Pode voltar para o Recanto.';
+        }
       } catch (x) {
         canal = null;
         const nome = aparelho?.name || 'A impressora';
         if (!some(x)) aparelho = x?.semCanal ? null : aparelho;
-        manda({ t: 'falhou', m: some(x) && !aparelho ? 'Nenhuma impressora foi escolhida.' : x?.semCanal ? nome + ' não aceita impressão pelo Bluetooth do iPhone.' : 'Não consegui falar com a impressora.' });
+        manda({ t: 'falhou', m: some(x) && !aparelho ? 'Nenhuma impressora foi escolhida.' : x?.semCanal ? nome + ' não aceita impressão por aqui. Se aparecer outro nome parecido na lista, tente nele.' : 'Não consegui falar com a impressora.' });
       }
+    },
+    abreLink: u => { location.href = u; },
+    peloBluefy(p, c, estado) {
+      const { loja, contato, end1, end2, papel, vias, pixTipo, pixChave, pixNome, pixCidade } = c;
+      estado('Abrindo o Bluefy… Se não abrir, toque em Imprimir.');
+      this.abreLink('bluefy://open?url=' + encodeURIComponent(location.origin + '/?nota#n=' + empacota({ i: Date.now(), p, c: { loja, contato, end1, end2, papel, vias, pixTipo, pixChave, pixNome, pixCidade } })));
     },
     // usado quando a nota vai como imagem
     async compartilhar(folha, nome, estado) {
@@ -86,7 +112,7 @@
     telaImpressora(msg, atual, comNota) {
       const m = id('im'), bl = temBle
         ? `<p>Ligue a impressora e toque no botão. Vai abrir a lista de aparelhos por perto. Toque no nome dela.</p><button class="main" id="w-ble">Procurar impressora</button>`
-        : `<h3>Imprimir direto pelo Bluetooth</h3><p>O Safari não fala com impressoras. O navegador Bluefy, grátis na App Store, fala.</p><ol><li>Instale o “Bluefy”.</li><li>Copie o endereço e abra nele.</li><li>Use os pedidos sempre por lá.</li></ol><button class="main" id="w-cop">Copiar endereço</button>`;
+        : `<h3>Imprimir pelo Bluetooth</h3><p>O iPhone só deixa falar com a impressora por outro app, o Bluefy, que é grátis. Você toca em Imprimir aqui e ele abre com a nota pronta.</p><ol><li><a href="https://apps.apple.com/app/id1492822055" target="_blank" rel="noopener">Instale o Bluefy</a> e permita o Bluetooth.</li><li>Volte aqui e toque no botão.</li></ol><button class="main" id="w-blu">${comNota ? 'Imprimir pelo Bluefy' : 'Usar o Bluefy'}</button><p>Não precisa parear nos Ajustes do iPhone. Se lá disser que não é compatível, pode ignorar.</p>`;
       m.innerHTML = `<header><h2 id="im-t">Impressora</h2><button data-a="fechaim">Fechar</button></header><div class="mid"><div style="display:grid;gap:14px">${msg ? `<p class="err" role="alert">${esc(msg.split(' Veja se')[0])}</p>` : ''}${atual ? `<p>Usando agora: <b>${esc(atual.nome)}</b></p>` : ''}${bl}
 <h3 style="margin-top:14px">Pelo app da impressora</h3><p>A nota sai como imagem, na largura do papel, e você manda para o app que veio com a impressora.</p><button id="w-img">${comNota ? 'Enviar nota como imagem' : 'Usar como imagem'}</button></div></div><footer><p id="im-s" role="status"></p></footer>`;
       if (!m.open) m.showModal();
@@ -95,13 +121,26 @@
         try { const a = await escolheAparelho(); manda({ t: 'escolhida', nome: a.name || 'Impressora', end: a.id }); }
         catch (x) { st(some(x) ? 'Nenhuma impressora escolhida.' : 'Não consegui usar o Bluetooth. Veja se ele está ligado e permitido.'); }
       };
-      if (id('w-cop')) id('w-cop').onclick = async () => { try { await navigator.clipboard.writeText(location.origin + '/'); st('Endereço copiado. Cole no Bluefy.'); } catch { st(location.origin + '/'); } };
+      if (id('w-blu')) id('w-blu').onclick = () => manda({ t: 'escolhida', nome: 'Bluefy', end: 'bluefy' });
       id('w-img').onclick = () => manda({ t: 'escolhida', nome: 'Como imagem', end: 'imagem' });
     },
-    pronto() {
+    async mostraNota() {
+      document.body.classList.add('so-nota');
+      if (!recebida) { document.body.innerHTML = '<p style="padding:24px;align-self:center">A nota não chegou até aqui. Volte para o Recanto e toque em Imprimir de novo.</p>'; return; }
+      await tela.verNota('nota');
+      if (!temBle) { id('nt-s').textContent = 'Abra pelo Bluefy para imprimir.'; return; }
+      // impressora já liberada neste navegador: imprime sem precisar tocar, uma vez só por nota
+      let pode = !!canal && !!aparelho?.gatt.connected;
+      if (!pode) try { const im = JSON.parse(guardado('impressora-nota') || 'null'); pode = !!im && ((await navigator.bluetooth.getDevices?.()) || []).some(x => x.id === im.end); } catch { /* segue pelo botão */ }
+      if (pode && guardado('nota-feita') !== String(recebida.i)) tela.imprime();
+      else id('nt-s').textContent = guardado('nota-feita') === String(recebida.i) ? 'Esta nota já foi enviada.' : 'Ligue a impressora e toque em Imprimir.';
+    },
+    pronto(t) {
+      if (t) { if (!tela && modoNota) addEventListener('hashchange', () => { recebe(); if (recebida) tela.abrir(); }); tela = t; }
       navigator.storage?.persist?.().catch(() => {});
       if (navigator.serviceWorker) navigator.serviceWorker.register('/sw.js').catch(() => {});
-      else fetch('/', { cache: 'reload' }).catch(() => {});   // sem service worker (Bluefy), a cópia fica no cache do navegador
+      else fetch(location.pathname + location.search, { cache: 'reload' }).catch(() => {});   // sem service worker (Bluefy), a cópia fica no cache do navegador
+      if (modoNota) { this.mostraNota(); return; }
       if (iphone && !instalado && !temBle && !this.ler('dica')) {
         const d = document.createElement('div');
         d.id = 'dica';

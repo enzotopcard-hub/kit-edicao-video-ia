@@ -13,7 +13,7 @@ Baixe `recanto-das-flores.apk` (nesta pasta) no celular (Android 8 ou mais novo)
 - `java/.../MainActivity.java`: Bluetooth (lista, pareamento e impressão) e arquivos do celular.
 - `montar.sh`: monta e assina o APK. Suba o número da versão a cada mudança.
 
-- `iphone/`: versão para iPhone, feita da mesma tela. `python3 iphone/montar.py` gera `saida-iphone/`, que precisa ficar num endereço https. Funciona sem internet depois da primeira abertura pelo ícone. Imprime direto só em navegador com Web Bluetooth (Bluefy no iPhone); no Safari a nota sai como imagem para o app da impressora.
+- `iphone/`: versão para iPhone, feita da mesma tela. `python3 iphone/montar.py` gera `saida-iphone/`, que precisa ficar num endereço https. Funciona sem internet depois da primeira abertura pelo ícone. No ícone da Tela de Início, Imprimir abre o Bluefy (`bluefy://open?url=`) já com a nota, e ele fala com a impressora por Bluetooth de baixa energia. A outra opção é mandar a nota como imagem para o app da impressora.
 
 Os pedidos ficam só no celular. Em Ajustes dá para salvar uma cópia.
 
