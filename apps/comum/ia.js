@@ -25,7 +25,7 @@ const IA = (() => {
   return {
     aviso(f) { aviso = f; },
     async rosto(c) { const t = await cria('rosto', 'FaceLandmarker', 'face_landmarker.task', 'leitura do rosto', { numFaces: 5 }); const r = t.detect(copia(c, ...cabe(c, 1024))); return r.faceLandmarks.map(pts); },
-    async pose(c) { const t = await cria('pose', 'PoseLandmarker', 'pose_landmarker.task', 'leitura do corpo', { numPoses: 1 }); const r = t.detect(copia(c, ...cabe(c, 1024))); return r.landmarks[0] ? pts(r.landmarks[0]) : null; },
+    async poses(c) { const t = await cria('pose', 'PoseLandmarker', 'pose_landmarker.task', 'leitura do corpo', { numPoses: 5 }); const r = t.detect(copia(c, ...cabe(c, 1024))); return r.landmarks.map(l => l.map(p => [p.x, p.y, p.visibility ?? 1])); },
     // máscaras: pessoa, cabelo, pele (corpo+rosto), roupa
     async partes(c) {
       const t = await cria('partes', 'ImageSegmenter', 'selfie_multiclass.tflite', 'separação de pele, cabelo e fundo', { outputCategoryMask: false, outputConfidenceMasks: true });

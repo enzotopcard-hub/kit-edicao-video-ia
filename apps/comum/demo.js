@@ -59,7 +59,7 @@ const DEMO = (() => {
     faz(busto) {
       const W = 1200, H = busto ? 1500 : 1600, e = busto ? 2.35 : 1, ox = busto ? 600 - 600 / e : 0, oy = busto ? 130 : 0, T = ([a, b]) => [(a - ox) * e / W, (b - oy) * e / H];
       const f = m => { const c = cv(W, H), x = cx2(c); x.scale(e, e); x.translate(-ox, -oy); cena(x, 1200, 1600, m); return c; }, mm = m => copia(f(m), W / 2, H / 2);
-      const pes = mm('pessoa'); return { c: f(0), an: { demo: true, rosto: [r.map(T)], pose: pose.map(T), partes: { achou: true, pessoa: pes, cabelo: mm('cabelo'), pele: mm('pele'), roupa: mm('roupa') }, objeto: pes } };
+      const pes = mm('pessoa'); return { c: f(0), an: { demo: true, rosto: [r.map(T)], poses: [pose.map(T)], partes: { achou: true, pessoa: pes, cabelo: mm('cabelo'), pele: mm('pele'), roupa: mm('roupa') }, objeto: pes } };
     }
   };
 })();

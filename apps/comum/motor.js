@@ -10,8 +10,8 @@ const hexRgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
 /* ---------- WebGL ---------- */
 const GL = (() => {
   let gl, el, buf, bufI, progs = {}, cache = new Map(), falhou = false;
-  const VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0.,1.);}';
-  const VM = 'attribute vec2 p;attribute vec2 q;varying vec2 v;void main(){v=q;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);}';
+  const VS = 'attribute vec2 p;varying vec2 v,d0;void main(){v=d0=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0.,1.);}';
+  const VM = 'attribute vec2 p;attribute vec2 q;varying vec2 v,d0;void main(){v=q;d0=p;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);}';
   const CAB = `precision highp float;varying vec2 v;uniform sampler2D t0,t1,t2,t3;uniform vec2 px;
   vec4 un(vec4 c){return vec4(c.rgb/max(c.a,.0001),c.a);}
   vec4 pm(vec3 c,float a){return vec4(clamp(c,0.,1.)*a,a);}
@@ -52,6 +52,9 @@ const GL = (() => {
       vec2 u=v-.5;float r=dot(u,u)*2.;c*=vinh>0.?1.-vinh*smoothstep(.18,1.,r):1.;c=vinh<0.?mix(c,vec3(1.),-vinh*smoothstep(.18,1.,r)):c;
       c+=(rnd(floor(v/px/1.5)+seed)-.5)*grao*.28;
       gl_FragColor=pm(mix(o,clamp(c,0.,1.),forca),t.a);}`,
+    // só o corpo se move. t0 foto, t1 fundo completo sem a pessoa, t2 r=travado g=pessoa. d0 = destino, v = de onde vem
+    corpo: `varying vec2 d0;uniform float usa;uniform vec2 tam;void main(){vec2 d=(floor(d0*tam)+.5)/tam;vec4 o=texture2D(t0,d);vec4 kd=texture2D(t2,d),ks=texture2D(t2,v);vec4 f=usa>.5?texture2D(t1,d):vec4(0.);
+      vec4 r=mix(f,texture2D(t0,v),smoothstep(.12,.8,ks.g)*(1.-ks.r));float m=smoothstep(.08,.7,length((v-d0)/px));gl_FragColor=mix(o,r,m*(1.-kd.r));}`,
     mistura: 'uniform float q;void main(){vec4 a=texture2D(t0,v),b=texture2D(t1,v);gl_FragColor=mix(a,b,texture2D(t2,v).a*q);}',
     // fundo = desfoque premultiplicado sem a pessoa (t1); t2 = máscara da pessoa
     fundoborr: 'uniform float br;void main(){vec4 o=texture2D(t0,v);vec4 f=texture2D(t1,v);vec3 c=f.rgb/max(f.a,.004);c=mix(c,c*c*1.25,br*.35);float m=texture2D(t2,v).a;gl_FragColor=vec4(mix(clamp(c,0.,1.)*o.a,o.rgb,m),o.a);}',
@@ -113,7 +116,7 @@ const GL = (() => {
     const P = prog(nome, malha); gl.useProgram(P.p); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     const loc = n => n in P.u ? P.u[n] : P.u[n] = gl.getUniformLocation(P.p, n);
     texs.forEach((c, i) => { if (c) { tex(c, i); gl.uniform1i(loc('t' + i), i); } });
-    gl.uniform2f(loc('px'), 1 / texs[0].width, 1 / texs[0].height);
+    gl.uniform2f(loc('px'), 1 / texs[0].width, 1 / texs[0].height); // pode ser trocado por uni.px
     for (const k in uni) {
       const x = uni[k];
       if (typeof x === 'number') gl.uniform1f(loc(k), x);
@@ -182,38 +185,47 @@ function autoCor(c) {
 /* ---------- deformação ---------- */
 class Malha {
   constructor(w, h) {
-    this.w = w; this.h = h; const k = 84; this.nx = w < h ? k : Math.round(k * Math.min(2, w / h)); this.ny = w < h ? Math.round(k * Math.min(2, h / w)) : k;
-    this.n = (this.nx + 1) * (this.ny + 1); this.man = new Float32Array(this.n * 2); this.d = new Float32Array(this.n * 2); this.gel = new Float32Array(this.n);
+    this.w = w; this.h = h; const k = 120; this.nx = w < h ? k : Math.round(k * Math.min(2, w / h)); this.ny = w < h ? Math.round(k * Math.min(2, h / w)) : k;
+    this.n = (this.nx + 1) * (this.ny + 1); this.man = new Float32Array(this.n * 2); this.d = new Float32Array(this.n * 2); this.gel = new Float32Array(this.n); this.fr = new Float32Array(this.n);
     const I = []; for (let y = 0; y < this.ny; y++)for (let x = 0; x < this.nx; x++) { const a = y * (this.nx + 1) + x, b = a + 1, c = a + this.nx + 1, e = c + 1; I.push(a, b, c, b, e, c); } this.i = new Uint16Array(I); this.v = new Float32Array(this.n * 4);
   }
   // ops: lista de funções (x,y,out) que somam o deslocamento de amostragem
-  calcula(ops) {
-    const { nx, ny, w, h, d, man, v, gel } = this, o = [0, 0]; let k = 0;
+  calcula(ops, livre) {
+    const { nx, ny, w, h, d, man, v, gel, fr } = this, o = [0, 0]; let k = 0;
     for (let j = 0; j <= ny; j++)for (let i = 0; i <= nx; i++, k++) {
       const x = i / nx * w, y = j / ny * h; o[0] = o[1] = 0; for (const f of ops) f(x, y, o);
-      const b = Math.min(1, Math.min(i, nx - i, j, ny - j) / 3), g = b * (1 - gel[k]);
+      const b = (livre ? 1 : Math.min(1, Math.min(i, nx - i, j, ny - j) / 3)) * (1 - fr[k]);
       const dx = (o[0] * (1 - gel[k]) + man[k * 2]) * b, dy = (o[1] * (1 - gel[k]) + man[k * 2 + 1]) * b;
       d[k * 2] = dx; d[k * 2 + 1] = dy; v[k * 4] = i / nx; v[k * 4 + 1] = j / ny; v[k * 4 + 2] = lim((x + dx) / w, 0, 1); v[k * 4 + 3] = lim((y + dy) / h, 0, 1);
     }
   }
+  // perto de onde o braço se solta do tronco, o movimento some aos poucos (senão a manga quebra)
+  freia(topos, lado) {
+    const { nx, ny, w, h, fr } = this, D = Math.max(w, h) * .075, B = w * .03, sv = t => { t = lim(t, 0, 1); return t * t * (3 - 2 * t); }; fr.fill(0);
+    for (const t of topos || []) { const a = t.x0 * w, b = t.x1 * w, y0 = t.y * h, s = t.s * lado; for (let j = 0; j <= ny; j++) { const d = (y0 - j / ny * h) * s; if (d < -h / ny * 1.5 || d > D) continue; const f = 1 - sv(d / D); for (let i = 0; i <= nx; i++) { const x = i / nx * w, z = f * sv(1 - Math.max(a - x, x - b, 0) / B), k = j * (nx + 1) + i; if (z > fr[k]) fr[k] = z; } } }
+  }
   desloc(x, y) { const { nx, ny, w, h, d } = this, fx = lim(x / w * nx, 0, nx - .001), fy = lim(y / h * ny, 0, ny - .001), i = fx | 0, j = fy | 0, a = fx - i, b = fy - j, k = j * (nx + 1) + i, r = []; for (const c of [0, 1]) r.push(mist(mist(d[k * 2 + c], d[k * 2 + 2 + c], a), mist(d[(k + nx + 1) * 2 + c], d[(k + nx + 2) * 2 + c], a), b)); return r; }
   // onde foi parar um ponto da imagem original
   leva(x, y) { let p = x, q = y; for (let i = 0; i < 8; i++) { const [a, b] = this.desloc(p, q); p = x - a; q = y - b; } return [p, q]; }
-  desenha(c) { return GL.roda('copia', [c], {}, c.width, c.height, this); }
-  pincel(x, y, r, tipo, f, dx = 0, dy = 0) {
-    const { nx, ny, w, h, man, gel } = this, i0 = Math.max(0, Math.floor((x - r) / w * nx)), i1 = Math.min(nx, Math.ceil((x + r) / w * nx)), j0 = Math.max(0, Math.floor((y - r) / h * ny)), j1 = Math.min(ny, Math.ceil((y + r) / h * ny));
+  // compõe o arrasto com o que já foi feito (não acumula dobra nem salto)
+  arrasta(x, y, r, tipo, f, dx = 0, dy = 0) {
+    const { nx, ny, w, h, man, gel } = this, W = nx + 1, i0 = Math.max(0, Math.floor((x - r) / w * nx)), i1 = Math.min(nx, Math.ceil((x + r) / w * nx)), j0 = Math.max(0, Math.floor((y - r) / h * ny)), j1 = Math.min(ny, Math.ceil((y + r) / h * ny)), novo = [];
     for (let j = j0; j <= j1; j++)for (let i = i0; i <= i1; i++) {
-      const px = i / nx * w - x, py = j / ny * h - y, s = (px * px + py * py) / (r * r); if (s >= 1) continue;
-      const k = j * (nx + 1) + i, q = (1 - s) * (1 - s), g = q * (1 - gel[k]);
-      if (tipo === 'gelar') gel[k] = Math.min(1, gel[k] + q * .6); else if (tipo === 'soltar') gel[k] *= 1 - q * .7;
-      else if (tipo === 'puxar') { man[k * 2] -= dx * g * f; man[k * 2 + 1] -= dy * g * f; }
-      else if (tipo === 'crescer') { man[k * 2] -= px * g * f * .05; man[k * 2 + 1] -= py * g * f * .05; }
-      else if (tipo === 'diminuir') { man[k * 2] += px * g * f * .05; man[k * 2 + 1] += py * g * f * .05; }
-      else if (tipo === 'restaurar') { man[k * 2] *= 1 - q * .3; man[k * 2 + 1] *= 1 - q * .3; }
+      const X = i / nx * w, Y = j / ny * h, a = X - x, b = Y - y, s = (a * a + b * b) / (r * r); if (s >= 1) continue; const k = j * W + i, g = (1 - s) * (1 - s);
+      if (tipo === 'gelar') { gel[k] = Math.min(1, gel[k] + g * .6); continue; } if (tipo === 'soltar') { gel[k] *= 1 - g * .7; continue; } const q = g * (1 - gel[k]); if (tipo === 'restaurar') { novo.push(k, man[k * 2] * (1 - q * .12), man[k * 2 + 1] * (1 - q * .12)); continue; }
+      let ex, ey; if (tipo === 'puxar') { ex = -dx * q * f; ey = -dy * q * f; } else { const z = (tipo === 'crescer' ? -1 : 1) * q * f * .03; ex = a * z; ey = b * z; }
+      const fx = lim((X + ex) / w * nx, 0, nx - .001), fy = lim((Y + ey) / h * ny, 0, ny - .001), u = fx | 0, v = fy | 0, p = fx - u, t = fy - v, n = (v * W + u) * 2; const V = c => mist(mist(man[n + c], man[n + 2 + c], p), mist(man[n + W * 2 + c], man[n + W * 2 + 2 + c], p), t); novo.push(k, ex + V(0), ey + V(1));
     }
+    for (let i = 0; i < novo.length; i += 3) { man[novo[i] * 2] = novo[i + 1]; man[novo[i] * 2 + 1] = novo[i + 2]; }
   }
+  desenha(c) { return GL.roda('copia', [c], {}, c.width, c.height, this); }
 }
+const perfil = u => u < 1 ? 1 : u > 1.6 ? 0 : (t => 1 - t * t * (3 - 2 * t))((u - 1) / .6);
 const OP = {
+  // afina um membro por igual até a borda medida (meia) e para logo depois; perto: distância até o vizinho que não pode mexer
+  membro: (a, b, meia, k, viz) => { const ux = b[0] - a[0], uy = b[1] - a[1], L = ux * ux + uy * uy || 1; return (x, y, o) => { const t = ((x - a[0]) * ux + (y - a[1]) * uy) / L; if (t < -.2 || t > 1.2) return; const e = Math.min(1, (t + .2) / .4, (1.2 - t) / .4), vx = x - a[0] - ux * t, vy = y - a[1] - uy * t, d = Math.hypot(vx, vy); let w = perfil(d / meia); if (!w) return; if (viz) { const q = viz(x, y); w *= lim((q - d) / (q + d) / .18, 0, 1); } w *= e * e * (3 - 2 * e) * k; o[0] += vx * w; o[1] += vy * w; }; },
+  // tronco: N normal ao eixo, U ao longo do eixo
+  tronco: (c, N, U, meia, H, k) => (x, y, o) => { const a = x - c[0], b = y - c[1], v = a * N[0] + b * N[1], w = perfil(Math.abs(v) / meia); if (!w) return; const l = a * U[0] + b * U[1], g = Math.exp(-l * l / (H * H)) * w * k * v; o[0] += N[0] * g; o[1] += N[1] * g; },
   // k>0 afina em torno do segmento a-b
   osso: (a, b, R, k, pontas = .12) => { const ux = b[0] - a[0], uy = b[1] - a[1], L = ux * ux + uy * uy || 1; return (x, y, o) => { const t = ((x - a[0]) * ux + (y - a[1]) * uy) / L; if (t < -pontas || t > 1 + pontas) return; const e = Math.min(1, (t + pontas) / (2 * pontas), (1 + pontas - t) / (2 * pontas)), vx = x - a[0] - ux * t, vy = y - a[1] - uy * t, s = (vx * vx + vy * vy) / (R * R); if (s >= 1) return; const w = (1 - s) * (1 - s) * e * e * (3 - 2 * e) * k; o[0] += vx * w; o[1] += vy * w; }; },
   // faixa horizontal: altura H (gaussiana), largura R
@@ -260,3 +272,20 @@ async function abreFoto(b, max = MAX_LADO) { const i = await lerBlob(b), e = Mat
 function copiaImg(i, w, h) { const c = cv(w, h), x = cx2(c); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height); return c; }
 const paraBlob = (c, t = 'image/png', q = .95) => new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('memória insuficiente para salvar')), t, q));
 function temAlfa(c) { const d = cx2(copia(c, 64, 64), 1).getImageData(0, 0, 64, 64).data; for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return true; return false; }
+
+/* ---------- corpo separado do fundo ---------- */
+const alfa = (c, W, H) => { const d = cx2(copia(c, W, H), 1).getImageData(0, 0, W, H).data, o = new Uint8Array(W * H); for (let i = 0; i < o.length; i++)o[i] = d[i * 4 + 3]; return o; };
+// Fundo completo: fora da pessoa é a foto original intacta; onde ela estava, espelha a textura vizinha.
+function fundoSem(foto, pessoa) {
+  const e = Math.min(1, 460 / Math.max(foto.width, foto.height)), W = Math.round(foto.width * e), H = Math.round(foto.height * e), a = alfa(pessoa, W, H), N = W * H, furo = new Uint8Array(N), R = 3;
+  for (let y = 0; y < H; y++)for (let x = 0; x < W; x++) if (a[y * W + x] > 14) for (let j = -R; j <= R; j++)for (let i = -R; i <= R; i++) { const u = x + i, v = y + j; if (u >= 0 && v >= 0 && u < W && v < H) furo[v * W + u] = 1; }
+  let vx = new Float32Array(N), vy = new Float32Array(N); for (let i = 0; i < N; i++) if (furo[i]) vx[i] = vy[i] = 1e4; const t = (k, x, y, i, j) => { const u = x + i, v = y + j; if (u < 0 || v < 0 || u >= W || v >= H) return; const n = v * W + u, p = vx[n] + i, q = vy[n] + j; if (p * p + 5 * q * q < vx[k] * vx[k] + 5 * vy[k] * vy[k]) { vx[k] = p; vy[k] = q; } };
+  for (let r = 0; r < 2; r++) { for (let y = 0; y < H; y++) { for (let x = 0; x < W; x++) { const k = y * W + x; if (furo[k]) { t(k, x, y, -1, 0); t(k, x, y, 0, -1); t(k, x, y, -1, -1); t(k, x, y, 1, -1); } } for (let x = W - 1; x >= 0; x--) { const k = y * W + x; if (furo[k]) t(k, x, y, 1, 0); } } for (let y = H - 1; y >= 0; y--) { for (let x = W - 1; x >= 0; x--) { const k = y * W + x; if (furo[k]) { t(k, x, y, 1, 0); t(k, x, y, 0, 1); t(k, x, y, 1, 1); t(k, x, y, -1, 1); } } for (let x = 0; x < W; x++) { const k = y * W + x; if (furo[k]) t(k, x, y, -1, 0); } } }
+  // confiança do espelho: cai no fundo do corpo e onde o espelho cairia em outra parte da pessoa
+  let w = new Float32Array(N); const D = W * .16; for (let y = 0; y < H; y++)for (let x = 0; x < W; x++) { const k = y * W + x; if (!furo[k]) { w[k] = 1; continue; } const d = Math.hypot(vx[k], vy[k]), z = 2 + 1.5 / (d || 1), u = Math.round(x + z * vx[k]), v = Math.round(y + z * vy[k]); w[k] = u < 0 || v < 0 || u >= W || v >= H || furo[v * W + u] ? 0 : lim(2 - d / D * 2, 0, 1); }
+  const media = A => { const B = A.slice(); for (let y = 1; y < H - 1; y++)for (let x = 1; x < W - 1; x++) { const k = y * W + x; if (furo[k]) { let s = 0; for (let j = -1; j < 2; j++)for (let i = -1; i < 2; i++)s += A[k + j * W + i]; B[k] = s / 9; } } return B; }; for (let i = 0; i < 2; i++) { w = media(w); vx = media(vx); vy = media(vy); }
+  const FW = foto.width, FH = foto.height, sx = W / FW, sy = H / FH, src = cx2(copia(foto), 1).getImageData(0, 0, FW, FH), o = src.data, s = new Uint8ClampedArray(o); // reserva: preenchimento liso
+  const pe = Math.min(1, 700 / Math.max(FW, FH)), b = copia(foto, FW * pe, FH * pe), bx = cx2(b, 1), bi = bx.getImageData(0, 0, b.width, b.height); for (let y = 0; y < b.height; y++)for (let x = 0; x < b.width; x++) if (furo[Math.min(H - 1, y / b.height * H | 0) * W + Math.min(W - 1, x / b.width * W | 0)]) bi.data[(y * b.width + x) * 4 + 3] = 0; bx.putImageData(bi, 0, 0); const li = cx2(copia(preenche(b), FW, FH), 1).getImageData(0, 0, FW, FH).data;
+  for (let y = 0; y < FH; y++) { const gy = lim((y + .5) * sy - .5, 0, H - 1.001), j = gy | 0, q = gy - j; for (let x = 0; x < FW; x++) { if (!furo[Math.min(H - 1, y * sy | 0) * W + Math.min(W - 1, x * sx | 0)]) continue; const gx = lim((x + .5) * sx - .5, 0, W - 1.001), i = gx | 0, p = gx - i, k = j * W + i, I = A => mist(mist(A[k], A[k + 1], p), mist(A[k + W], A[k + W + 1], p), q), ix = I(vx), iy = I(vy), f = 2 + 1.5 / Math.max(.5, Math.hypot(ix, iy)), u = lim(Math.round(x + f * ix / sx), 0, FW - 1), v = lim(Math.round(y + f * iy / sy), 0, FH - 1), n = (y * FW + x) * 4, m = (v * FW + u) * 4, z = furo[Math.min(H - 1, v * sy | 0) * W + Math.min(W - 1, u * sx | 0)] ? 0 : I(w); for (let c = 0; c < 3; c++)o[n + c] = mist(li[n + c], s[m + c], z); } }
+  const r = cv(FW, FH); cx2(r).putImageData(src, 0, 0); return r;
+}

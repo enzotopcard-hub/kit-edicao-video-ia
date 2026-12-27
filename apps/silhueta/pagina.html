@@ -18,7 +18,7 @@ const CFG={arquivo:'silhueta',mapa(f){const Z={cabeca:'<ellipse cx="52" cy="20" 
 </script>
 @@SCRIPTS@@
 <script>{
-const GRUPOS={Corpo:['corpo','altura','remodelar','musculos','tatuagem','pele'],Rosto:['rosto','pele','manchas','detalhes','maquiagem','cabelo'],Foto:['filtros','ajustar','cortar','fundo','desfocar','apagar','texto','moldura']};
+const GRUPOS={Corpo:['remodelar','corpo','altura','musculos','tatuagem','pele'],Rosto:['rosto','pele','manchas','detalhes','maquiagem','cabelo'],Foto:['filtros','ajustar','cortar','fundo','desfocar','apagar','texto','moldura']};
 const abas=el('div',{id:'abas'}),itens=el('div',{id:'itens'});const mostra=g=>{for(const b of abas.children)b.setAttribute('aria-pressed',b.textContent===g);itens.replaceChildren(...GRUPOS[g].map(i=>el('button',{type:'button',onclick:()=>abre(i)},ico(T.map[i].ic),T.map[i].nome)));setTimeout(()=>ajusta(true))};
 abas.append(...Object.keys(GRUPOS).map(g=>el('button',{type:'button',onclick:()=>mostra(g)},g)));$('#barra').append(abas,itens);
 for(const [i,n] of [['desfaz','undo-2'],['refaz','redo-2'],['compara','columns-2'],['nao','x'],['ok','check']])$('#'+i).append(ico(n));document.querySelectorAll('[data-fecha]').forEach(b=>b.append(ico('x')));$('#abrir').prepend(ico('image-plus'));

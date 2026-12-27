@@ -4,6 +4,8 @@ Dois editores de foto que rodam no navegador, publicados como artefatos. Nome, v
 
 - **Silhueta**: retoque de corpo e rosto. **Lume**: editor geral (recorte, apagador, HD, colagem, lote, 3x4, modelos).
 - `comum/`: motor de imagem, IA, ferramentas e casca da tela. `silhueta/` e `lume/`: página de cada app.
+- Corpo: só a pessoa se move; o fundo fora dela é copiado da foto pixel por pixel e o espaço que sobra é preenchido com a textura vizinha (`fundoSem`).
+- `comum/pessoas.js`: acha as pessoas da foto, separa uma da outra e limita a edição à escolhida.
 - Montar: `python3 apps/montar.py <pasta-dos-modelos> <saida>`. Os modelos (uns 85 MB) não ficam no repositório.
 
 ## Código aberto usado

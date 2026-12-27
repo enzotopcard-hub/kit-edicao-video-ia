@@ -10,11 +10,17 @@ IA.aviso((t, f) => espera.on(t[0].toUpperCase() + t.slice(1), f));
 let ocupado = false;
 async function comEspera(t, f) { if (ocupado) return null; ocupado = true; espera.on(t); await new Promise(r => setTimeout(r, 40)); try { return await f(); } catch (e) { console.error(e); if (e.message !== 'cancelado') aviso(e.falha || 'Não deu certo: ' + e.message); return null; } finally { ocupado = false; espera.off(); } }
 // análise por IA sob demanda, guardada junto com a foto
-async function precisa(k) {
-  if (k in A.an) return A.an[k]; const B = A.B, an = A.an, rot = { rosto: 'Lendo o rosto', pose: 'Lendo o corpo', partes: 'Separando pele, cabelo e fundo', objeto: 'Recortando' }[k];
+async function cru(k, quieto) {
+  if (k in A.an) return A.an[k]; const B = A.B, an = A.an, rot = { rosto: 'Lendo o rosto', poses: 'Lendo o corpo', partes: 'Separando pele, cabelo e fundo', objeto: 'Recortando' }[k];
   const r = await comEspera(rot, async () => { try { return { v: await IA[k](B) }; } catch (e) { e.falha = 'A leitura automática não carregou aqui. Use o pincel manual.'; throw e; } }); if (!r) return null;
-  let v = r.v; if (k === 'rosto' && !v.length) { aviso('Não encontrei um rosto nesta foto.'); v = null; } if (k === 'pose' && !v) aviso('Não encontrei o corpo. Use “Remodelar” com o dedo.'); if (k === 'partes' && !v.achou) { aviso('Não encontrei uma pessoa na foto.'); }
-  an[k] = v; return v;
+  let v = r.v; if ((k === 'rosto' || k === 'poses') && !v.length) v = null; an[k] = v; return v;
+}
+// já devolve só o que é da pessoa escolhida; ferramentas "so" recebem tudo e são limitadas na pintura
+async function precisa(k, quieto) {
+  const v = await cru(k === 'pose' ? 'poses' : k, quieto), g = A.s?.t.so ? null : escolhida(), fala = t => { if (!quieto) aviso(t); return null; };
+  if (k === 'rosto') return g ? (g.f >= 0 ? [v[g.f]] : fala('O rosto dessa pessoa não aparece bem na foto.')) : v || fala('Não encontrei um rosto nesta foto.');
+  if (k === 'pose') return (g ? v?.[g.p] : v?.[0]) || fala('Não encontrei o corpo. Use “Moldar” com o dedo.');
+  if (k === 'objeto') return g?.m || v; if (g?.m) return parteDe(g); if (k === 'partes' && v && !v.achou) fala('Não encontrei uma pessoa na foto.'); return v;
 }
 async function mascPele() { const p = await precisa('partes'); return p?.achou ? p.pele : peleCor(A.B); }
 
@@ -23,10 +29,10 @@ async function guarda() { return { b: await paraBlob(A.B, temAlfa(A.B) ? 'image/
 async function troca(c, an) { const g = guarda(); if (A.B) GL.solta(A.B); const ant = A.B; A.hist.push(g); if (A.hist.length > 25) A.hist.shift(); A.fut = []; await g.catch(() => A.hist.pop()); A.B = c; if (an) A.an = an; A.sujo = true; ajusta(ant && (ant.width !== c.width || ant.height !== c.height)); pintaV(); botoes(); }
 async function volta(de, pa) {
   if (A.s) { const f = A.s.pilha.pop(); if (f) { f(); A.s.re(); botoes(); } return; }
-  if (!de.length || ocupado) return; ocupado = true; try { const g = guarda(), h = await de.pop(); pa.push(g); await g; const i = await lerBlob(h.b); GL.solta(A.B); A.B = copiaImg(i, h.w, h.h); A.an = h.an; ajusta(true); pintaV(); } finally { ocupado = false; botoes(); }
+  if (!de.length || ocupado) return; ocupado = true; try { const g = guarda(), h = await de.pop(); pa.push(g); await g; const i = await lerBlob(h.b); GL.solta(A.B); A.B = copiaImg(i, h.w, h.h); A.an = h.an; ajusta(true); pintaV(); } finally { ocupado = false; botoes(); } if (A.quem >= 0) await escolhe(A.quem); rotulo();
 }
 function botoes() { const d = $('#desfaz'), r = $('#refaz'); d.disabled = A.s ? !A.s.pilha.length : !A.hist.length; r.disabled = !!A.s || !A.fut.length; }
-function carrega(c, an) { if (A.s) fecha(); A.B = c; A.ini = c; A.an = an || {}; A.hist = []; A.fut = []; A.sujo = false; A.z = 1; A.px = A.py = 0; document.body.dataset.tela = 'editor'; ajusta(true); pintaV(); botoes(); }
+function carrega(c, an) { if (A.s) fecha(); A.B = c; A.ini = c; A.an = an || {}; A.hist = []; A.fut = []; A.sujo = false; A.z = 1; A.px = A.py = 0; A.quem = -1; rotulo(); document.body.dataset.tela = 'editor'; ajusta(true); pintaV(); botoes(); }
 async function abreArquivo(f, max) { if (!f) return null; return comEspera('Abrindo a foto', () => abreFoto(f, max).catch(() => { const e = new Error('formato'); e.falha = 'Não consegui abrir esse arquivo. Use JPG, PNG ou WebP.'; throw e; })); }
 const pedeFoto = (cb, varias) => { const i = el('input', { type: 'file', accept: 'image/*', multiple: varias, style: 'display:none', onchange: () => { cb(varias ? [...i.files] : i.files[0]); i.remove(); } }); document.body.append(i); i.click(); };
 
@@ -37,7 +43,7 @@ function ajusta(zera) { const p = palco().getBoundingClientRect(), V = A.V; if (
 const paraTela = (x, y) => { const p = palco(), e = enc * A.z; return [p.clientWidth / 2 + A.px + (x - A.V.width / 2) * e, p.clientHeight / 2 + A.py + (y - A.V.height / 2) * e]; };
 const paraImg = (x, y) => { const p = palco(), e = enc * A.z; return [(x - p.clientWidth / 2 - A.px) / e + A.V.width / 2, (y - p.clientHeight / 2 - A.py) / e + A.V.height / 2]; };
 function poe(c) { const V = A.V, m = V.width !== c.width || V.height !== c.height; if (m) { V.width = c.width; V.height = c.height; } const x = cx2(V); x.globalAlpha = 1; x.globalCompositeOperation = 'copy'; x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-over'; if (m) ajusta(); return x; }
-function pintaV() { if (!A.B) return; if (A.s) { A.s.pinta(); pintaCamadas(A.s); } else poe(A.B); ajusta(); }
+function pintaV() { if (!A.B) return; if (A.s) { A.s.pinta(); if (A.s.t.so) limita(); pintaCamadas(A.s); } else poe(A.B); ajusta(); }
 let qd = 0; const re = () => { if (!qd) qd = requestAnimationFrame(() => { qd = 0; try { pintaV(); } catch (e) { console.error(e); aviso('Erro ao desenhar: ' + e.message); } }); };
 let ringue = null;
 function desenhaGuia() {
@@ -67,9 +73,10 @@ function ligaToque() {
       const h = s.cam.length && tocaCamada(s, ...q); if (h) { if (h[1] === 'x') { const c = s.cam.splice(h[0], 1)[0]; s.sel = -1; s.pilha.push(() => { s.cam.push(c); s.aoSel?.(); }); s.aoSel?.(); re(); botoes(); g = null; return; } const mudou = s.sel !== h[0]; s.sel = h[0]; if (mudou) s.aoSel?.(); const c = s.cam[h[0]]; g = { t: h[1], c, q, x: c.x, y: c.y, s: c.s, r: c.r }; desenhaGuia(); return; }
       if (s.cam.length && s.sel >= 0 && !s.pincel) { s.sel = -1; s.aoSel?.(); desenhaGuia(); }
       if (s.arrasta?.ini(i, q)) { g = { t: 'arr' }; return; }
-      if (s.pincel?.on !== false && s.pincel) { s.pincel.ini?.(...i); g = { t: 'pincel', u: i }; s.pincel.vai(i[0], i[1], i[0], i[1], true); anel(q); re(); botoes(); return; }
+      if (s.pincel?.on !== false && s.pincel) { s.mexeu = true; s.pincel.ini?.(...i); g = { t: 'pincel', u: i }; s.pincel.vai(i[0], i[1], i[0], i[1], true); anel(q); re(); botoes(); return; }
     }
-    g = { t: 'pan', q, px: A.px, py: A.py };
+    if (s && (s.toque || ((s.t.so || s.t.gente) && varias()))) { g = { t: 'toque', q, i }; return; }
+    if (!s) g = { t: 'pan', q, px: A.px, py: A.py }; // com ferramenta aberta, um dedo nunca move a foto
   });
   const anel = q => { const s = A.s; ringue = s?.pincel?.r ? [q[0], q[1], s.pincel.r() * enc * A.z, true] : null; };
   p.addEventListener('pointermove', e => {
@@ -82,8 +89,8 @@ function ligaToque() {
     else if (g.t === 'arr') { s.arrasta.vai(paraImg(...q), q); re(); }
     else if (g.t === 'pincel') { const i = paraImg(...q); s.pincel.vai(i[0], i[1], g.u[0], g.u[1]); g.u = i; anel(q); re(); }
   });
-  const solta = e => { if (!D.delete(e.pointerId)) return; if (g?.t === 'pincel') { A.s?.pincel?.fim?.(); re(); } if (g?.t === 'arr') A.s?.arrasta.fim?.(); if (D.size === 0) { g = null; ringue = null; desenhaGuia(); botoes(); } else if (D.size === 1) g = { t: 'nada' }; };
-  p.addEventListener('pointerup', solta); p.addEventListener('pointercancel', solta);
+  const solta = e => { if (!D.delete(e.pointerId)) return; if (g?.t === 'pincel') { A.s?.pincel?.fim?.(); re(); } if (g?.t === 'arr') A.s?.arrasta.fim?.(); if (g?.t === 'toque' && A.s && Math.hypot(e.clientX - p.getBoundingClientRect().left - g.q[0], e.clientY - p.getBoundingClientRect().top - g.q[1]) < 12) { const s = A.s, a = g.i[0] / s.W, b = g.i[1] / s.H; if (s.toque) s.toque(a, b); else { const k = quemEsta(a, b); if (k >= 0) trocaQuem(s, k); } } if (D.size === 0) { g = null; ringue = null; desenhaGuia(); botoes(); } else if (D.size === 1) g = { t: 'nada' }; };
+  p.addEventListener('touchmove', e => e.cancelable && e.preventDefault(), { passive: false }); p.addEventListener('pointerup', solta); p.addEventListener('pointercancel', solta);
   p.addEventListener('wheel', e => { if (!A.B) return; e.preventDefault(); const q = pos(e), z = lim(A.z * Math.exp(-e.deltaY * .0016), 1, 12), k = z / A.z, cx = p.clientWidth / 2, cy = p.clientHeight / 2; A.px = q[0] - cx - (q[0] - cx - A.px) * k; A.py = q[1] - cy - (q[1] - cy - A.py) * k; A.z = z; if (z === 1) A.px = A.py = 0; ajusta(); }, { passive: false });
   new ResizeObserver(() => ajusta()).observe(p);
 }
@@ -92,14 +99,14 @@ function ligaToque() {
 async function abre(id) {
   const t = T.map[id]; if (!t || !A.B || ocupado) return; if (A.s) await confirma();
   const s = A.s = { t, B: A.B, W: A.B.width, H: A.B.height, cam: [], sel: -1, pilha: [], P: $('#ferr'), re, pinta() { poe(A.B); } };
-  $('#ferrNome').textContent = t.nome; s.P.replaceChildren(); document.body.dataset.aberta = id; $('#painel').hidden = false; $('#barra').hidden = true;
-  try { await t.abre(s); } catch (e) { console.error(e); aviso('Não consegui abrir: ' + e.message); fecha(); return; } if (A.s === s) { s.P.scrollTop = 0; ajusta(); re(); botoes(); }
+  $('#painel').style.minHeight = ''; $('#ferrNome').textContent = t.nome; s.P.replaceChildren(); document.body.dataset.aberta = id; $('#painel').hidden = false; $('#barra').hidden = true;
+  try { if (t.gente && !t.quem) { const G = await acha(t.leve); if (A.s !== s) return; if (G?.l.length > 1) { await mascaras(); if (A.s !== s) return; if (t.um && A.quem < 0) A.quem = maior(); } } await t.abre(s); if (A.s === s) barraQuem(s); } catch (e) { console.error(e); aviso('Não consegui abrir: ' + e.message); fecha(); return; } if (A.s === s) { s.P.scrollTop = 0; s.P.oninput = s.P.onclick = e => { if (!s.quem?.contains(e.target)) s.mexeu = true; }; const P = $('#painel'); P.style.minHeight = innerWidth < 860 ? P.offsetHeight + 'px' : ''; ajusta(); re(); botoes(); } // painel não encolhe, para a foto não pular
 }
 function fecha() { const s = A.s; A.s = null; ringue = null; s?.sai?.(); delete document.body.dataset.aberta; $('#painel').hidden = true; $('#barra').hidden = false; pintaV(); ajusta(true); botoes(); }
 async function confirma() {
   const s = A.s; if (!s || ocupado) return; s.final = true; s.sel = -1; if (s.antes) { const r = await s.antes(); if (r === false) { s.final = false; return; } } pintaV(); const c = copia(A.V); let an = A.an;
-  if (s.geo) { const { pt, cvf } = s.geo(); an = {}; for (const k in A.an) { const v = A.an[k]; if (k === 'demo') an.demo = v; else if (!v) an[k] = v; else if (k === 'rosto') an[k] = v.map(l => l.map(pt)); else if (k === 'pose') an[k] = v.map(pt); else if (k === 'partes') { an[k] = { achou: v.achou }; for (const m of ['pessoa', 'cabelo', 'pele', 'roupa']) an[k][m] = cvf(v[m]); } else an[k] = cvf(v); } }
-  if (s.limpaAn) an = {}; A.s = null; const usou = s.usou !== false; s.sai?.(); delete document.body.dataset.aberta; $('#painel').hidden = true; $('#barra').hidden = false; ringue = null; if (usou) await troca(c, an); else { pintaV(); botoes(); } ajusta(true);
+  if (s.geo) { const { pt, cvf } = s.geo(); an = {}; for (const k in A.an) { const v = A.an[k]; if (k === 'demo') an.demo = v; else if (!v) an[k] = v; else if (k === 'rosto') an[k] = v.map(l => l.map(pt)); else if (k === 'poses') an[k] = v.map(l => l.map(p => { const q = pt(p); return p.length > 2 ? [q[0], q[1], p[2]] : q; })); else if (k === 'gente') an[k] = { l: v.l.map(g => ({ f: g.f, p: g.p, c: g.c && pt(g.c), m: g.m && cvf(g.m) })) }; else if (k === 'partes') { an[k] = { achou: v.achou }; for (const m of ['pessoa', 'cabelo', 'pele', 'roupa']) an[k][m] = cvf(v[m]); } else an[k] = cvf(v); } }
+  if (s.limpaAn) an = {}; A.s = null; const usou = s.usou !== false; s.sai?.(); delete document.body.dataset.aberta; $('#painel').hidden = true; $('#barra').hidden = false; ringue = null; if (usou) await troca(c, an); else { pintaV(); botoes(); } ajusta(true); if (A.quem >= 0 && !A.an.gente) await escolhe(A.quem); rotulo();
 }
 
 /* ---------- peças de interface ---------- */
@@ -137,7 +144,7 @@ function exporta() {
   }, 'download', 'forte'])); at(); d.hidden = false;
 }
 function iniciaApp() {
-  $('#palco').prepend(A.V); A.V.id = 'V'; ligaToque(); $('#desfaz').onclick = () => volta(A.hist, A.fut); $('#refaz').onclick = () => volta(A.fut, A.hist); $('#ok').onclick = confirma; $('#nao').onclick = fecha; $('#salvar').onclick = async () => { if (A.s) await confirma(); exporta(); };
+  $('#palco').prepend(A.V); A.V.id = 'V'; ligaToque(); rotulo(); $('#pessoa').onclick = () => abre('pessoa'); $('#desfaz').onclick = () => volta(A.hist, A.fut); $('#refaz').onclick = () => volta(A.fut, A.hist); $('#ok').onclick = confirma; $('#nao').onclick = fecha; $('#salvar').onclick = async () => { if (A.s) await confirma(); exporta(); };
   document.querySelectorAll('[data-fecha]').forEach(b => b.onclick = () => { b.closest('.folha').hidden = true; });
   const c = $('#compara'), v = on => e => { e.preventDefault(); if (!A.B) return; A.comp = on; if (on) { const o = A.s ? A.B : A.ini; poe(o); ajusta(); } else pintaV(); desenhaGuia(); }; c.addEventListener('pointerdown', v(true)); for (const k of ['pointerup', 'pointerleave', 'pointercancel']) c.addEventListener(k, e => A.comp && v(false)(e)); c.addEventListener('keydown', e => { if (e.key === ' ' && !A.comp) v(true)(e); }); c.addEventListener('keyup', e => A.comp && v(false)(e));
   addEventListener('keydown', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return; if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? volta(A.fut, A.hist) : volta(A.hist, A.fut); } if (e.key === 'Escape' && A.s) fecha(); if (e.key === 'Enter' && A.s && e.target.tagName !== 'BUTTON') confirma(); });
