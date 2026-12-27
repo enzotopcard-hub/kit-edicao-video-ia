@@ -213,7 +213,7 @@ class Malha {
     for (let j = j0; j <= j1; j++)for (let i = i0; i <= i1; i++) {
       const X = i / nx * w, Y = j / ny * h, a = X - x, b = Y - y, s = (a * a + b * b) / (r * r); if (s >= 1) continue; const k = j * W + i, g = (1 - s) * (1 - s);
       if (tipo === 'gelar') { gel[k] = Math.min(1, gel[k] + g * .6); continue; } if (tipo === 'soltar') { gel[k] *= 1 - g * .7; continue; } const q = g * (1 - gel[k]); if (tipo === 'restaurar') { novo.push(k, man[k * 2] * (1 - q * .12), man[k * 2 + 1] * (1 - q * .12)); continue; }
-      let ex, ey; if (tipo === 'puxar') { ex = -dx * q * f; ey = -dy * q * f; } else { const z = (tipo === 'crescer' ? -1 : 1) * q * f * .03; ex = a * z; ey = b * z; }
+      let ex, ey; if (tipo === 'puxar') { ex = -dx * q * f; ey = -dy * q * f; } else { const z = (tipo === 'crescer' ? -1 : 1) * q * f * .02; ex = a * z; ey = b * z; }
       const fx = lim((X + ex) / w * nx, 0, nx - .001), fy = lim((Y + ey) / h * ny, 0, ny - .001), u = fx | 0, v = fy | 0, p = fx - u, t = fy - v, n = (v * W + u) * 2; const V = c => mist(mist(man[n + c], man[n + 2 + c], p), mist(man[n + W * 2 + c], man[n + W * 2 + 2 + c], p), t); novo.push(k, ex + V(0), ey + V(1));
     }
     for (let i = 0; i < novo.length; i += 3) { man[novo[i] * 2] = novo[i + 1]; man[novo[i] * 2 + 1] = novo[i + 2]; }
@@ -230,6 +230,8 @@ const OP = {
   osso: (a, b, R, k, pontas = .12) => { const ux = b[0] - a[0], uy = b[1] - a[1], L = ux * ux + uy * uy || 1; return (x, y, o) => { const t = ((x - a[0]) * ux + (y - a[1]) * uy) / L; if (t < -pontas || t > 1 + pontas) return; const e = Math.min(1, (t + pontas) / (2 * pontas), (1 + pontas - t) / (2 * pontas)), vx = x - a[0] - ux * t, vy = y - a[1] - uy * t, s = (vx * vx + vy * vy) / (R * R); if (s >= 1) return; const w = (1 - s) * (1 - s) * e * e * (3 - 2 * e) * k; o[0] += vx * w; o[1] += vy * w; }; },
   // faixa horizontal: altura H (gaussiana), largura R
   faixa: (cx, cy, R, H, k) => (x, y, o) => { const v = x - cx, s = v * v / (R * R); if (s >= 1) return; const g = Math.exp(-((y - cy) ** 2) / (H * H)); o[0] += v * (1 - s) * (1 - s) * g * k; },
+  // leva o que está em volta de (cx,cy) na direção (dx,dy), sem dobrar
+  empurra: (cx, cy, R, dx, dy) => (x, y, o) => { const a = x - cx, b = y - cy, s = (a * a + b * b) / (R * R); if (s >= 1) return; const w = (1 - s) * (1 - s); o[0] -= dx * w; o[1] -= dy * w; },
   raio: (cx, cy, R, kx, ky = kx) => (x, y, o) => { const a = x - cx, b = y - cy, s = (a * a + b * b) / (R * R); if (s >= 1) return; const w = (1 - s) * (1 - s); o[0] += a * w * kx; o[1] += b * w * ky; },
   move: (cx, cy, R, dx, dy) => (x, y, o) => { const a = x - cx, b = y - cy, s = (a * a + b * b) / (R * R); if (s >= 1) return; const w = (1 - s) * (1 - s); o[0] -= dx * w; o[1] -= dy * w; }
 };
