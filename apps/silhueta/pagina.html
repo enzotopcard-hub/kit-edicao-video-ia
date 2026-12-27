@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Silhueta</title>
+<meta name="claude:search" content="Editor de fotos de corpo e rosto em português, feito para celular. A pessoa abre uma foto, toca numa parte do mapa do corpo e usa controles para afinar, alongar, suavizar a pele, pôr músculos, tatuagens, maquiagem e filtros. Visual rosado com vinho. Também conhecido como editor de corpo, retoque corporal ou body editor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;700&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="base.css"><style>
+:root{color-scheme:light;--fonte:Gabarito,system-ui,sans-serif;--fundo:#f0bfb8;--palco:#f0bfb8;--papel:#fffaf8;--tinta:#33101d;--apoio:#77505b;--forte:#9c1f45;--sobreForte:#fff;--botao:#9c1f45;--leve:#f6e3df;--sel:#f3cfc9;--trilho:#e6cdc8;--raio:14px;--foco:#33101d}
+#painel,#barra{border-radius:26px 26px 0 0}#barra{padding:12px 10px max(10px,env(safe-area-inset-bottom))}
+#abas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-bottom:8px}#abas button{min-height:44px;border-radius:14px;font-weight:600;font-size:15px}#abas button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+#itens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}#itens button{min-height:70px;padding:8px 2px;border-radius:14px;display:grid;justify-items:center;align-content:center;gap:6px;font-size:13px;line-height:1.1}#itens button:active{background:var(--sel)}#itens .ic{width:25px;height:25px;color:var(--forte)}
+.comMapa{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}.regiao h3{margin:0 0 2px;font-size:19px}.comMapa .regua{grid-template-columns:minmax(0,1fr) 40px}.comMapa .regua input{grid-column:1/-1;grid-row:2;height:32px}.comMapa .regua{gap:0 8px;padding-bottom:4px}
+#mapa{width:104px;height:216px}#mapa g{fill:#e9bdb5;cursor:pointer;outline:none}#mapa g[aria-pressed=true]{fill:var(--forte)}#mapa g:focus-visible{stroke:var(--tinta);stroke-width:2}
+@media(min-width:860px){#painel,#barra{border-radius:26px 0 0 0;padding-top:16px}}
+</style></head><body data-tela="editor">
+@@CORPO@@
+<script>
+const CFG={arquivo:'silhueta',mapa(f){const Z={cabeca:'<ellipse cx="52" cy="20" rx="13" ry="17"/><path d="M46 37h12v10H46z"/>',ombros:'<path d="M30 60q4-13 22-14 18 1 22 14l-3 20H33z"/>',cintura:'<path d="M33 82h38l-4 14 1 14H36l1-14z"/>',quadril:'<path d="M36 112h32l5 22H31z"/>',bracos:'<path d="M28 58q-6 3-7 12l-6 56q2 8 7 3l9-55z"/><path d="M76 58q6 3 7 12l6 56q-2 8-7 3l-9-55z"/>',pernas:'<path d="M31 136h20l-3 38-2 38H36l-2-38z"/><path d="M73 136H53l3 38 2 38h10l2-38z"/>'};const d=document.createElement('div');d.innerHTML='<svg id="mapa" viewBox="0 0 104 216" role="group" aria-label="Mapa do corpo">'+Object.keys(Z).map(k=>'<g role="button" tabindex="0" data-r="'+k+'" aria-label="'+REG[k].n+'">'+Z[k]+'</g>').join('')+'</svg><button type="button" class="bt" style="width:100%;font-size:13px;padding:6px" data-r="tudo">Corpo todo</button>';d.marca=r=>{for(const g of d.querySelectorAll('[data-r]'))g.setAttribute('aria-pressed',g.dataset.r===r)};const vai=e=>{const g=e.target.closest('[data-r]');if(g){d.marca(g.dataset.r);f(g.dataset.r)}};d.addEventListener('click',vai);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();vai(e)}});return d}};
+</script>
+@@SCRIPTS@@
+<script>{
+const GRUPOS={Corpo:['corpo','altura','remodelar','musculos','tatuagem','pele'],Rosto:['rosto','pele','manchas','detalhes','maquiagem','cabelo'],Foto:['filtros','ajustar','cortar','fundo','desfocar','apagar','texto','moldura']};
+const abas=el('div',{id:'abas'}),itens=el('div',{id:'itens'});const mostra=g=>{for(const b of abas.children)b.setAttribute('aria-pressed',b.textContent===g);itens.replaceChildren(...GRUPOS[g].map(i=>el('button',{type:'button',onclick:()=>abre(i)},ico(T.map[i].ic),T.map[i].nome)));setTimeout(()=>ajusta(true))};
+abas.append(...Object.keys(GRUPOS).map(g=>el('button',{type:'button',onclick:()=>mostra(g)},g)));$('#barra').append(abas,itens);
+for(const [i,n] of [['desfaz','undo-2'],['refaz','redo-2'],['compara','columns-2'],['nao','x'],['ok','check']])$('#'+i).append(ico(n));document.querySelectorAll('[data-fecha]').forEach(b=>b.append(ico('x')));$('#abrir').prepend(ico('image-plus'));
+iniciaApp();mostra('Corpo');$('#abrir').onclick=()=>pedeFoto(async f=>{const c=await abreArquivo(f);if(c)carrega(c)});
+const d=DEMO.faz();carrega(d.c,d.an);aviso('Este é um exemplo desenhado. Toque em “Abrir” para usar a sua foto.',4500);
+}</script></body></html>

@@ -1,0 +1,12 @@
+<div id="editor">
+<header id="topo">@@TOPO@@
+<button class="icb" id="desfaz" aria-label="Desfazer" disabled></button><button class="icb" id="refaz" aria-label="Refazer" disabled></button><button class="bt forte" id="salvar">Salvar</button></header>
+<main id="palco"><canvas id="guia"></canvas><button class="icb" id="compara" aria-label="Segure para ver o antes"></button></main>
+<section id="painel" hidden><header><button class="icb" id="nao" aria-label="Cancelar"></button><h2 id="ferrNome"></h2><button class="icb" id="ok" aria-label="Aplicar"></button></header><div id="ferr"></div></section>
+<nav id="barra" aria-label="Ferramentas"></nav>
+</div>
+@@EXTRA@@
+<div class="folha" id="exportar" hidden><div role="dialog" aria-label="Salvar"><header><h2>Salvar foto</h2><button class="icb" data-fecha aria-label="Fechar"></button></header><div id="exportarC" style="display:grid;gap:12px"></div></div></div>
+<div class="folha" id="ver" hidden><div role="dialog" aria-label="Sua foto"><header><h2>Sua foto está pronta</h2><button class="icb" data-fecha aria-label="Fechar"></button></header><p class="nota">Toque e segure na imagem e escolha “Salvar em Fotos”.</p><img id="verImg" alt="Foto editada"></div></div>
+<div id="espera" hidden><div role="status"><p id="esperaT">Carregando</p><div class="tr"><div id="esperaB"></div></div><span id="esperaP"></span><button class="bt" id="cancela" hidden>Cancelar</button></div></div>
+<div id="aviso" role="status"></div>

@@ -1,0 +1,5 @@
+// Extrai só os ícones usados do Lucide (licença ISC) para comum/icones.js
+import fs from 'fs'; const dir = process.argv[2];
+const usa = 'aperture blend brush circle copy crop download dumbbell eraser eye flip-horizontal flip-vertical focus frame grid-2x2 grid-3x3 image image-plus lamp lock lock-open maximize maximize-2 minimize-2 move move-vertical package paint-bucket palette pen-tool pencil person-standing plus redo-2 rotate-ccw rotate-cw scan-line sliders-horizontal smile sparkles spline sticker trash-2 type undo undo-2 wand-sparkles waves x check columns-2 layout-grid layout-template layers id-card house'.split(' ');
+const o = {}; for (const n of usa) { const f = `${dir}/${n}.svg`; if (!fs.existsSync(f)) { console.error('falta', n); continue; } o[n === 'wand-sparkles' ? 'wand-2' : n] = fs.readFileSync(f, 'utf8').replace(/<!--.*?-->/s, '').replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, '').replace(/\s+/g, ' ').trim(); }
+fs.writeFileSync(new URL('./comum/icones.js', import.meta.url), '// Ícones Lucide, licença ISC, lucide.dev\nconst ICONES = ' + JSON.stringify(o, null, 1) + ';\n');

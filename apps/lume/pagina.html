@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Lume</title>
+<meta name="claude:search" content="Editor de fotos completo em português, feito para celular. A pessoa recorta fundo, apaga objetos, expande, melhora em HD, faz colagem, foto 3x4, edição em lote e artes com modelos, além de filtros, retoque, texto e adesivos. Visual verde petróleo com tangerina. Também conhecido como estúdio de fotos ou photo editor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Anton&family=Playfair+Display&family=Great+Vibes&family=Caveat&family=Space+Mono&family=Alfa+Slab+One&family=Righteous&display=swap">
+<link rel="stylesheet" href="base.css"><style>
+:root{color-scheme:light;--fonte:Outfit,system-ui,sans-serif;--fundo:#0d3b3d;--palco:#0d3b3d;--papel:#f5f4ee;--tinta:#0c2526;--apoio:#48605f;--forte:#f2703a;--sobreForte:#241006;--botao:#f2703a;--leve:#e3e6de;--sel:#d5ded6;--trilho:#cdd5cc;--raio:10px;--foco:#ffb08a}
+#topo{color:#f5f4ee}#topo .bt:not(.forte){background:#ffffff1f}#painel,#barra{border-radius:0}
+#barra .fita{padding:8px 10px max(8px,env(safe-area-inset-bottom));margin:0}#barra .fita button{min-width:72px;padding:9px 4px}#barra .fita button:active{background:var(--sel)}
+[data-tela=inicio] #editor,[data-tela=modo] #editor{display:none}[data-tela=editor] #inicio,[data-tela=modo] #inicio{display:none}body:not([data-tela=modo]) #modo{display:none}
+#inicio{height:100%;overflow-y:auto;color:#f5f4ee;padding:18px 16px 28px}#inicio>div{max-width:920px;margin:auto;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}#inicio h1{font-size:40px;line-height:1;margin:4px 0;font-weight:600}
+#capa{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/11;max-height:46vh;width:100%;background:#f3d9bd;text-align:left;padding:0;color:#0c2526}#capa canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}#capa .bt{position:absolute;left:14px;bottom:14px;font-size:17px;min-height:52px;padding:12px 22px;border-radius:26px}
+#acoes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#acoes button{display:flex;gap:12px;align-items:center;text-align:left;min-height:66px;border-radius:18px;padding:12px 14px;background:#165255;color:#f5f4ee;font-weight:500;font-size:15.5px;line-height:1.15}#acoes .ic{color:#ffa377;width:26px;height:26px}@media(min-width:640px){#acoes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#inicio small{font-size:13px;color:#b7cfcc}
+#modo{height:100%;display:flex;flex-direction:column}#modoTopo{display:flex;align-items:center;gap:8px;padding:8px 12px;color:#f5f4ee}#modoTopo h2{margin:0 auto 0 0;font-size:20px;font-weight:600}#modoTopo .bt:not(.forte){background:#ffffff1f}
+#modoV{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:10px;overflow:auto}#modoV canvas{max-width:100%;max-height:100%;touch-action:none;background:#fff}#modoP{flex:none;max-height:46%;overflow-y:auto;background:var(--papel);color:var(--tinta);padding:12px 16px max(16px,env(safe-area-inset-bottom));display:grid;gap:8px;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content}
+.lote{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;width:100%;align-self:start}.lote canvas{width:100%!important;aspect-ratio:1;object-fit:cover;border-radius:10px}
+@media(min-width:860px){#modo{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 380px}#modoTopo{grid-column:1/-1}#modoP{max-height:none;align-content:start}#barra .fita{flex-wrap:wrap}}
+</style></head><body data-tela="inicio">
+@@CORPO@@
+<script>const CFG={arquivo:'lume',objeto:true,apagador:true};</script>
+@@SCRIPTS@@
+<script src="modos.js"></script></body></html>
