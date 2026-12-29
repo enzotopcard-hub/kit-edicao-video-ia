@@ -65,6 +65,29 @@ mensagem de instalação de [`EDIT-IA-PRO/INSTALAR.md`](EDIT-IA-PRO/INSTALAR.md)
 
 > Licença comercial da SHK Soluções Digitais, adquirida pela empresa. Uso **interno** — não repasse para fora.
 
+## Motions prontos (`/motions`)
+
+São 110 modelos originais, com o código aberto para editar: 57 gerados do zero (2D, 3D, narrado, anúncio, telas) e
+53 para pôr em cima de vídeo gravado. Nada disso entra no seu vídeo sozinho: só quem pede recebe.
+
+No Claude Code, dentro da pasta, digite `/motions` ou já diga o que quer:
+
+```
+/motions voo sobre terreno neon com o título "Lançamento"
+```
+
+Sem o Claude, pelo terminal:
+
+```bash
+node motions/motions.mjs instalar            # uma vez: baixa a mídia de amostra
+node motions/motions.mjs listar 3d           # procura um modelo
+node motions/motions.mjs criar g3-terreno meus-motions/abertura
+node motions/motions.mjs render meus-motions/abertura
+```
+
+Tem uma biblioteca de motions comprada? `node motions/motions.mjs importar <pasta>` guarda só no seu computador, em
+`motions/privados/`, que nunca vai para o repositório.
+
 ## O que ele sabe fazer
 
 | Recurso | Como fica |
@@ -111,6 +134,8 @@ EDIT-IA-PRO/              ← editor completo (licença da empresa, uso interno)
 .claude/skills/           ← skills do Claude Code (carregadas sozinhas nesta pasta)
 .claude/settings.json     ← prepara as ferramentas quando a sessão roda na nuvem
 nuvem/                    ← modo celular: instalação, baixar o vídeo e entregar o resultado
+motions/                  ← comando dos motions prontos (/motions)
+portfolio/                ← código dos 110 modelos e da página de portfólio
 produtos/                 ← roteiros, estilos e assets por produto
 projetos/                 ← edições já feitas, para referência
 estilos/                  ← catálogo de estilos de vídeo

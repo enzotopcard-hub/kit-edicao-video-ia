@@ -38,3 +38,5 @@ de **geração** (vídeo feito do zero, 2D e 3D), não só de edição.
   "delas"; dados fictícios marcados como exemplo; nome e cargo só o que elas disseram.
 - Publicação: `publish_files` (máx. 256 arquivos, 64 MB). Vídeos em crf 30, ~0,5 MB cada.
 - Publicado como artifact "Portfólio de vídeo com IA" (slug 07dc2eb8-d9bd-4bdb-b170-ed4db02befc3): 110 modelos, 57 gerados do zero e 53 de edição. Para republicar: `node render/gen.mjs`, `node pagina/montar.mjs` e `publish_files` com o slug.
+- `render/pagina.mjs` monta a página de um modelo e é usado pelo `gen.mjs` e pelo comando `motions/motions.mjs`.
+  A mídia de amostra (domínio público e CC0) está no ramo `entregas/motions-midia`; o comando `instalar` baixa.

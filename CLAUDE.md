@@ -59,6 +59,11 @@ produto, **antes do roteiro ou da edição** leia `produto.md` e `estilo.md` des
 `produtos/<nome>/roteiros/` e os projetos de edição em `produtos/<nome>/videos/<AAAA-MM-DD-tema>/`. Se o produto
 não for dito e houver mais de um, pergunte qual é. O catálogo de estilos está em `estilos/catalogo-de-estilos.md`.
 
+## Motions prontos
+
+Os 110 modelos de `portfolio/render/demos/` só entram num vídeo quando a pessoa pede, por `/motions` ou citando um
+modelo. Siga `.claude/skills/motions/SKILL.md`. `motions/privados/` é a biblioteca pessoal de cada um: nunca faça commit.
+
 ## Antes de inventar
 
 - Não crie fatos, números, links ou nomes que a pessoa não disse. Se precisar de um dado (URL, @, nome de app),

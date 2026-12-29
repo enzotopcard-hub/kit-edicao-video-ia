@@ -116,9 +116,11 @@ const comandos = {
     const dir = path.resolve(args[0] ?? sair("Uso: render <pasta> [saida.mp4]"));
     if (!fs.existsSync(path.join(dir, "index.html"))) sair(`Não achei index.html em ${dir}`);
     const saida = path.resolve(args[1] ?? path.join(dir, "final.mp4"));
-    // shell só no Windows (npx é .cmd); por isso as aspas nos caminhos.
-    const win = process.platform === "win32", asp = (s) => (win ? `"${s}"` : s);
-    const r = spawnSync("npx", ["--yes", HF, "render", asp(dir), "-o", asp(saida), "-f", "30", "-w", "4", "--quiet"], { stdio: "inherit", shell: win });
+    const partes = ["--yes", HF, "render", dir, "-o", saida, "-f", "30", "-w", "4", "--quiet"];
+    // No Windows o npx é um .cmd e precisa do shell; por isso as aspas nos caminhos.
+    const r = process.platform === "win32"
+      ? spawnSync(`npx ${partes.map((p) => `"${p}"`).join(" ")}`, { stdio: "inherit", shell: true })
+      : spawnSync("npx", partes, { stdio: "inherit" });
     if (r.status !== 0 || !fs.existsSync(saida)) sair("O render falhou. Veja a mensagem acima.");
     console.log(`Vídeo pronto: ${saida}`);
   },
