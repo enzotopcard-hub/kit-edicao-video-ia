@@ -46,3 +46,7 @@ portfolio/render/renders/
 portfolio/render/index.html
 portfolio/saida/
 portfolio/render/log-*.txt
+
+# motions: projetos e biblioteca de cada pessoa ficam no computador dela
+motions/privados/
+meus-motions/
